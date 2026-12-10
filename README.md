@@ -1,0 +1,69 @@
+# SNF 27 Basketball: tournament site
+
+The site for the 87th SNF basketball tournament, hosted by HRSOC at Holy Resurrection Serbian Orthodox Cathedral, 5701 N Redwood Dr, Chicago, June 2027. It is a single page that works on phones, installs to the home screen, works offline, and reads live scores from one Google Sheet. It comes in English, Serbian Latin and Serbian Cyrillic.
+
+## What's in the repo
+
+| File | What it is |
+|---|---|
+| `index.html` | The whole site: page, styles and script. |
+| `engine.js` | Reads the sheet's Games and Teams tabs and works out every game: teams, scores, winner, bracket side, and a list of problems for a person to fix. |
+| `data/games.csv`, `data/teams.csv` | The saved copy of the sheet. The site shows it at once, and when the sheet can't be reached. |
+| `_redirects` | Netlify relay: `/gs/<tab>` reads that tab from the Google Sheet. |
+| `_headers` | Caching and security headers. |
+| `sw.js` | Offline support (service worker). |
+| `site.webmanifest`, icons, `social-card.jpg` | Home-screen install and link previews. |
+| `tests/` | Five test files (below). |
+
+## How the site gets its data
+
+1. The page shows the saved copy in `data/` straight away.
+2. It then reads the Games and Teams tabs through `/gs/` and swaps in the live data. The line under the team picker says which one you're looking at.
+3. Between `TOURNEY_START` and `TOURNEY_END` it checks again every minute. Outside those dates it checks once when the page opens; the Refresh button checks on demand.
+4. If the sheet can't be reached, the page keeps what it has and says so.
+
+For step 2 to work, the sheet must be shared as **Anyone with the link: Viewer**.
+
+## Sheet check (for the scoring lead)
+
+Open the site with `?check` at the end of the address (for example `https://snf2027.netlify.app/?check`). A card at the top of Brackets lists every row the site can't use, with the game ID and what to fix: a misspelled team, one score only, a tie, a bad link. Nicknames that point to exactly one team in that division are accepted; anything else is listed, never guessed.
+
+## Before the tournament: what to fill in
+
+Everything below is marked `TEMPLATE` in `index.html`.
+
+| What | Where | Now |
+|---|---|---|
+| Practice tag | `PRACTICE` in `index.html` | `true`: shows "Practice mode — 2026 games loaded for testing". Set to `false` when the real 2027 games are in. |
+| Dates | `TOURNEY_START`, `TOURNEY_END` | All of June 2027. Set to the real Thursday to Sunday. |
+| The sheet | `SHEET_ID` in `index.html` **and** the ID in `_redirects` | The test copy with 2026 games. Both must match. |
+| Gyms | `LOCS` and `LOC_ALIAS` | Only the Cathedral grounds. Each gym added turns its court chips into direction buttons, and the "tap a gym" hints appear by themselves. |
+| Hotels and shuttles | `ROUTES`, `HOTEL_CITY` | Empty; the tab says details are coming. |
+| Picnic and food, rules, header dates | `I18N` keys `soc_soon`, `rules_note`, `hdr_sub`, `fri_full`, `sat_full` | Placeholders. |
+| Saved copy | `data/games.csv`, `data/teams.csv` | 2026 games. Replace with a CSV download of the 2027 Games and Teams tabs. |
+| Offline cache | `VER` in `sw.js` | `snf27-v1`. Bump it (v2, v3…) on every deploy so phones pick up the new version. |
+
+## Tests
+
+Run from the repo folder (jsdom needed for the page tests: `npm install jsdom`):
+
+```
+node tests/test-engine.js     # 37 checks: the sheet engine against all 167 games of 2026
+node tests/test-site.js       # 78 checks: the 2027 page in all three languages
+node tests/test-offline.js    # 25 checks: offline and the service worker
+node tests/test-swipe.js      # 27 checks: swiping and arrow keys between tabs
+node tests/test-a11y.js       # 55 checks: accessibility and the 2026 audit fixes
+```
+
+Each prints `✅ N passed, 0 failed` and exits 0 when everything is right.
+
+`test-site.js` covers: the loading message before data; every division and game in bracket and schedule views; all 17 finals matching the 2026 champions and consolation champions; HRSOC Chicago at 35 games and 20–13; the Plum Serbs 48–41 correction; W/L for games won without a score; the `?check` card catching a misspelled team; live sync replacing the saved copy and a changed score flipping a title; a failed sync keeping the saved games; no 2026 venue or dates left; directions to the Cathedral; court chips staying plain until their gym is listed; the team picker using the Club column; no 12-hour times or English left in Serbian; team and division names staying Latin in Cyrillic.
+
+`tests/fixtures/` holds the complete 2026 tournament in the 2027 format and what the 2026 site decided for every game. Converting it turned up two games (SM-35 and PA-21) whose teams were in the opposite slots from their bracket lines; the fixtures and the sheet use the corrected links.
+
+## How the engine decides things
+
+- **Teams:** an exact name from the Teams tab, or a nickname that points to exactly one team in that game's division.
+- **Winners:** the higher score, or A/B in Winner (no score) when there is no score.
+- **Advancing:** a blank team cell is filled from the game named in another row's Winner goes to / Loser goes to. A typed team that disagrees with the bracket is kept and reported.
+- **Bracket side:** win and you advance; lose your opening game and you go to the consolation side, which has its own final. A division with no links at all is a pool, shown with standings.

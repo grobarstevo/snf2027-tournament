@@ -1,0 +1,21 @@
+# Netlify header rules for the SNF tournament site.
+# Put this file in the repo root, next to index.html and _redirects.
+
+# Serve the web app manifest with its correct type. Without this Netlify sends
+# application/octet-stream, which Chrome complains about when someone uses
+# "Add to Home Screen".
+/site.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+
+# The service worker must never be cached, or phones can stay stuck on an old
+# version of the site after a deploy.
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+  Service-Worker-Allowed: /
+
+# Icons rarely change and are safe to cache for a while; they are re-fetched
+# whenever their filename or the service worker cache version changes.
+/*.png
+  Cache-Control: public, max-age=604800
+/favicon.ico
+  Cache-Control: public, max-age=604800
