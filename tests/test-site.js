@@ -1,0 +1,195 @@
+#!/usr/bin/env node
+/* SNF 2027 site tests: the page fed by engine.js.  Run: node tests/test-site.js
+   Needs jsdom (npm install jsdom). Uses data/ (the saved copy) as the sheet.   */
+const fs = require("fs"), vm = require("vm"), path = require("path");
+const { JSDOM } = require("jsdom");
+const DIR = process.argv[2] || path.join(__dirname, "..");
+const rd = f => fs.readFileSync(path.join(DIR, f), "utf8");
+const PAGE = rd("index.html"), ENGINE = rd("engine.js");
+const GAMES = rd("data/games.csv"), TEAMS = rd("data/teams.csv");
+const CODE = PAGE.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/\nif\(window\.fetch\)\{[\s\S]*?\n\}\n/,"\n");
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ❌ " + m); } };
+const txt = el => (el ? el.textContent : "").replace(/\s+/g, " ").trim();
+
+function boot(lang, opts) {
+  opts = opts || {};
+  const dom = new JSDOM(PAGE, { runScripts: "outside-only", url: "https://snf2027.netlify.app/" + (opts.query || "") });
+  const w = dom.window, document = w.document;
+  w.localStorage.setItem("snfLang", lang || "en");
+  if (opts.fetch) w.fetch = opts.fetch;
+  const sb = { window: w, document, console: { log() {}, warn() {}, error() {} }, setInterval: () => 0, clearInterval: () => {},
+    setTimeout: (f) => { try { f(); } catch (e) {} return 0; }, fetch: opts.fetch, location: w.location, localStorage: w.localStorage, navigator: w.navigator };
+  vm.createContext(sb);
+  vm.runInContext(ENGINE, sb); vm.runInContext("var SNFEngine=window.SNFEngine;", sb);
+  vm.runInContext(CODE, sb);
+  const run = s => vm.runInContext(s, sb);
+  const load = (g, t) => run("applyData(" + JSON.stringify(g || GAMES) + "," + JSON.stringify(t || TEAMS) + ",true);applyLang();");
+  return { w, document, run, load, sb };
+}
+const tick = () => new Promise(r => setImmediate(r));
+async function settle() { for (let i = 0; i < 20; i++) await tick(); }
+
+(async () => {
+  /* 1. wiring */
+  ok(!/loadSnapshot\(\)\.then/.test(CODE) && /function loadSnapshot/.test(CODE), "test harness strips only the page's start-up block");
+  ok(/<script src="engine\.js"><\/script>\s*<script>/.test(PAGE), "engine.js loads before the page script");
+  try { new Function(CODE); ok(true); } catch (e) { ok(false, "page script parses: " + e.message); }
+  const sheetId = (PAGE.match(/const SHEET_ID="([^"]+)"/) || [])[1];
+  ok(sheetId && rd("_redirects").indexOf(sheetId) >= 0, "_redirects relays the same sheet as SHEET_ID");
+  const sw = rd("sw.js");
+  ["engine.js", "data/games.csv", "data/teams.csv"].forEach(f => ok(sw.indexOf("'./" + f + "'") >= 0, "service worker saves " + f + " for offline"));
+  ok(JSON.parse(rd("site.webmanifest")).short_name === "SNF 27", "home-screen name SNF 27");
+
+  /* 2. before any data: a message, not a blank or a crash */
+  {
+    const { document } = boot("en");
+    ok(/Loading the schedule/.test(txt(document.getElementById("games"))), "brackets say Loading before data");
+    ok(/Loading the schedule/.test(txt(document.getElementById("teamView"))), "home says Loading before data");
+    ok(/once the schedule is set/.test(txt(document.getElementById("finalsList"))), "finals explain they appear later");
+  }
+
+  /* 3. the saved copy renders every division and game */
+  const exp = JSON.parse(rd("tests/fixtures/2026-expected.json"));
+  const rows = (() => { const E = require(path.join(DIR, "engine.js")); return E.csvRows(GAMES); })();
+  const H = rows[0], ix = n => H.indexOf(n);
+  const finals = rows.slice(1).filter(r => /champion/i.test(r[ix("Winner goes to")]));
+  for (const lang of ["en", "sr-Latn", "sr-Cyrl"]) {
+    const { document, run, load } = boot(lang);
+    load();
+    const ids = run("DIVS.map(d=>d.id)");
+    ok(ids.length === 12, "[" + lang + "] 12 divisions");
+    let boxes = 0, cards = 0, leaks = [];
+    for (const id of ids) for (const v of ["bracket", "sched"]) for (const sd of ["champ", "consol"]) {
+      try { run('curDiv=' + JSON.stringify(id) + ';curView="' + v + '";curSide="' + sd + '";renderGames();'); }
+      catch (e) { ok(false, "[" + lang + "] " + id + " " + v + " threw " + e.message); }
+      const h = document.getElementById("games").innerHTML;
+      if (v === "bracket" && sd === "champ") boxes += (h.match(/class="bx/g) || []).length;
+      if (v === "bracket" && sd === "consol") boxes += (h.match(/class="bx/g) || []).length;
+      if (v === "sched" && sd === "champ") cards += (h.match(/class="game/g) || []).length;
+      const t = txt(document.getElementById("games"));
+      if (/undefined|NaN|\[object/.test(t)) leaks.push(id + " " + v);
+      if (lang !== "en" && /\b\d{1,2}:\d{2}\s*[AP]M\b/.test(t)) leaks.push(id + " 12h time");
+    }
+    /* pool divisions show their games once (no consolation side) */
+    ok(boxes === 167, "[" + lang + "] every game appears once across the bracket views (" + boxes + ")");
+    ok(cards === 167, "[" + lang + "] every game appears in the schedule view (" + cards + ")");
+    ok(leaks.length === 0, "[" + lang + "] clean text: " + leaks.slice(0, 3).join(", "));
+
+    /* champions and consolation champions = the 2026 results */
+    let wrong = [];
+    for (const r of finals) {
+      const id = r[0], d = run('DIVS.find(x=>x.div===' + JSON.stringify(r[ix("Division")]) + ').id');
+      const want = exp[id].winner;
+      const got = /consolation/i.test(r[ix("Winner goes to")]) ? run('(consoFinalOf(' + JSON.stringify(d) + ')||{}).champ') : run('championOf(' + JSON.stringify(d) + ').champ');
+      if (got !== want) wrong.push(id + " got " + got + " want " + want);
+    }
+    ok(wrong.length === 0, "[" + lang + "] all " + finals.length + " finals match 2026: " + wrong.slice(0, 3).join(" | "));
+    ok(document.querySelectorAll("#finalsList .frow").length === 11, "[" + lang + "] 11 championship games on Finals");
+    ok(document.querySelectorAll("#consoChamps .conso-row").length === 6, "[" + lang + "] 6 consolation finals");
+    if (lang === "sr-Cyrl") ok(/Pee Wee B/.test(txt(document.getElementById("finalsList"))), "[sr-Cyrl] division names stay Latin on Finals");
+
+    /* home: follow a team */
+    ok(document.body.classList.contains("nogyms"), "gym-chip hints hidden on Brackets/Finals while no gyms are listed");
+    const tv = txt(document.getElementById("teamView"));
+    ok(/HRSOC Chicago/.test(tv) && /35 /.test(tv) && /20–13/.test(tv), "[" + lang + "] HRSOC Chicago: 35 games, 20–13, as on the 2026 site");
+  }
+
+  /* 4. scores, the Plum Serbs correction, W/L without a score */
+  {
+    const { document, run, load } = boot("en"); load();
+    run('curDiv=DIVS.find(x=>x.div==="Sr Men").id;curView="sched";renderGames();');
+    const card = [...document.querySelectorAll("#games .game")].find(g => /United Serbs/.test(g.textContent) && /Plum Serbs/.test(g.textContent) && /5:00 PM/.test(g.textContent));
+    ok(card && /41/.test(card.textContent) && /48/.test(card.textContent), "Plum Serbs 48–41 shows on its card");
+    run('curView="bracket";curSide="champ";renderGames();');
+    ok(/>W</.test(document.getElementById("games").innerHTML), "games won without a score show W/L in the bracket");
+    const t = run('TOURN.byId["40-06"]');
+    ok(t.status === "final-no-score" && t.winner === "St George – Canton", "Winner (no score) decides 40-06");
+  }
+
+  /* 5. sheet check page */
+  {
+    const a = boot("en"); a.load();
+    ok(txt(a.document.getElementById("sheetCheck")) === "", "no sheet check without ?check");
+    const b = boot("en", { query: "?check" });
+    b.load(GAMES.replace('"40-02","40 & Over","Fri","11:00 AM","WHS 1","Hamilton Eagles 1"', '"40-02","40 & Over","Fri","11:00 AM","WHS 1","Hamiltn Eagles"'));
+    const c = txt(b.document.getElementById("sheetCheck"));
+    ok(/1 to fix/.test(c) && /40-02/.test(c) && /not on the Teams tab/.test(c), "?check lists a misspelled team: " + c.slice(0, 90));
+  }
+
+  /* 6. live sync: the sheet replaces the saved copy; a failure keeps it */
+  {
+    const live = GAMES.replace('"40-10","40 & Over","Sat","12:00 PM","WHS AUX","Slivoliers","Orthodox BB United","47","36"', '"40-10","40 & Over","Sat","12:00 PM","WHS AUX","Slivoliers","Orthodox BB United","50","52"');
+    ok(live !== GAMES, "test edit applied");
+    const urls = [];
+    const fetch = u => { urls.push(u); return Promise.resolve({ ok: true, text: () => Promise.resolve(/Teams/.test(u) ? TEAMS : live) }); };
+    const { document, run, load } = boot("en", { fetch });
+    load(); run("syncNow()"); await settle();
+    ok(urls.some(u => u === "/gs/Games") && urls.some(u => u === "/gs/Teams"), "reads Games and Teams through the /gs/ relay");
+    ok(run("SYNCSTATE.snapshot") === false && run("!!SYNCSTATE.when"), "live data replaces the saved copy");
+    ok(/Live from the official SNF sheet/.test(txt(document.querySelector(".syncline"))), "status says live");
+    ok(/Live from the official sheet\./.test(txt(document.getElementById("teamView"))), "team card says live once synced");
+    ok(run('championOf(DIVS.find(x=>x.div==="40 & Over").id).champ') === "Orthodox BB United", "a changed score flips the 40 & Over title");
+    const bad = () => Promise.resolve({ ok: false, text: () => Promise.resolve("") });
+    const f = boot("en", { fetch: bad });
+    f.load(); f.run("syncNow()"); await settle();
+    ok(f.run("SYNCSTATE.fail") === true && f.run("TOURN.games.length") === 167, "a failed sync keeps the saved games");
+    ok(/unavailable/.test(txt(f.document.querySelector(".syncline"))), "status says live scores unavailable");
+
+    /* Google blanks number-column headers when asked with headers=0: the site must never lose its scores to that */
+    const blanked = GAMES.replace('"Score A","Score B"', '"",""');
+    ok(blanked !== GAMES, "blank-header edit applied");
+    const g = boot("en", { fetch: u => Promise.resolve({ ok: true, text: () => Promise.resolve(/Teams/.test(u) ? TEAMS : blanked) }), query: "?check" });
+    g.load(); g.run("syncNow()"); await settle();
+    ok(g.run('TOURN.byId["40-01"].sa') === 36 && g.run("SYNCSTATE.fail") === true, "a sheet missing its Score headers keeps the last good scores");
+    const ck = txt(g.document.getElementById("sheetCheck"));
+    ok(/missing Games: Score A, Games: Score B/.test(ck), "?check names the missing header columns: " + ck.slice(0, 80));
+  }
+  {
+    ok(/headers=1/.test(rd("_redirects")) && !/headers=0/.test(rd("_redirects")), "_redirects asks Google for headers=1");
+    ok(/gviz\/tq\?tqx=out:csv&headers=1&sheet=/.test(PAGE), "direct sheet read also uses headers=1");
+  }
+
+  /* 7. SNF 27 in Chicago: no 2026 logistics left in the page furniture */
+  for (const lang of ["en", "sr-Latn", "sr-Cyrl"]) {
+    const { document, load } = boot(lang); load();
+    const furniture = ["header.hero", "#tab-gyms", "#tab-social", "#tab-shuttle", "footer", "#tab-finals h2"].map(q => txt(document.querySelector(q))).join(" | ");
+    ok(!/Canton|Massillon|Kanton|Кантон|86th|86\.|6\/1[1-4]|1[1-4]\.6\.|St\. George Serbian/.test(furniture), "[" + lang + "] no 2026 venue/dates in the page: " + (furniture.match(/Canton|Massillon|Kanton|Кантон|86th|86\.|6\/1[1-4]/) || [""])[0]);
+    ok(/27/.test(txt(document.querySelector("h1"))), "[" + lang + "] title says SNF 27");
+    ok(/Chicago|Čikag|Чикаг/.test(txt(document.querySelector("header.hero"))), "[" + lang + "] header says Chicago");
+    ok(/5701 N Redwood/.test(txt(document.getElementById("tab-social"))), "[" + lang + "] grounds at 5701 N Redwood Dr");
+    ok(/2027/.test(txt(document.getElementById("routes"))), "[" + lang + "] shuttles say 2027 details are coming");
+  }
+
+  /* 8. directions: the grounds navigate; courts without a 2027 gym show no dead button */
+  {
+    const { document, run, load } = boot("en"); load();
+    run("window.__GO=[];go=function(q){window.__GO.push(q);};nav('GROUNDS');");
+    ok(/5701 N Redwood Dr, Chicago/.test(run("window.__GO[0]||''")), "grounds directions go to the Cathedral");
+    run('curDiv=DIVS[0].id;curView="sched";renderGames();');
+    const chips = document.querySelectorAll("#games .chip");
+    ok(chips.length > 0 && [...chips].every(c => !c.getAttribute("onclick")), "court chips have no directions until their gym is listed");
+    ok(document.querySelectorAll("#locList .loc").length === 1, "Gyms tab lists only the grounds for now");
+    ok(document.body.classList.contains("nogyms"), "gym-chip hints hidden on Brackets/Finals while no gyms are listed");
+    const tv = txt(document.getElementById("teamView"));
+    ok(/From the saved schedule\./.test(tv) && !/gym chip/.test(tv), "team card: saved schedule, no gym-chip hint while no gyms are listed");
+    run('LOCS.REC={name:"Test Rec Center",addr:"1 Test St, Chicago, IL",door:"Main door"};renderOurs();curView="bracket";curSide="champ";renderGames();');
+    ok(/Tap a gym chip/.test(txt(document.getElementById("teamView"))), "gym-chip hint appears once a gym is listed");
+    run("rerender()"); ok(!document.body.classList.contains("nogyms"), "gym-chip hints return once a gym is listed");
+    ok(document.querySelectorAll('#teamView .chip[onclick*="REC"]').length > 0, "listed gym turns its court chips into direction buttons");
+    ok(document.getElementById("practiceTag").hidden === false && /Practice mode/.test(txt(document.getElementById("practiceTag"))), "practice-mode tag shows while PRACTICE is on");
+  }
+
+  /* 9. follow a team: clubs come from the Teams tab */
+  {
+    const { document, run, load } = boot("en"); load();
+    const opts = [...document.querySelectorAll("#teamPick option")].map(o => o.value);
+    ok(opts.includes("St. Elijah Merrillville") && opts.includes("HRSOC Chicago"), "picker uses the Club column");
+    ok(document.getElementById("teamPick").value === "HRSOC Chicago", "HRSOC Chicago followed by default");
+    run('document.getElementById("teamPick").value="Plum Serbs";onTeamPick();');
+    ok(run('localStorage.getItem("snfFollow")') === "Plum Serbs" && /Plum Serbs/.test(txt(document.getElementById("teamView"))), "switching team persists and redraws");
+  }
+
+  console.log("\n" + (fail ? "❌ " : "✅ ") + pass + " passed, " + fail + " failed");
+  process.exit(fail ? 1 : 0);
+})();

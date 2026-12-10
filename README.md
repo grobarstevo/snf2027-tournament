@@ -41,7 +41,7 @@ Everything below is marked `TEMPLATE` in `index.html`.
 | Hotels and shuttles | `ROUTES`, `HOTEL_CITY` | Empty; the tab says details are coming. |
 | Picnic and food, rules, header dates | `I18N` keys `soc_soon`, `rules_note`, `hdr_sub`, `fri_full`, `sat_full` | Placeholders. |
 | Saved copy | `data/games.csv`, `data/teams.csv` | 2026 games. Replace with a CSV download of the 2027 Games and Teams tabs. |
-| Offline cache | `VER` in `sw.js` | `snf27-v1`. Bump it (v2, v3…) on every deploy so phones pick up the new version. |
+| Offline cache | `VER` in `sw.js` | `snf27-v2`. Bump it (v2, v3…) on every deploy so phones pick up the new version. |
 
 ## Tests
 

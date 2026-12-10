@@ -722,7 +722,7 @@ const TOURNEY_END="2027-06-30";    /* auto-refresh stops (the day after the last
 const SYNC_EVERY=60000;            /* refresh every minute while the tournament is on */
 let TOURN=null;
 const DIVS=[];
-let SYNCSTATE={when:null,matched:0,fail:false,busy:false,snapshot:false,problems:0};
+let SYNCSTATE={when:null,matched:0,fail:false,busy:false,snapshot:false,problems:0,colProblem:null};
 const DIVSHORTS={"40 & Over":"40+","Pee Wee A":"PW A","Pee Wee B":"PW B","PW Girls A":"PWG A","PW Girls B":"PWG B"};
 function divShort(n){return DIVSHORTS[n]||n;}
 function slug(s){return "d-"+String(s||"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
@@ -780,7 +780,9 @@ function standings(d){
    Two tabs, read through the site's own /gs/ relay (see _redirects), with the
    direct Google address as a fallback. */
 function fetchTab(tab){
- const direct="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&headers=0&sheet="+encodeURIComponent(tab);
+ /* headers=1: Google keeps the header row as labels. With headers=0 it blanks "Score A"/"Score B"
+    because those columns hold numbers, and every score would be lost. */
+ const direct="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&headers=1&sheet="+encodeURIComponent(tab);
  const srcs=["/gs/"+encodeURIComponent(tab),direct];
  function grab(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){if(!t||/^\s*<(!doctype|html)/i.test(t))throw 0;return t;});}
  function chain(i){return i>=srcs.length?Promise.reject():grab(srcs[i]).catch(function(){return chain(i+1);});}
@@ -811,11 +813,17 @@ function syncNow(){
  SYNCSTATE.busy=true;
  document.querySelectorAll(".syncline").forEach(function(e){e.textContent=L("Checking the live SNF sheet…","Proveravam zvaničnu SNF tabelu…");e.className="syncline";});
  Promise.all([fetchTab("Games"),fetchTab("Teams")]).then(function(x){
-  SYNCSTATE.busy=false;SYNCSTATE.fail=false;SYNCSTATE.when=new Date();
+  SYNCSTATE.busy=false;
+  /* a missing header (renamed or deleted column) would blank every score:
+     keep what is on screen and list it on ?check instead */
+  var probe=SNFEngine.build(x[0],x[1]);
+  SYNCSTATE.colProblem=probe.missingColumns&&probe.missingColumns.length?probe.missingColumns:null;
+  if(SYNCSTATE.colProblem)throw new Error("missing columns");
+  SYNCSTATE.fail=false;SYNCSTATE.when=new Date();
   applyData(x[0],x[1],false);
  }).catch(function(){
   SYNCSTATE.busy=false;SYNCSTATE.fail=true;
-  [renderSyncStatus,renderGames].forEach(function(f){try{f();}catch(e){}});
+  [renderSyncStatus,renderGames,renderCheck].forEach(function(f){try{f();}catch(e){}});
  });
 }
 function renderSyncStatus(){
@@ -837,8 +845,9 @@ function renderCheck(){
  if(!el)return;
  if(!/[?&]check\b/.test(location.search)||!TOURN){el.innerHTML="";return;}
  var p=TOURN.problems;
- el.innerHTML='<div class="card" style="border-left:5px solid '+(p.length?"var(--red-t)":"#3FB56B")+'"><b>Sheet check</b> · '+TOURN.games.length+' games · '+
+ el.innerHTML='<div class="card" style="border-left:5px solid '+(p.length||SYNCSTATE.colProblem?"var(--red-t)":"#3FB56B")+'"><b>Sheet check</b> · '+TOURN.games.length+' games · '+
   (p.length?p.length+' to fix':'no problems found')+(SYNCSTATE.snapshot?' (saved copy)':'')+
+  (SYNCSTATE.colProblem?'<div class="trow"><b style="min-width:64px">LIVE</b><span style="min-width:110px;color:var(--mut)">Header row</span><span>The live sheet is missing '+SYNCSTATE.colProblem.join(", ")+'. Fix the header row; until then the site keeps the last good scores.</span></div>':'')+
   p.map(function(x){return '<div class="trow"><b style="min-width:64px">'+(x.game||"—")+'</b><span style="min-width:110px;color:var(--mut)">'+x.field+'</span><span>'+x.message+'</span></div>';}).join("")+'</div>';
 }
 

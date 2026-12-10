@@ -65,6 +65,7 @@
             a: "teama", b: "teamb", sa: "scorea", sb: "scoreb", nsw: "winnernoscore",
             wto: "winnergoesto", lto: "losergoesto",
             name: "officialname", club: "club", nick: "nicknamescommaseparated", nick2: "nicknames" };
+  var LABEL = { game: "Game", division: "Division", teama: "Team A", teamb: "Team B", scorea: "Score A", scoreb: "Score B", officialname: "Official name" };
 
   /* ---------- names ---------- */
   function nrm(s) {
@@ -72,9 +73,9 @@
       .replace(/\bST\.?\s/g, "ST ").replace(/[^A-Z0-9& ]/g, " ").replace(/\s+/g, " ").trim();
   }
 
-  function buildTeams(teamText, problems) {
+  function buildTeams(teamText, problems, missingCols) {
     var t = table(teamText, [H.name]), teams = {}, byNorm = {}, nick = {};
-    t.missing.forEach(function (h) { problems.push({ game: "", field: "Teams tab", message: "Missing column: " + h }); });
+    t.missing.forEach(function (h) { problems.push({ game: "", field: "Teams tab", message: "Missing column: " + (LABEL[h] || h) }); missingCols.push("Teams: " + (LABEL[h] || h)); });
     t.rows.forEach(function (r) {
       var name = r[H.name]; if (!name) return;
       if (byNorm[nrm(name)]) { problems.push({ game: "", field: "Teams row " + r._row, message: "\"" + name + "\" is listed twice" }); return; }
@@ -118,9 +119,9 @@
 
   /* ---------- build ---------- */
   function build(gamesText, teamsText) {
-    var problems = [], T = buildTeams(teamsText, problems);
+    var problems = [], missingCols = [], T = buildTeams(teamsText, problems, missingCols);
     var g = table(gamesText, [H.game, H.div, H.a, H.b, H.sa, H.sb]);
-    g.missing.forEach(function (h) { problems.push({ game: "", field: "Games tab", message: "Missing column: " + h }); });
+    g.missing.forEach(function (h) { problems.push({ game: "", field: "Games tab", message: "Missing column: " + (LABEL[h] || h) }); missingCols.push("Games: " + (LABEL[h] || h)); });
     function bad(game, field, message) { problems.push({ game: game, field: field, message: message }); }
 
     var games = [], byId = {}, divTeams = {};
@@ -242,7 +243,7 @@
       dix[o.div].games.push(o);
     });
     games.forEach(function (o) { delete o._warnedA; delete o._warnedB; });
-    return { games: games, byId: byId, divisions: divs, teams: T.teams, problems: problems };
+    return { games: games, byId: byId, divisions: divs, teams: T.teams, problems: problems, missingColumns: missingCols };
   }
 
   var api = { build: build, csvRows: csvRows, nrm: nrm };

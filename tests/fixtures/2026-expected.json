@@ -1,0 +1,837 @@
+{
+ "40-01": {
+  "a": "Tesla Cleveland",
+  "b": "HRSOC Athletics",
+  "winner": "HRSOC Athletics"
+ },
+ "40-02": {
+  "a": "Hamilton Eagles 1",
+  "b": "St George – Canton",
+  "winner": "Hamilton Eagles 1"
+ },
+ "40-03": {
+  "a": "Orthodox BB United",
+  "b": "St George – Schererville",
+  "winner": "Orthodox BB United"
+ },
+ "40-04": {
+  "a": "Pittsburgh Serbs",
+  "b": "Hamilton Eagles 2",
+  "winner": "Pittsburgh Serbs"
+ },
+ "40-05": {
+  "a": "Slivoliers",
+  "b": "Hamilton Eagles 1",
+  "winner": "Slivoliers"
+ },
+ "40-06": {
+  "a": "St George – Canton",
+  "b": "Tesla Cleveland",
+  "winner": "St George – Canton"
+ },
+ "40-07": {
+  "a": "St George – Schererville",
+  "b": "Hamilton Eagles 2",
+  "winner": "Hamilton Eagles 2"
+ },
+ "40-08": {
+  "a": "Orthodox BB United",
+  "b": "Pittsburgh Serbs",
+  "winner": "Orthodox BB United"
+ },
+ "40-09": {
+  "a": "Slivoliers",
+  "b": "HRSOC Athletics",
+  "winner": "Slivoliers"
+ },
+ "40-10": {
+  "a": "Slivoliers",
+  "b": "Orthodox BB United",
+  "winner": "Slivoliers"
+ },
+ "40-11": {
+  "a": "St George – Canton",
+  "b": "Hamilton Eagles 2",
+  "winner": "St George – Canton"
+ },
+ "SM-01": {
+  "a": "Rockford Serbs",
+  "b": "St Lazarus",
+  "winner": "St Lazarus"
+ },
+ "SM-02": {
+  "a": "United Serbs – Milwaukee",
+  "b": "Bay Area Serbs",
+  "winner": "United Serbs – Milwaukee"
+ },
+ "SM-03": {
+  "a": "KK Akron",
+  "b": "Tesla Cleveland – White",
+  "winner": "KK Akron"
+ },
+ "SM-04": {
+  "a": "Cetnici 219",
+  "b": "Windsor Serbs 1",
+  "winner": "Cetnici 219"
+ },
+ "SM-05": {
+  "a": "Plum Serbs",
+  "b": "St Elijah 170 – Black",
+  "winner": "Plum Serbs"
+ },
+ "SM-06": {
+  "a": "Hamilton Eagles 1",
+  "b": "KC Serbs",
+  "winner": "Hamilton Eagles 1"
+ },
+ "SM-07": {
+  "a": "St Elijah 170 – Gold",
+  "b": "Burns Heights Serbs",
+  "winner": "St Elijah 170 – Gold"
+ },
+ "SM-08": {
+  "a": "St George – Schererville",
+  "b": "Boston Serbs",
+  "winner": "Boston Serbs"
+ },
+ "SM-09": {
+  "a": "White Eagles",
+  "b": "Klivlendski Vanzemaljci",
+  "winner": "White Eagles"
+ },
+ "SM-10": {
+  "a": "Chicago Stars",
+  "b": "Windsor Serbs 2",
+  "winner": "Chicago Stars"
+ },
+ "SM-11": {
+  "a": "Piano Serbs",
+  "b": "Racine United",
+  "winner": "Piano Serbs"
+ },
+ "SM-12": {
+  "a": "Hamilton Eagles 3",
+  "b": "KK Morava",
+  "winner": "Hamilton Eagles 3"
+ },
+ "SM-13": {
+  "a": "Duquesne Serbs",
+  "b": "Hamilton Eagles 2",
+  "winner": "Duquesne Serbs"
+ },
+ "SM-14": {
+  "a": "Serbian Eagles",
+  "b": "Tesla Cleveland",
+  "winner": "Tesla Cleveland"
+ },
+ "SM-15": {
+  "a": "Rockford Serbs",
+  "b": "Burns Heights Serbs",
+  "winner": "Rockford Serbs"
+ },
+ "SM-16": {
+  "a": "United Serbs – Milwaukee",
+  "b": "Cetnici 219",
+  "winner": "United Serbs – Milwaukee"
+ },
+ "SM-17": {
+  "a": "Klivlendski Vanzemaljci",
+  "b": "KC Serbs",
+  "winner": "KC Serbs"
+ },
+ "SM-18": {
+  "a": "St George – Schererville",
+  "b": "KK Morava",
+  "winner": "St George – Schererville"
+ },
+ "SM-19": {
+  "a": "Bay Area Serbs",
+  "b": "Windsor Serbs 1",
+  "winner": "Windsor Serbs 1"
+ },
+ "SM-20": {
+  "a": "Tesla Cleveland – White",
+  "b": "St Elijah 170 – Black",
+  "winner": "St Elijah 170 – Black"
+ },
+ "SM-21": {
+  "a": "KK Akron",
+  "b": "Plum Serbs",
+  "winner": "Plum Serbs"
+ },
+ "SM-22": {
+  "a": "St Lazarus",
+  "b": "St Elijah 170 – Gold",
+  "winner": "St Elijah 170 – Gold"
+ },
+ "SM-23": {
+  "a": "Boston Serbs",
+  "b": "Hamilton Eagles 3",
+  "winner": "Boston Serbs"
+ },
+ "SM-24": {
+  "a": "White Eagles",
+  "b": "Hamilton Eagles 1",
+  "winner": "Hamilton Eagles 1"
+ },
+ "SM-25": {
+  "a": "Racine United",
+  "b": "Serbian Eagles",
+  "winner": "Serbian Eagles"
+ },
+ "SM-26": {
+  "a": "Piano Serbs",
+  "b": "Tesla Cleveland",
+  "winner": "Piano Serbs"
+ },
+ "SM-27": {
+  "a": "Windsor Serbs 2",
+  "b": "Rockford Serbs",
+  "winner": "Windsor Serbs 2"
+ },
+ "SM-28": {
+  "a": "St George – Schererville",
+  "b": "Hamilton Eagles 2",
+  "winner": "Hamilton Eagles 2"
+ },
+ "SM-29": {
+  "a": "Boston Serbs",
+  "b": "Duquesne Serbs",
+  "winner": "Duquesne Serbs"
+ },
+ "SM-30": {
+  "a": "Chicago Stars",
+  "b": "St Elijah 170 – Gold",
+  "winner": "Chicago Stars"
+ },
+ "SM-31": {
+  "a": "Windsor Serbs 1",
+  "b": "St Elijah 170 – Black",
+  "winner": "Windsor Serbs 1"
+ },
+ "SM-32": {
+  "a": "Serbian Eagles",
+  "b": "KC Serbs",
+  "winner": "Serbian Eagles"
+ },
+ "SM-33": {
+  "a": "United Serbs – Milwaukee",
+  "b": "Plum Serbs",
+  "winner": "Plum Serbs"
+ },
+ "SM-34": {
+  "a": "Piano Serbs",
+  "b": "Hamilton Eagles 1",
+  "winner": "Piano Serbs"
+ },
+ "SM-35": {
+  "a": "Windsor Serbs 1",
+  "b": "Windsor Serbs 2",
+  "winner": "Windsor Serbs 1"
+ },
+ "SM-36": {
+  "a": "Serbian Eagles",
+  "b": "Hamilton Eagles 2",
+  "winner": "Serbian Eagles"
+ },
+ "SM-37": {
+  "a": "Chicago Stars",
+  "b": "Plum Serbs",
+  "winner": "Chicago Stars"
+ },
+ "SM-38": {
+  "a": "Piano Serbs",
+  "b": "Duquesne Serbs",
+  "winner": "Piano Serbs"
+ },
+ "SM-39": {
+  "a": "Windsor Serbs 1",
+  "b": "Serbian Eagles",
+  "winner": "Serbian Eagles"
+ },
+ "SM-40": {
+  "a": "Chicago Stars",
+  "b": "Piano Serbs",
+  "winner": "Chicago Stars"
+ },
+ "WO-01": {
+  "a": "St Elijah 170",
+  "b": "Hamilton Eagles",
+  "winner": "Hamilton Eagles"
+ },
+ "WO-02": {
+  "a": "St Lazarus",
+  "b": "Shadeland Serbs",
+  "winner": "St Lazarus"
+ },
+ "WO-03": {
+  "a": "St Elijah 170",
+  "b": "Tesla Cleveland",
+  "winner": "St Elijah 170"
+ },
+ "WO-04": {
+  "a": "St Lazarus",
+  "b": "Serbian Eagles",
+  "winner": "Serbian Eagles"
+ },
+ "WO-05": {
+  "a": "Tesla Cleveland",
+  "b": "Hamilton Eagles",
+  "winner": "Hamilton Eagles"
+ },
+ "WO-06": {
+  "a": "Serbian Eagles",
+  "b": "Shadeland Serbs",
+  "winner": "Serbian Eagles"
+ },
+ "WO-07": {
+  "a": "Serbian Eagles",
+  "b": "Hamilton Eagles",
+  "winner": "Hamilton Eagles"
+ },
+ "IB-01": {
+  "a": "St Lazarus",
+  "b": "HRSOC Athletics – Red",
+  "winner": "HRSOC Athletics – Red"
+ },
+ "IB-02": {
+  "a": "Tesla Cleveland – White",
+  "b": "Denver Serbs",
+  "winner": "Denver Serbs"
+ },
+ "IB-03": {
+  "a": "Tesla Cleveland – Blue",
+  "b": "HRSOC Athletics – Blue",
+  "winner": "Tesla Cleveland – Blue"
+ },
+ "IB-04": {
+  "a": "Hamilton Eagles 1",
+  "b": "Windsor Serbs",
+  "winner": "Hamilton Eagles 1"
+ },
+ "IB-05": {
+  "a": "MKE Ekipa",
+  "b": "Hamilton Eagles 2",
+  "winner": "MKE Ekipa"
+ },
+ "IB-06": {
+  "a": "Plum Serbs",
+  "b": "St George – Schererville",
+  "winner": "Plum Serbs"
+ },
+ "IB-07": {
+  "a": "HRSOC Athletics – Blue",
+  "b": "Windsor Serbs",
+  "winner": "HRSOC Athletics – Blue"
+ },
+ "IB-08": {
+  "a": "Tesla Cleveland – Blue",
+  "b": "Hamilton Eagles 1",
+  "winner": "Hamilton Eagles 1"
+ },
+ "IB-09": {
+  "a": "MKE Ekipa",
+  "b": "Denver Serbs",
+  "winner": "Denver Serbs"
+ },
+ "IB-10": {
+  "a": "Hamilton Eagles 2",
+  "b": "Tesla Cleveland – White",
+  "winner": "Hamilton Eagles 2"
+ },
+ "IB-11": {
+  "a": "St Lazarus",
+  "b": "HRSOC Athletics – Blue",
+  "winner": "St Lazarus"
+ },
+ "IB-12": {
+  "a": "Hamilton Eagles 2",
+  "b": "St George – Schererville",
+  "winner": "Hamilton Eagles 2"
+ },
+ "IB-13": {
+  "a": "HRSOC Athletics – Red",
+  "b": "Hamilton Eagles 1",
+  "winner": "Hamilton Eagles 1"
+ },
+ "IB-14": {
+  "a": "Denver Serbs",
+  "b": "Plum Serbs",
+  "winner": "Denver Serbs"
+ },
+ "IB-15": {
+  "a": "St Lazarus",
+  "b": "Hamilton Eagles 2",
+  "winner": "St Lazarus"
+ },
+ "IB-16": {
+  "a": "Hamilton Eagles 1",
+  "b": "Denver Serbs",
+  "winner": "Hamilton Eagles 1"
+ },
+ "IG-01": {
+  "a": "Denver Serbs",
+  "b": "Hamilton Eagles",
+  "winner": "Denver Serbs"
+ },
+ "IG-02": {
+  "a": "St Lazarus",
+  "b": "St Basil Lake Forest",
+  "winner": "St Lazarus"
+ },
+ "IG-03": {
+  "a": "St Basil Lake Forest",
+  "b": "Hamilton Eagles",
+  "winner": "Hamilton Eagles"
+ },
+ "IG-04": {
+  "a": "Denver Serbs",
+  "b": "St Lazarus",
+  "winner": "St Lazarus"
+ },
+ "IG-05": {
+  "a": "St Lazarus",
+  "b": "Hamilton Eagles",
+  "winner": "St Lazarus"
+ },
+ "IG-06": {
+  "a": "Denver Serbs",
+  "b": "St Basil Lake Forest",
+  "winner": "Denver Serbs"
+ },
+ "IG-07": {
+  "a": "Denver Serbs",
+  "b": "St Lazarus",
+  "winner": "Denver Serbs"
+ },
+ "JB-01": {
+  "a": "St Elijah 170",
+  "b": "Tesla Cleveland – White",
+  "winner": "St Elijah 170"
+ },
+ "JB-02": {
+  "a": "HRSOC Athletics – Red",
+  "b": "Plum Serbs",
+  "winner": "HRSOC Athletics – Red"
+ },
+ "JB-03": {
+  "a": "Windsor Serbs",
+  "b": "Hamilton Eagles 1",
+  "winner": "Hamilton Eagles 1"
+ },
+ "JB-04": {
+  "a": "Tesla Cleveland – Blue",
+  "b": "St Lazarus",
+  "winner": "St Lazarus"
+ },
+ "JB-05": {
+  "a": "Serbian Eagles",
+  "b": "St George – Schererville",
+  "winner": "Serbian Eagles"
+ },
+ "JB-06": {
+  "a": "Hamilton Eagles 2",
+  "b": "St Sava Milwaukee",
+  "winner": "St Sava Milwaukee"
+ },
+ "JB-07": {
+  "a": "Redwood Elite",
+  "b": "Lodge 223 – Massillon",
+  "winner": "Redwood Elite"
+ },
+ "JB-08": {
+  "a": "HRSOC Athletics – Red",
+  "b": "Redwood Elite",
+  "winner": "HRSOC Athletics – Red"
+ },
+ "JB-09": {
+  "a": "St Lazarus",
+  "b": "Serbian Eagles",
+  "winner": "St Lazarus"
+ },
+ "JB-10": {
+  "a": "St Elijah 170",
+  "b": "St Sava Milwaukee",
+  "winner": "St Elijah 170"
+ },
+ "JB-11": {
+  "a": "Tesla Cleveland – Blue",
+  "b": "St George – Schererville",
+  "winner": "St George – Schererville"
+ },
+ "JB-12": {
+  "a": "Plum Serbs",
+  "b": "Lodge 223 – Massillon",
+  "winner": "Plum Serbs"
+ },
+ "JB-13": {
+  "a": "Tesla Cleveland – White",
+  "b": "Hamilton Eagles 2",
+  "winner": "Hamilton Eagles 2"
+ },
+ "JB-14": {
+  "a": "Hamilton Eagles 1",
+  "b": "St Lazarus",
+  "winner": "St Lazarus"
+ },
+ "JB-15": {
+  "a": "HRSOC Athletics – Red",
+  "b": "St Elijah 170",
+  "winner": "St Elijah 170"
+ },
+ "JB-16": {
+  "a": "Windsor Serbs",
+  "b": "St George – Schererville",
+  "winner": "St George – Schererville"
+ },
+ "JB-17": {
+  "a": "Plum Serbs",
+  "b": "Hamilton Eagles 2",
+  "winner": "Plum Serbs"
+ },
+ "JB-18": {
+  "a": "St Lazarus",
+  "b": "St Elijah 170",
+  "winner": "St Lazarus"
+ },
+ "JB-19": {
+  "a": "St George – Schererville",
+  "b": "Plum Serbs",
+  "winner": "St George – Schererville"
+ },
+ "JG-01": {
+  "a": "HRSOC Athletics",
+  "b": "Windsor Serbs",
+  "winner": "HRSOC Athletics"
+ },
+ "JG-02": {
+  "a": "Windsor Serbs",
+  "b": "Tesla Cleveland",
+  "winner": "Tesla Cleveland"
+ },
+ "JG-03": {
+  "a": "HRSOC Athletics",
+  "b": "Hamilton Eagles",
+  "winner": "HRSOC Athletics"
+ },
+ "JG-04": {
+  "a": "Tesla Cleveland",
+  "b": "Hamilton Eagles",
+  "winner": "Tesla Cleveland"
+ },
+ "JG-05": {
+  "a": "Tesla Cleveland",
+  "b": "HRSOC Athletics",
+  "winner": "HRSOC Athletics"
+ },
+ "JG-06": {
+  "a": "Windsor Serbs",
+  "b": "Hamilton Eagles",
+  "winner": "Windsor Serbs"
+ },
+ "JG-07": {
+  "a": "HRSOC Athletics",
+  "b": "Tesla Cleveland",
+  "winner": "Tesla Cleveland"
+ },
+ "PA-01": {
+  "a": "Windsor Serbs",
+  "b": "Tesla Cleveland – White",
+  "winner": "Windsor Serbs"
+ },
+ "PA-02": {
+  "a": "Hamilton Eagles 1",
+  "b": "St Basil Lake Forest",
+  "winner": "Hamilton Eagles 1"
+ },
+ "PA-03": {
+  "a": "Tesla Cleveland – Blue",
+  "b": "Hamilton Eagles 3",
+  "winner": "Tesla Cleveland – Blue"
+ },
+ "PA-04": {
+  "a": "Serbian Eagles",
+  "b": "HRSOC Athletics – Red",
+  "winner": "HRSOC Athletics – Red"
+ },
+ "PA-05": {
+  "a": "St Sava Milwaukee",
+  "b": "St Lazarus",
+  "winner": "St Lazarus"
+ },
+ "PA-06": {
+  "a": "Lodge 223 – Massillon",
+  "b": "Hamilton Eagles 2",
+  "winner": "Lodge 223 – Massillon"
+ },
+ "PA-07": {
+  "a": "Plum Serbs",
+  "b": "HRSOC Athletics – White",
+  "winner": "Plum Serbs"
+ },
+ "PA-08": {
+  "a": "St George – Schererville",
+  "b": "HRSOC Athletics – Blue",
+  "winner": "St George – Schererville"
+ },
+ "PA-09": {
+  "a": "Hamilton Eagles 1",
+  "b": "Windsor Serbs",
+  "winner": "Hamilton Eagles 1"
+ },
+ "PA-10": {
+  "a": "Serbian Eagles",
+  "b": "Hamilton Eagles 3",
+  "winner": "Serbian Eagles"
+ },
+ "PA-11": {
+  "a": "HRSOC Athletics – Red",
+  "b": "Tesla Cleveland – Blue",
+  "winner": "Tesla Cleveland – Blue"
+ },
+ "PA-12": {
+  "a": "St Basil Lake Forest",
+  "b": "Tesla Cleveland – White",
+  "winner": "St Basil Lake Forest"
+ },
+ "PA-13": {
+  "a": "Plum Serbs",
+  "b": "Lodge 223 – Massillon",
+  "winner": "Lodge 223 – Massillon"
+ },
+ "PA-14": {
+  "a": "HRSOC Athletics – White",
+  "b": "Hamilton Eagles 2",
+  "winner": "Hamilton Eagles 2"
+ },
+ "PA-15": {
+  "a": "St Lazarus",
+  "b": "St George – Schererville",
+  "winner": "St Lazarus"
+ },
+ "PA-16": {
+  "a": "St Sava Milwaukee",
+  "b": "HRSOC Athletics – Blue",
+  "winner": "HRSOC Athletics – Blue"
+ },
+ "PA-17": {
+  "a": "Hamilton Eagles 1",
+  "b": "Tesla Cleveland – Blue",
+  "winner": "Hamilton Eagles 1"
+ },
+ "PA-18": {
+  "a": "St Lazarus",
+  "b": "Lodge 223 – Massillon",
+  "winner": "St Lazarus"
+ },
+ "PA-19": {
+  "a": "HRSOC Athletics – Blue",
+  "b": "Hamilton Eagles 2",
+  "winner": "HRSOC Athletics – Blue"
+ },
+ "PA-20": {
+  "a": "St Basil Lake Forest",
+  "b": "Serbian Eagles",
+  "winner": "Serbian Eagles"
+ },
+ "PA-21": {
+  "a": "HRSOC Athletics – Blue",
+  "b": "Serbian Eagles",
+  "winner": "HRSOC Athletics – Blue"
+ },
+ "PA-22": {
+  "a": "Hamilton Eagles 1",
+  "b": "St Lazarus",
+  "winner": "Hamilton Eagles 1"
+ },
+ "PGA-01": {
+  "a": "HRSOC Athletics",
+  "b": "Hamilton Eagles 2",
+  "winner": "HRSOC Athletics"
+ },
+ "PGA-02": {
+  "a": "Hamilton Eagles 1",
+  "b": "Tesla Cleveland",
+  "winner": "Hamilton Eagles 1"
+ },
+ "PGA-03": {
+  "a": "HRSOC Athletics",
+  "b": "Hamilton Eagles 1",
+  "winner": "Hamilton Eagles 1"
+ },
+ "PGA-04": {
+  "a": "Tesla Cleveland",
+  "b": "Hamilton Eagles 2",
+  "winner": "Hamilton Eagles 2"
+ },
+ "PGA-05": {
+  "a": "Tesla Cleveland",
+  "b": "HRSOC Athletics",
+  "winner": "Tesla Cleveland"
+ },
+ "PGA-06": {
+  "a": "Hamilton Eagles 1",
+  "b": "Hamilton Eagles 2",
+  "winner": "Hamilton Eagles 1"
+ },
+ "PGA-07": {
+  "a": "Hamilton Eagles 1",
+  "b": "Tesla Cleveland",
+  "winner": "Hamilton Eagles 1"
+ },
+ "PB-01": {
+  "a": "Tesla Cleveland",
+  "b": "St Elijah 170",
+  "winner": "Tesla Cleveland"
+ },
+ "PB-02": {
+  "a": "HRSOC Athletics – Red",
+  "b": "Lodge 223 – Massillon",
+  "winner": "Lodge 223 – Massillon"
+ },
+ "PB-03": {
+  "a": "St Sava Milwaukee",
+  "b": "Plum Serbs",
+  "winner": "St Sava Milwaukee"
+ },
+ "PB-04": {
+  "a": "St George – Schererville",
+  "b": "Windsor Serbs",
+  "winner": "St George – Schererville"
+ },
+ "PB-05": {
+  "a": "Hamilton Eagles 2",
+  "b": "St Lazarus",
+  "winner": "St Lazarus"
+ },
+ "PB-06": {
+  "a": "Hamilton Eagles 1",
+  "b": "St Basil Lake Forest",
+  "winner": "Hamilton Eagles 1"
+ },
+ "PB-07": {
+  "a": "Tesla Cleveland",
+  "b": "St Sava Milwaukee",
+  "winner": "Tesla Cleveland"
+ },
+ "PB-08": {
+  "a": "Lodge 223 – Massillon",
+  "b": "St Lazarus",
+  "winner": "Lodge 223 – Massillon"
+ },
+ "PB-09": {
+  "a": "HRSOC Athletics – Red",
+  "b": "Hamilton Eagles 2",
+  "winner": "HRSOC Athletics – Red"
+ },
+ "PB-10": {
+  "a": "St Elijah 170",
+  "b": "Plum Serbs",
+  "winner": "Plum Serbs"
+ },
+ "PB-11": {
+  "a": "Hamilton Eagles 1",
+  "b": "Tesla Cleveland",
+  "winner": "Hamilton Eagles 1"
+ },
+ "PB-12": {
+  "a": "Lodge 223 – Massillon",
+  "b": "St George – Schererville",
+  "winner": "St George – Schererville"
+ },
+ "PB-13": {
+  "a": "St Basil Lake Forest",
+  "b": "Plum Serbs",
+  "winner": "Plum Serbs"
+ },
+ "PB-14": {
+  "a": "HRSOC Athletics – Red",
+  "b": "Windsor Serbs",
+  "winner": "HRSOC Athletics – Red"
+ },
+ "PB-15": {
+  "a": "Hamilton Eagles 1",
+  "b": "St George – Schererville",
+  "winner": "Hamilton Eagles 1"
+ },
+ "PB-16": {
+  "a": "Plum Serbs",
+  "b": "HRSOC Athletics – Red",
+  "winner": "HRSOC Athletics – Red"
+ },
+ "PGB-01": {
+  "a": "St Sava Milwaukee",
+  "b": "Hamilton Eagles",
+  "winner": "Hamilton Eagles"
+ },
+ "PGB-02": {
+  "a": "HRSOC Athletics",
+  "b": "Lodge 223 – Massillon",
+  "winner": "HRSOC Athletics"
+ },
+ "PGB-03": {
+  "a": "Lodge 223 – Massillon",
+  "b": "Hamilton Eagles",
+  "winner": "Hamilton Eagles"
+ },
+ "PGB-04": {
+  "a": "HRSOC Athletics",
+  "b": "St Sava Milwaukee",
+  "winner": "HRSOC Athletics"
+ },
+ "PGB-05": {
+  "a": "Lodge 223 – Massillon",
+  "b": "St Sava Milwaukee",
+  "winner": "St Sava Milwaukee"
+ },
+ "PGB-06": {
+  "a": "HRSOC Athletics",
+  "b": "Hamilton Eagles",
+  "winner": "HRSOC Athletics"
+ },
+ "PGB-07": {
+  "a": "HRSOC Athletics",
+  "b": "Hamilton Eagles",
+  "winner": "HRSOC Athletics"
+ },
+ "WW-01": {
+  "a": "Lodge 223 – Massillon",
+  "b": "Windsor Serbs",
+  "winner": null
+ },
+ "WW-02": {
+  "a": "Pittsburgh Lil Serbs",
+  "b": "Tesla Cleveland",
+  "winner": null
+ },
+ "WW-03": {
+  "a": "Hamilton Eagles",
+  "b": "HRSOC Athletics",
+  "winner": null
+ },
+ "WW-04": {
+  "a": "St George – Schererville",
+  "b": "St Elijah 170",
+  "winner": null
+ },
+ "WW-05": {
+  "a": "Lodge 223 – Massillon",
+  "b": "Pittsburgh Lil Serbs",
+  "winner": null
+ },
+ "WW-06": {
+  "a": "Windsor Serbs",
+  "b": "HRSOC Athletics",
+  "winner": null
+ },
+ "WW-07": {
+  "a": "Hamilton Eagles",
+  "b": "St George – Schererville",
+  "winner": null
+ },
+ "WW-08": {
+  "a": "St Elijah 170",
+  "b": "Tesla Cleveland",
+  "winner": null
+ }
+}
