@@ -76,3 +76,7 @@ Each prints `✅ N passed, 0 failed` and exits 0 when everything is right.
 - **Winners:** the higher score, or A/B in Winner (no score) when there is no score.
 - **Advancing:** a blank team cell is filled from the game named in another row's Winner goes to / Loser goes to. A typed team that disagrees with the bracket is kept and reported.
 - **Bracket side:** win and you advance; lose your opening game and you go to the consolation side, which has its own final. A division with no links at all is a pool, shown with standings.
+
+## Weekly check of snfchicago.com
+
+`watch/snapshot.py` prints the visible text of every page on snfchicago.com plus the photos, videos and PDFs it uses. `watch/snfchicago.txt` is the last copy that was brought into this guide. Once a week a scheduled Claude task runs the script, compares, and when snfchicago.com has something new (schedule, lodging, sponsors, a new photo or video), adds it here in all three languages, runs the tests, pushes, and updates `watch/snfchicago.txt`. When nothing changed it stops without touching the repo.
