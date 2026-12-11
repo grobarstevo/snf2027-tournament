@@ -15,9 +15,12 @@ const txt = el => (el ? el.textContent : "").replace(/\s+/g, " ").trim();
 function boot(lang, opts) {
   opts = opts || {};
   const dom = new JSDOM(PAGE, { runScripts: "outside-only", url: "https://snf2027.netlify.app/" + (opts.query || "") });
+  /* jsdom has no video playback: a tiny stand-in that keeps play/pause state */
+  (function(W){var P=W.HTMLMediaElement.prototype;Object.defineProperty(P,"paused",{configurable:true,get:function(){return this.__p!==false;}});P.play=function(){this.__p=false;this.dispatchEvent(new W.Event("play"));return Promise.resolve();};P.pause=function(){this.__p=true;this.dispatchEvent(new W.Event("pause"));};P.load=function(){};})(dom.window);
   const w = dom.window, document = w.document;
   w.localStorage.setItem("snfLang", lang || "en");
   if (opts.fetch) w.fetch = opts.fetch;
+  if (opts.reducedMotion) w.matchMedia = q => ({ matches: /reduce/.test(q), media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
   const sb = { window: w, document, console: { log() {}, warn() {}, error() {} }, setInterval: () => 0, clearInterval: () => {},
     setTimeout: (f) => { try { f(); } catch (e) {} return 0; }, fetch: opts.fetch, location: w.location, localStorage: w.localStorage, navigator: w.navigator };
   vm.createContext(sb);
@@ -158,7 +161,7 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     ok(/27/.test(txt(document.querySelector("h1"))), "[" + lang + "] title says SNF 27");
     ok(/Chicago|Čikag|Чикаг/.test(txt(document.querySelector("header.hero"))), "[" + lang + "] header says Chicago");
     ok(/5701 N Redwood/.test(txt(document.getElementById("tab-social"))), "[" + lang + "] grounds at 5701 N Redwood Dr");
-    ok(/2027/.test(txt(document.getElementById("routes"))), "[" + lang + "] shuttles say 2027 details are coming");
+    ok(document.querySelector('#tab-shuttle a[href="https://snfchicago.com/lodging/"]') && txt(document.getElementById("routes")) === "", "[" + lang + "] shuttles point to snfchicago.com/lodging until routes are set");
   }
 
   /* 8. directions: the grounds navigate; courts without a 2027 gym show no dead button */
@@ -188,6 +191,69 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     ok(document.getElementById("teamPick").value === "HRSOC Chicago", "HRSOC Chicago followed by default");
     run('document.getElementById("teamPick").value="Plum Serbs";onTeamPick();');
     ok(run('localStorage.getItem("snfFollow")') === "Plum Serbs" && /Plum Serbs/.test(txt(document.getElementById("teamView"))), "switching team persists and redraws");
+  }
+
+  /* 10. SNF Chicago look: countdown, hero video, footer, icons (from snfchicago.com) */
+  {
+    ok(/const COUNTDOWN_AT="2027-06-10T00:00:00-05:00"/.test(PAGE), "countdown targets midnight June 10 2027, Chicago time (same as snfchicago.com)");
+    ok(/const TOURNEY_START="2027-06-09"/.test(PAGE) && /const TOURNEY_END="2027-06-14"/.test(PAGE), "auto-refresh window is the tournament week");
+    const { document, run } = boot("en");
+    const cd = () => txt(document.getElementById("cdown"));
+    run('renderCountdown(Date.parse("2026-12-10T21:00:00-06:00"))');
+    ok(/Tournament starts in/.test(cd()) && document.querySelectorAll("#cdown .cdcell").length === 4, "before: Days / Hours / Minutes / Seconds");
+    ok(document.querySelector('#cdown [data-cd="d"]').textContent === "181", "Dec 10 2026, 9 PM → 181 days to go");
+    run('renderCountdown(Date.parse("2027-06-09T22:58:30-05:00"))');
+    ok(["d", "h", "m", "s"].map(k => document.querySelector('#cdown [data-cd="' + k + '"]').textContent).join(":") === "0:01:01:30", "the night before: 0 days 01:01:30");
+    ok(/starts in 0 days/.test(document.getElementById("cdown").getAttribute("aria-label")), "countdown has a readable label for screen readers");
+    run('renderCountdown(Date.parse("2027-06-11T15:00:00-05:00"))');
+    ok(/SNF 2027 is on · Day 2 of 4/.test(cd()) && document.querySelector("#cdown .cta"), "June 11: live banner, Day 2 of 4, with a jump to live scores");
+    ok(/goTab\('sched'\)/.test(document.querySelector("#cdown .cta").getAttribute("onclick")), "live banner button calls goTab('sched')");
+    run("goTab('sched')");
+    ok(document.getElementById("tabbtn-sched").classList.contains("on"), "the live-scores jump opens Brackets");
+    run('renderCountdown(Date.parse("2027-06-13T23:59:00-05:00"))');
+    ok(/Day 4 of 4/.test(cd()), "Sunday night is still Day 4");
+    run('renderCountdown(Date.parse("2027-06-14T09:00:00-05:00"))');
+    ok(/See you at SNF 2028/.test(cd()) && !document.querySelector("#cdown .cdcell"), "after the tournament: thank-you line, no numbers");
+    const sr = boot("sr-Latn"); sr.run('renderCountdown(Date.parse("2026-12-10T21:00:00-06:00"))');
+    ok(/Turnir počinje za/.test(txt(sr.document.getElementById("cdown"))) && /Dana/.test(txt(sr.document.getElementById("cdown"))), "[sr-Latn] countdown in Serbian");
+    const cy = boot("sr-Cyrl"); cy.run('renderCountdown(Date.parse("2027-06-11T15:00:00-05:00"))');
+    ok(/у току/.test(txt(cy.document.getElementById("cdown"))) && /2\. дан од 4/.test(txt(cy.document.getElementById("cdown"))), "[sr-Cyrl] live banner in Cyrillic");
+    ok(/СНФ Чикаго/.test(txt(cy.document.querySelector("h1"))) && /10–13\. јун 2027/.test(txt(cy.document.querySelector(".topstrip"))), "[sr-Cyrl] title and dates in Cyrillic");
+
+    /* hero video */
+    const v = document.getElementById("heroVid");
+    ok(v && v.hasAttribute("muted") && v.hasAttribute("playsinline") && v.getAttribute("poster") === "media/hero-poster.jpg", "hero video: muted, inline, poster photo");
+    ok(fs.existsSync(path.join(DIR, "media/hero.mp4")) && fs.statSync(path.join(DIR, "media/hero.mp4")).size < 3e6, "hero video is self-hosted and under 3 MB");
+    ok(!v.paused && /Pause video/.test(txt(document.getElementById("vidBtn"))), "video plays by default, with a Pause button");
+    run("toggleVid()");
+    ok(v.paused && /Play video/.test(txt(document.getElementById("vidBtn"))) && document.getElementById("vidBtn").getAttribute("aria-pressed") === "true", "Pause stops it and the button says Play video");
+    run("toggleVid()");
+    ok(!v.paused, "Play starts it again");
+    const rm = boot("en", { reducedMotion: true });
+    ok(rm.document.getElementById("heroVid").paused && rm.document.getElementById("heroVid").getAttribute("preload") === "none", "reduced motion: the video never starts or downloads");
+    ok(/Pusti video|Pauziraj video/.test(txt(boot("sr-Latn").document.getElementById("vidBtn"))), "[sr-Latn] video button translated");
+    const sw = rd("sw.js");
+    ok(/headers\.get\('range'\)/.test(sw) && !/'\.\/media\/hero\.mp4'/.test(sw), "service worker leaves the video alone (iPhone range requests)");
+    ["media/hero-poster.jpg", "media/snf-logo-160.png", "fonts/oswald-latin.woff2", "fonts/oswald-cyrillic.woff2"].forEach(f => ok(sw.indexOf("'./" + f + "'") >= 0 && fs.existsSync(path.join(DIR, f)), "offline copy of " + f));
+
+    /* look */
+    ok(/<meta name="theme-color" content="#19254a">/.test(PAGE) && /--navy:#19254a/.test(PAGE) && /--red:#c1323b/.test(PAGE) && /--bg:#f5f2eb/.test(PAGE), "snfchicago.com colors: navy, red, paper");
+    ok(!/Barlow/.test(PAGE) && /font-family:Oswald/.test(PAGE), "headings use Oswald (has Cyrillic) instead of Barlow");
+    const m = JSON.parse(rd("site.webmanifest"));
+    ok(m.theme_color === "#19254a" && m.background_color === "#f5f2eb", "home-screen colors match");
+    const png = f => { const b = fs.readFileSync(path.join(DIR, f)); return b.readUInt32BE(16) + "x" + b.readUInt32BE(20); };
+    ok(png("icon-192.png") === "192x192" && png("icon-512.png") === "512x512" && png("icon-maskable-512.png") === "512x512" && png("apple-touch-icon.png") === "180x180", "SNF Chicago 2027 logo icons at the right sizes");
+    ok(document.querySelector(".brandbar img[src='media/snf-logo-160.png']") && document.querySelector(".topstrip .cstars"), "brand bar with the logo, top strip with the Chicago stars");
+    ok(/One community/.test(txt(document.querySelector(".ticker"))), "red ticker");
+
+    /* footer + links to the official site */
+    const links = [...document.querySelectorAll("footer a[href^='https://snfchicago.com/']")];
+    ok(links.length >= 8 && links.every(a => a.target === "_blank" && /noopener/.test(a.rel)), "footer links to snfchicago.com pages, opening safely in a new tab (" + links.length + ")");
+    ok(document.querySelector("footer a[href='mailto:snfchicago@hrsoc.org']"), "footer email snfchicago@hrsoc.org");
+    ok(document.querySelector("#sponsor a[href='https://snfchicago.com/sponsorships/']") && /More than a basketball tournament/.test(txt(document.getElementById("welcome"))), "Home: welcome and Become a sponsor, from snfchicago.com");
+    ok(document.querySelector('#tab-social a[href="https://snfchicago.com/weekend-schedule/"]'), "Picnic tab points to the weekend schedule page");
+    const srw = boot("sr-Latn").document;
+    ok(!/More than a|Help make|Become a sponsor|Weekend Schedule|Let’s stay/.test(txt(srw.getElementById("welcome")) + txt(srw.getElementById("sponsor")) + txt(srw.querySelector("footer"))), "[sr-Latn] welcome, sponsor and footer fully translated");
   }
 
   console.log("\n" + (fail ? "❌ " : "✅ ") + pass + " passed, " + fail + " failed");

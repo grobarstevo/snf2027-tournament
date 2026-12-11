@@ -8,6 +8,8 @@ const SNAP_G=fs.readFileSync(path.join(dir,"data","games.csv"),"utf8"),SNAP_T=fs
 let pass=0,fail=0;const ok=(c,m)=>{c?pass++:(fail++,console.log("  ❌ "+m));};
 function boot(lang){
   const dom=new JSDOM(PAGE,{runScripts:"outside-only",url:"https://x.netlify.app/",pretendToBeVisual:true});
+  /* jsdom has no video playback: a tiny stand-in that keeps play/pause state */
+  (function(W){var P=W.HTMLMediaElement.prototype;Object.defineProperty(P,"paused",{configurable:true,get:function(){return this.__p!==false;}});P.play=function(){this.__p=false;this.dispatchEvent(new W.Event("play"));return Promise.resolve();};P.pause=function(){this.__p=true;this.dispatchEvent(new W.Event("pause"));};P.load=function(){};})(dom.window);
   const {window}=dom;const document=window.document;window.localStorage.setItem("snfLang",lang);
   const sb={window,document,console,setInterval:()=>0,clearInterval:()=>{},setTimeout:(f)=>{try{f()}catch(e){};return 0},
     fetch:undefined,location:window.location,localStorage:window.localStorage,navigator:window.navigator};
@@ -78,7 +80,11 @@ ok(/forced-colors:active/.test(PAGE),"forced-colors support");
   const Lm=h=>{h=h.replace("#","");const c=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];};
   const cr=(a,b)=>{const x=[Lm(a),Lm(b)].sort((p,q)=>q-p);return (x[0]+.05)/(x[1]+.05);};
   const t=(PAGE.match(/--red-t:(#[0-9A-Fa-f]{6})/)||[])[1];
-  ok(t&&cr(t,"#141F33")>=4.5,"text red ≥4.5:1 on cards ("+(t?cr(t,"#141F33").toFixed(2):"?")+")");
+  ok(t&&cr(t,"#ffffff")>=4.5,"text red ≥4.5:1 on white cards ("+(t?cr(t,"#ffffff").toFixed(2):"?")+")");
+  ok(t&&cr(t,"#f5f2eb")>=4.5,"text red ≥4.5:1 on the paper background ("+(t?cr(t,"#f5f2eb").toFixed(2):"?")+")");
+  const mut=(PAGE.match(/--mut:(#[0-9A-Fa-f]{6})/)||[])[1];
+  ok(mut&&cr(mut,"#f5f2eb")>=4.5&&cr(mut,"#ffffff")>=4.5,"muted text ≥4.5:1 on paper and white ("+(mut?cr(mut,"#f5f2eb").toFixed(2):"?")+")");
+  ok(cr("#ffffff","#c1323b")>=4.5,"white on the red buttons and ticker ≥4.5:1");
 }
 
 /* link previews + polling hygiene */

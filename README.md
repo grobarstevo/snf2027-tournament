@@ -1,6 +1,6 @@
-# SNF 27 Basketball: tournament site
+# SNF Chicago 2027: tournament site
 
-The site for the 87th SNF basketball tournament, hosted by HRSOC at Holy Resurrection Serbian Orthodox Cathedral, 5701 N Redwood Dr, Chicago, June 2027. It is a single page that works on phones, installs to the home screen, works offline, and reads live scores from one Google Sheet. It comes in English, Serbian Latin and Serbian Cyrillic.
+The site for the 87th SNF basketball tournament, hosted by HRSOC at Holy Resurrection Serbian Orthodox Cathedral, 5701 N Redwood Dr, Chicago, June 10–13, 2027. It is a single page that works on phones, installs to the home screen, works offline, and reads live scores from one Google Sheet. It comes in English, Serbian Latin and Serbian Cyrillic.
 
 ## What's in the repo
 
@@ -12,8 +12,17 @@ The site for the 87th SNF basketball tournament, hosted by HRSOC at Holy Resurre
 | `_redirects` | Netlify relay: `/gs/<tab>` reads that tab from the Google Sheet. |
 | `_headers` | Caching and security headers. |
 | `sw.js` | Offline support (service worker). |
-| `site.webmanifest`, icons, `social-card.jpg` | Home-screen install and link previews. |
+| `site.webmanifest`, icons, `social-card.jpg` | Home-screen install and link previews. The icons are the SNF Chicago 2027 logo from snfchicago.com. |
+| `media/` | From snfchicago.com: the hero video (`hero.mp4`, re-encoded to 1.5 MB, no sound), its still photo, and the logo. |
+| `fonts/` | Oswald, the heading font (works in Cyrillic and offline). |
 | `tests/` | Five test files (below). |
+
+## The look
+
+The site follows the official tournament site, [snfchicago.com](https://snfchicago.com/), run by the same host committee: its navy, red and paper colors, the top strip with the Chicago stars, the video hero with the countdown, the red "One community" ticker, the welcome and sponsor text, and the footer links back to its pages (weekend schedule, lodging, visiting lodges, history, sponsorships, sponsors, contact).
+
+- **Countdown:** to `COUNTDOWN_AT` (midnight June 10, 2027, Chicago time, the same moment snfchicago.com counts to). June 10–13 it turns into "SNF 2027 is on · Day N of 4" with a button to live scores; after `EVENT_END` it says thank you.
+- **Hero video:** muted and looping, with a Pause button. It never downloads for people who turned on reduced motion or data saver (they see the still photo), it pauses when scrolled out of view, and the offline copy skips it.
 
 ## How the site gets its data
 
@@ -35,24 +44,24 @@ Everything below is marked `TEMPLATE` in `index.html`.
 | What | Where | Now |
 |---|---|---|
 | Practice tag | `PRACTICE` in `index.html` | `true`: shows "Practice mode — 2026 games loaded for testing". Set to `false` when the real 2027 games are in. |
-| Dates | `TOURNEY_START`, `TOURNEY_END` | All of June 2027. Set to the real Thursday to Sunday. |
+| Dates | `TOURNEY_START`, `TOURNEY_END`, `COUNTDOWN_AT`, `EVENT_END` | June 10–13, 2027 (from snfchicago.com). |
 | The sheet | `SHEET_ID` in `index.html` **and** the ID in `_redirects` | The test copy with 2026 games. Both must match. |
 | Gyms | `LOCS` and `LOC_ALIAS` | Only the Cathedral grounds. Each gym added turns its court chips into direction buttons, and the "tap a gym" hints appear by themselves. |
-| Hotels and shuttles | `ROUTES`, `HOTEL_CITY` | Empty; the tab says details are coming. |
-| Picnic and food, rules, header dates | `I18N` keys `soc_soon`, `rules_note`, `hdr_sub`, `fri_full`, `sat_full` | Placeholders. |
+| Hotels and shuttles | `ROUTES`, `HOTEL_CITY` | Empty; the tab links to snfchicago.com/lodging until routes are set. |
+| Picnic and food, rules | `I18N` keys `soc_soon`, `rules_note` | Placeholders; the Picnic tab links to snfchicago.com/weekend-schedule. |
 | Saved copy | `data/games.csv`, `data/teams.csv` | 2026 games. Replace with a CSV download of the 2027 Games and Teams tabs. |
-| Offline cache | `VER` in `sw.js` | `snf27-v2`. Bump it (v2, v3…) on every deploy so phones pick up the new version. |
+| Offline cache | `VER` in `sw.js` | `snf27-v3`. Bump it (v2, v3…) on every deploy so phones pick up the new version. |
 
 ## Tests
 
 Run from the repo folder (jsdom needed for the page tests: `npm install jsdom`):
 
 ```
-node tests/test-engine.js     # 37 checks: the sheet engine against all 167 games of 2026
-node tests/test-site.js       # 78 checks: the 2027 page in all three languages
-node tests/test-offline.js    # 25 checks: offline and the service worker
+node tests/test-engine.js     # 39 checks: the sheet engine against all 167 games of 2026
+node tests/test-site.js       # 121 checks: the 2027 page in all three languages, countdown, video, look
+node tests/test-offline.js    # 30 checks: offline and the service worker
 node tests/test-swipe.js      # 27 checks: swiping and arrow keys between tabs
-node tests/test-a11y.js       # 55 checks: accessibility and the 2026 audit fixes
+node tests/test-a11y.js       # 58 checks: accessibility and the 2026 audit fixes
 ```
 
 Each prints `✅ N passed, 0 failed` and exits 0 when everything is right.

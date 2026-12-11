@@ -41,6 +41,8 @@ ok(/addEventListener\("online"/.test(page),"online listener wired");
 let code=page.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/\nif\(window\.fetch\)\{[\s\S]*?\n\}\n/,"\n");
 ["en","sr-Cyrl"].forEach(lang=>{
   const dom=new JSDOM(page,{runScripts:"outside-only",url:"https://x.netlify.app/"});
+  /* jsdom has no video playback: a tiny stand-in that keeps play/pause state */
+  (function(W){var P=W.HTMLMediaElement.prototype;Object.defineProperty(P,"paused",{configurable:true,get:function(){return this.__p!==false;}});P.play=function(){this.__p=false;this.dispatchEvent(new W.Event("play"));return Promise.resolve();};P.pause=function(){this.__p=true;this.dispatchEvent(new W.Event("pause"));};P.load=function(){};})(dom.window);
   const {window}=dom;window.localStorage.setItem("snfLang",lang);
   Object.defineProperty(window.navigator,"onLine",{value:false,configurable:true});
   const c={window,document:window.document,console,setInterval:()=>0,clearInterval:()=>{},setTimeout:()=>0,

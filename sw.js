@@ -8,14 +8,15 @@
    Strategy, per request type:
      • the page itself  -> network first, fall back to the saved copy
        (so a new deploy always shows up immediately when online — no stale page)
-     • icons / manifest -> saved copy first (instant load, refreshed quietly)
+     • icons / manifest / fonts / photo -> saved copy first (instant, refreshed quietly)
+     • the hero video   -> never cached (too big; offline shows the still photo)
      • /gs/ live scores -> network first, saved copy as fallback
        (offline you see the LAST SYNCED scores instead of an error)
 
    BUMP `VER` whenever you deploy a new index.html. That wipes the old cache
    on every visitor's phone and pulls the new files down.
    ========================================================================== */
-const VER   = 'snf27-v2';
+const VER   = 'snf27-v3';
 const CACHE = 'snf-cache-' + VER;
 
 /* Files that make up the app. Everything here is saved on first visit. */
@@ -29,7 +30,12 @@ const SHELL = [
   './apple-touch-icon.png',
   './icon-192.png',
   './icon-512.png',
-  './icon-maskable-512.png'
+  './icon-maskable-512.png',
+  './media/hero-poster.jpg',
+  './media/snf-logo-160.png',
+  './fonts/oswald-latin.woff2',
+  './fonts/oswald-latin-ext.woff2',
+  './fonts/oswald-cyrillic.woff2'
 ];
 
 self.addEventListener('install', function (e) {
@@ -64,6 +70,11 @@ self.addEventListener('fetch', function (e) {
 
   const url = new URL(req.url);
   const sameOrigin = (url.origin === self.location.origin);
+
+  /* ---- 0. the hero video: straight to the network. Phones ask for video in
+     byte ranges, and answering those from the cache breaks playback on iPhone.
+     It is decoration only; offline the still photo shows instead. ---- */
+  if (req.headers.get('range') || /\.(mp4|webm|mov)$/i.test(url.pathname)) return;
 
   /* ---- 1. live scores: network first, last-synced copy as fallback ---- */
   if (sameOrigin && url.pathname.indexOf('/gs/') === 0) {

@@ -8,6 +8,8 @@ let code=page.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/\nif\(window\.fe
 
 function boot(){
   const dom=new JSDOM(page,{runScripts:"outside-only",url:"https://x.netlify.app/",pretendToBeVisual:true});
+  /* jsdom has no video playback: a tiny stand-in that keeps play/pause state */
+  (function(W){var P=W.HTMLMediaElement.prototype;Object.defineProperty(P,"paused",{configurable:true,get:function(){return this.__p!==false;}});P.play=function(){this.__p=false;this.dispatchEvent(new W.Event("play"));return Promise.resolve();};P.pause=function(){this.__p=true;this.dispatchEvent(new W.Event("pause"));};P.load=function(){};})(dom.window);
   const {window}=dom;const document=window.document;
   const sb={window,document,console,setInterval:()=>0,clearInterval:()=>{},setTimeout:(f)=>{try{f()}catch(e){};return 0},
     fetch:undefined,location:window.location,localStorage:window.localStorage,navigator:window.navigator,Date};
