@@ -314,7 +314,14 @@ footer.foot{background:var(--navy);color:#c6d2df;margin-top:22px;font-size:13px;
 .fconnect a.mail{display:inline-block;color:#fff;font-size:17px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding:8px 0 6px;margin-top:4px}
 .fhost{color:#aebdcb;font-size:12.5px;margin-top:8px}
 .fbottom{border-top:1px solid rgba(255,255,255,.14);margin-top:22px}
-.fbottom .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));font-size:11.5px;color:#aebdcb}
+.fbottom .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px;font-size:11.5px;color:#aebdcb}
+/* live-sheet status + Refresh: the last line of the page */
+.fsync{background:var(--deep);border-top:1px solid rgba(255,255,255,.1)}
+.fsync .syncrow{margin:0;padding-top:12px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.fsync .syncline{color:#c6d2df}
+.fsync .syncline.ok{color:#7ee2a1}
+.fsync .syncline.bad{color:#ff9b9b}
+.fsync .syncbtn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
 .fbottom a{color:#fff}
 .fbottom .cstars{margin-left:auto;color:var(--coral)}
 @media(min-width:760px){.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}.flinks{margin-top:0}.fconnect{margin-top:0}}
@@ -385,6 +392,7 @@ footer.foot{background:var(--navy);color:#c6d2df;margin-top:22px;font-size:13px;
 @media (hover:hover){
  .tabs button,.chips button,.chip,.syncbtn,.langpick button,.navbtn,.altbtn,.cta{transition:border-color .15s,color .15s,background-color .15s,opacity .15s}
  .tabs button:not(.on):hover,.chips button:not(.on):hover,.chip:hover,.syncbtn:hover{border-color:var(--navy)}
+ .fsync .syncbtn:hover{border-color:#fff;background:rgba(255,255,255,.08)}
  .langpick button:not(.on):hover{background:var(--soft)}
  .navbtn:hover,.cta:hover{background:var(--red-d)}
  .altbtn:hover{background:var(--navy);color:#fff}
@@ -443,7 +451,7 @@ footer.foot{background:var(--navy);color:#c6d2df;margin-top:22px;font-size:13px;
 </div></div>
 <div class="flag"></div>
 <header class="hero">
-  <video id="heroVid" muted loop playsinline preload="none" poster="media/hero-poster.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture><source src="media/hero.mp4" type="video/mp4"></video>
+  <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture><source src="media/hero.mp4" type="video/mp4"></video>
   <div class="wrap">
     <div class="eyebrow" data-i18n="hero_eyebrow">Serbian National Federation · Basketball</div>
     <h1 class="title" data-i18n="hero_title">SNF Chicago<br><span class="n">2027.</span></h1>
@@ -496,7 +504,6 @@ footer.foot{background:var(--navy);color:#c6d2df;margin-top:22px;font-size:13px;
     <select id="teamPick" onchange="onTeamPick()"><option>HRSOC Chicago</option></select>
   </div>
   <div id="hrsocView">
-  <div class="syncrow" style="margin:-2px 2px 12px"><span class="syncline" data-i18n="live_connect">Live scores: connecting…</span><button class="syncbtn" onclick="syncNow()" data-i18n="refresh">↻ Refresh</button></div>
   <div id="teamView"></div>
   </div>
   <div class="card welcome" id="welcome">
@@ -539,7 +546,6 @@ footer.foot{background:var(--navy);color:#c6d2df;margin-top:22px;font-size:13px;
     <button onclick="setSide('consol',this)" data-i18n="br_side_consol">🩹 Consolation</button>
   </div>
   <div class="hintline" data-i18n="br_hint"><span class="gymhint">Tap a <b>gym chip</b> on any game for directions. </span><span style="color:var(--red);font-weight:700">Red-edged games = your team.</span></div>
-  <div class="syncrow"><span class="syncline" data-i18n="live_connect">Live scores: connecting…</span><button class="syncbtn" onclick="syncNow()" data-i18n="refresh_scores">↻ Refresh scores</button></div>
   <div id="sheetCheck"></div>
   <div id="games"></div>
 </section>
@@ -638,6 +644,7 @@ footer.foot{background:var(--navy);color:#c6d2df;margin-top:22px;font-size:13px;
     <div class="fconnect"><div class="ft" data-i18n="foot_connect">Let’s stay connected</div><a class="mail" href="mailto:snfchicago@hrsoc.org">snfchicago@hrsoc.org ↗</a><div class="fhost" data-i18n="top_host">Hosted by Holy Resurrection Serbian Orthodox Cathedral</div></div>
   </div>
   <div class="fbottom"><div class="wrap"><span><span data-i18n="foot_official">Official tournament site:</span> <a href="https://snfchicago.com/" target="_blank" rel="noopener">snfchicago.com</a></span><span class="cstars" aria-hidden="true">✶ ✶ ✶ ✶</span></div></div>
+  <div class="fsync"><div class="wrap syncrow" id="syncRow"><span class="syncline" data-i18n="live_connect">Live scores: connecting…</span><button class="syncbtn" type="button" onclick="syncNow()" data-i18n="refresh_scores">↻ Refresh scores</button></div></div>
 </footer>
 <div class="scrim" id="scrim" onclick="closeSheet()"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Choose a navigation app">
@@ -881,7 +888,6 @@ function nav(k){var L=LOCS[k]||LOCS[baseLoc(k)];if(L)go(L.maps);}
 function g2(q){go(q);}
 function hasGymLinks(){return !!(TOURN&&TOURN.games.some(function(g){return baseLoc(g.court);}));}
 function gymHint(){return hasGymLinks()?" "+L("Tap a gym chip for directions.","Dodirnite oznaku sale za uputstva."):"";}
-function srcLine(){return (SYNCSTATE.when&&!SYNCSTATE.fail?L("Live from the official sheet.","Uživo sa zvaničnog lista."):L("From the saved schedule.","Iz sačuvanog rasporeda."))+gymHint();}
 function baseLoc(c){
  if(!c)return null;var u=String(c).toUpperCase().trim();
  if(LOCS[u])return u;
@@ -1229,7 +1235,7 @@ function renderTeamView(club){
  var nd=Object.keys(divs).length, isMine=(club===FOLLOW), accent=isMine?"var(--red-t)":"var(--gold)";
  var head='<div class="card" style="border-left:5px solid '+accent+'"><h3>'+(isMine?"⭐ ":"")+club+'</h3>'+
   '<div class="coach">'+rows.length+' '+plural(rows.length,"game","games","utakmica","utakmice","utakmica")+' · '+w+'–'+l+' '+L("record","skor")+' · '+nd+' '+plural(nd,"division","divisions","divizija","divizije","divizija")+'</div>'+
-  '<div class="hintline" style="margin:6px 0 0">'+srcLine()+'</div></div>';
+  (gymHint()?'<div class="hintline" style="margin:6px 0 0">'+gymHint().trim()+'</div>':'')+'</div>';
  var body=rows.length?rows.map(function(r){
   var res="";
   if(r.ms!=null&&r.os!=null)res=' <span class="scr'+(r.win?' win':'')+'">'+(r.win?"W":"L")+' '+r.ms+'–'+r.os+'</span>';
@@ -1565,16 +1571,13 @@ function goTab(id){
  try{var a=document.getElementById("tabsAnchor");if(a)window.scrollTo({top:a.getBoundingClientRect().top+(window.scrollY||0),behavior:(window.RM&&window.RM()?"auto":"smooth")});}catch(e){}
 }
 /* ================= HERO VIDEO (from snfchicago.com) =================
-   Muted, looping backdrop. Never downloads for people who asked for reduced
-   motion or data saving (they see the still photo), pauses when scrolled away,
-   and the Pause button is always there (WCAG 2.2.2). */
-var VID={user:null};
+   Muted, looping backdrop that plays as soon as the page opens and keeps
+   playing until the person taps Pause (WCAG 2.2.2). If the phone blocks
+   autoplay (iPhone Low Power Mode, some data savers) it starts on the first
+   tap. It rests while scrolled out of view or while the app is in the
+   background, and picks up again unless the person paused it. */
+var VID={user:null,armed:false};
 function vidEl(){return document.getElementById("heroVid");}
-function vidAllowed(){
- if(window.RM&&window.RM())return false;
- try{var c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")))return false;}catch(e){}
- return true;
-}
 function vidUI(){
  var v=vidEl(),b=document.getElementById("vidBtn");if(!v||!b)return;
  var paused=!!v.paused;
@@ -1582,19 +1585,35 @@ function vidUI(){
  document.getElementById("vidIcon").textContent=paused?"▶":"Ⅱ";
  document.getElementById("vidLabel").textContent=paused?L("Play video","Pusti video"):L("Pause video","Pauziraj video");
 }
-function playVid(){var v=vidEl();if(!v)return;try{v.preload="auto";var p=v.play();if(p&&p.then)p.then(vidUI,vidUI);}catch(e){}vidUI();}
+function playVid(){
+ var v=vidEl();if(!v)return;
+ try{v.muted=true;var p=v.play();if(p&&p.then)p.then(vidUI,function(){vidUI();armVid();});}catch(e){armVid();}
+ vidUI();
+}
 function pauseVid(){var v=vidEl();if(!v)return;try{v.pause();}catch(e){}vidUI();}
 function toggleVid(){var v=vidEl();if(!v)return;if(v.paused){VID.user="play";playVid();}else{VID.user="pause";pauseVid();}}
+/* autoplay was blocked: start on the person's first tap, click or key (not if they tapped Pause/Play themselves) */
+function armVid(){
+ if(VID.armed)return;VID.armed=true;
+ var go=function(){
+  ["touchend","click","keydown"].forEach(function(t){document.removeEventListener(t,go);});
+  VID.armed=false;
+  var v=vidEl();if(v&&v.paused&&!VID.user)playVid();
+ };
+ ["touchend","click","keydown"].forEach(function(t){document.addEventListener(t,go);});
+}
+function wantVid(){return VID.user!=="pause";}
 function initVid(){
  var v=vidEl();if(!v)return;
  v.addEventListener("play",vidUI);v.addEventListener("pause",vidUI);
- if(vidAllowed())playVid();else vidUI();
+ playVid();
  if(window.IntersectionObserver){
   new window.IntersectionObserver(function(es){es.forEach(function(e){
-   if(VID.user==="pause"||(VID.user!=="play"&&!vidAllowed()))return;
+   if(!wantVid())return;
    if(e.isIntersecting){if(v.paused)playVid();}else if(!v.paused){try{v.pause();}catch(_){}}
   });},{threshold:0.05}).observe(v);
  }
+ document.addEventListener("visibilitychange",function(){if(!document.hidden&&wantVid()&&v.paused)playVid();});
 }
 try{applyLang();}catch(e){}
 try{renderCountdown();setInterval(tickCountdown,1000);document.addEventListener("visibilitychange",function(){if(!document.hidden)renderCountdown();});}catch(e){}

@@ -22,12 +22,12 @@ The site for the 87th SNF basketball tournament, hosted by HRSOC at Holy Resurre
 The site follows the official tournament site, [snfchicago.com](https://snfchicago.com/), run by the same host committee: its navy, red and paper colors, the top strip with the Chicago stars, the video hero with the countdown, the red "One community" ticker, the welcome and sponsor text, and the footer links back to its pages (weekend schedule, lodging, visiting lodges, history, sponsorships, sponsors, contact).
 
 - **Countdown:** to `COUNTDOWN_AT` (midnight June 10, 2027, Chicago time, the same moment snfchicago.com counts to). June 10–13 it turns into "SNF 2027 is on · Day N of 4" with a button to live scores; after `EVENT_END` it says thank you.
-- **Hero video:** muted and looping, with a Pause button. It never downloads for people who turned on reduced motion or data saver (they see the still photo), it pauses when scrolled out of view, and the offline copy skips it.
+- **Hero video:** muted and looping, it plays as soon as the page opens and keeps playing until someone taps Pause. If a phone blocks autoplay (iPhone Low Power Mode), it starts on the first tap. It rests while scrolled out of view, and the offline copy skips it (the still photo shows instead).
 
 ## How the site gets its data
 
 1. The page shows the saved copy in `data/` straight away.
-2. It then reads the Games and Teams tabs through `/gs/` and swaps in the live data. The line under the team picker says which one you're looking at.
+2. It then reads the Games and Teams tabs through `/gs/` and swaps in the live data. The status line at the very bottom of the page says which one you're looking at, with a Refresh scores button next to it.
 3. Between `TOURNEY_START` and `TOURNEY_END` it checks again every minute. Outside those dates it checks once when the page opens; the Refresh button checks on demand.
 4. If the sheet can't be reached, the page keeps what it has and says so.
 

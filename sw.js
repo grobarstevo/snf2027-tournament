@@ -16,7 +16,7 @@
    BUMP `VER` whenever you deploy a new index.html. That wipes the old cache
    on every visitor's phone and pulls the new files down.
    ========================================================================== */
-const VER   = 'snf27-v3';
+const VER   = 'snf27-v4';
 const CACHE = 'snf-cache-' + VER;
 
 /* Files that make up the app. Everything here is saved on first visit. */

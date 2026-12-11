@@ -20,6 +20,7 @@ function boot(lang, opts) {
   const w = dom.window, document = w.document;
   w.localStorage.setItem("snfLang", lang || "en");
   if (opts.fetch) w.fetch = opts.fetch;
+  if (opts.blockAutoplay) { const P = w.HTMLMediaElement.prototype, play = P.play; P.play = function () { return w.__gesture ? play.call(this) : Promise.reject(new Error("NotAllowedError")); }; }
   if (opts.reducedMotion) w.matchMedia = q => ({ matches: /reduce/.test(q), media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
   const sb = { window: w, document, console: { log() {}, warn() {}, error() {} }, setInterval: () => 0, clearInterval: () => {},
     setTimeout: (f) => { try { f(); } catch (e) {} return 0; }, fetch: opts.fetch, location: w.location, localStorage: w.localStorage, navigator: w.navigator };
@@ -131,7 +132,7 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     ok(urls.some(u => u === "/gs/Games") && urls.some(u => u === "/gs/Teams"), "reads Games and Teams through the /gs/ relay");
     ok(run("SYNCSTATE.snapshot") === false && run("!!SYNCSTATE.when"), "live data replaces the saved copy");
     ok(/Live from the official SNF sheet/.test(txt(document.querySelector(".syncline"))), "status says live");
-    ok(/Live from the official sheet\./.test(txt(document.getElementById("teamView"))), "team card says live once synced");
+    ok(!/Live from the official sheet/.test(txt(document.getElementById("teamView"))), "team card has no second live line (the status lives at the bottom)");
     ok(run('championOf(DIVS.find(x=>x.div==="40 & Over").id).champ') === "Orthodox BB United", "a changed score flips the 40 & Over title");
     const bad = () => Promise.resolve({ ok: false, text: () => Promise.resolve("") });
     const f = boot("en", { fetch: bad });
@@ -175,7 +176,7 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     ok(document.querySelectorAll("#locList .loc").length === 1, "Gyms tab lists only the grounds for now");
     ok(document.body.classList.contains("nogyms"), "gym-chip hints hidden on Brackets/Finals while no gyms are listed");
     const tv = txt(document.getElementById("teamView"));
-    ok(/From the saved schedule\./.test(tv) && !/gym chip/.test(tv), "team card: saved schedule, no gym-chip hint while no gyms are listed");
+    ok(!/saved schedule|official sheet/.test(tv) && !/gym chip/.test(tv), "team card: no source line, no gym-chip hint while no gyms are listed");
     run('LOCS.REC={name:"Test Rec Center",addr:"1 Test St, Chicago, IL",door:"Main door"};renderOurs();curView="bracket";curSide="champ";renderGames();');
     ok(/Tap a gym chip/.test(txt(document.getElementById("teamView"))), "gym-chip hint appears once a gym is listed");
     run("rerender()"); ok(!document.body.classList.contains("nogyms"), "gym-chip hints return once a gym is listed");
@@ -229,8 +230,17 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     ok(v.paused && /Play video/.test(txt(document.getElementById("vidBtn"))) && document.getElementById("vidBtn").getAttribute("aria-pressed") === "true", "Pause stops it and the button says Play video");
     run("toggleVid()");
     ok(!v.paused, "Play starts it again");
+    ok(v.hasAttribute("autoplay") && v.getAttribute("preload") === "auto", "video set to autoplay as the page opens");
     const rm = boot("en", { reducedMotion: true });
-    ok(rm.document.getElementById("heroVid").paused && rm.document.getElementById("heroVid").getAttribute("preload") === "none", "reduced motion: the video never starts or downloads");
+    ok(!rm.document.getElementById("heroVid").paused, "plays by default for everyone, reduced-motion phones included");
+    const blk = boot("en", { blockAutoplay: true }); await settle();
+    const bv = blk.document.getElementById("heroVid");
+    ok(bv.paused && /Play video/.test(txt(blk.document.getElementById("vidBtn"))), "autoplay blocked (iPhone Low Power Mode): shows Play video");
+    blk.w.__gesture = true; blk.document.body.dispatchEvent(new blk.w.Event("touchend", { bubbles: true })); await settle();
+    ok(!bv.paused && /Pause video/.test(txt(blk.document.getElementById("vidBtn"))), "…and starts on the first tap anywhere");
+    const pz = boot("en"); pz.run("toggleVid()");
+    pz.document.dispatchEvent(new pz.w.Event("visibilitychange")); pz.document.body.dispatchEvent(new pz.w.Event("click", { bubbles: true })); await settle();
+    ok(pz.document.getElementById("heroVid").paused, "once paused it stays paused (returning to the app or tapping elsewhere doesn't restart it)");
     ok(/Pusti video|Pauziraj video/.test(txt(boot("sr-Latn").document.getElementById("vidBtn"))), "[sr-Latn] video button translated");
     const sw = rd("sw.js");
     ok(/headers\.get\('range'\)/.test(sw) && !/'\.\/media\/hero\.mp4'/.test(sw), "service worker leaves the video alone (iPhone range requests)");
@@ -245,6 +255,12 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     ok(png("icon-192.png") === "192x192" && png("icon-512.png") === "512x512" && png("icon-maskable-512.png") === "512x512" && png("apple-touch-icon.png") === "180x180", "SNF Chicago 2027 logo icons at the right sizes");
     ok(document.querySelector(".brandbar img[src='media/snf-logo-160.png']") && document.querySelector(".topstrip .cstars"), "brand bar with the logo, top strip with the Chicago stars");
     ok(/One community/.test(txt(document.querySelector(".ticker"))), "red ticker");
+
+    /* live-sheet status + Refresh: one line, the last thing on the page */
+    const lines = document.querySelectorAll(".syncline");
+    ok(lines.length === 1 && lines[0].closest("footer") && document.querySelector("footer .syncbtn"), "one live-sheet status line with Refresh, in the footer");
+    const lastBlock = document.querySelector("footer").lastElementChild;
+    ok(lastBlock.classList.contains("fsync") && !document.querySelector("#tab-ours .syncrow, #tab-sched .syncrow"), "status sits at the very bottom, not on Home or Brackets");
 
     /* footer + links to the official site */
     const links = [...document.querySelectorAll("footer a[href^='https://snfchicago.com/']")];
