@@ -242,6 +242,33 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     pz.document.dispatchEvent(new pz.w.Event("visibilitychange")); pz.document.body.dispatchEvent(new pz.w.Event("click", { bubbles: true })); await settle();
     ok(pz.document.getElementById("heroVid").paused, "once paused it stays paused (returning to the app or tapping elsewhere doesn't restart it)");
     ok(/Pusti video|Pauziraj video/.test(txt(boot("sr-Latn").document.getElementById("vidBtn"))), "[sr-Latn] video button translated");
+    /* reopening the app: the button must follow what the video is really doing */
+    {
+      const fr = boot("en"), fv = fr.document.getElementById("heroVid"), fb = () => txt(fr.document.getElementById("vidBtn"));
+      const setHidden = h => Object.defineProperty(fr.document, "hidden", { configurable: true, get: () => h });
+      Object.defineProperty(fv, "readyState", { configurable: true, get: () => 4 });
+      setHidden(false);
+      /* iPhone freeze: still "playing" (paused is false) but the picture hasn't moved since the app was closed */
+      fv.__p = false; fr.run("VID.grace=0;VID.seen=0;vidUI()");
+      ok(!fv.paused && /Play video/.test(fb()) && fr.document.getElementById("vidBtn").getAttribute("aria-pressed") === "true", "frozen video after reopening: button says Play video, not Pause");
+      fr.run("toggleVid()");
+      ok(!fv.paused && /Pause video/.test(fb()), "…and tapping it restarts the video instead of pausing it");
+      fr.run("VID.t=vidEl().currentTime;VID.grace=0;VID.seen=0;VID.kicks=0;vidWatch()");
+      ok(!fv.paused && /Pause video/.test(fb()) && fr.run("VID.kicks") === 1, "a frozen video on screen gets restarted by itself");
+      fr.run("VID.grace=0;VID.seen=0;vidWatch();VID.grace=0;VID.seen=0;vidWatch()");
+      ok(fv.paused && /Play video/.test(fb()), "if it still won't move, it is stopped so the button honestly says Play video");
+      fr.run("VID.user=null;VID.kicks=0;playVid()");
+      setHidden(true); fr.document.dispatchEvent(new fr.w.Event("visibilitychange"));
+      ok(fv.paused, "closing the app pauses the video (no frozen 'playing' state left behind)");
+      setHidden(false); fr.document.dispatchEvent(new fr.w.Event("visibilitychange")); await settle();
+      ok(!fv.paused && /Pause video/.test(fb()), "reopening the app plays it again and the button says Pause video");
+      fv.__p = false; fr.run("VID.grace=0;VID.seen=0");
+      fr.w.dispatchEvent(new fr.w.Event("pageshow")); await settle();
+      ok(!fv.paused && /Pause video/.test(fb()) && fr.run("VID.grace") > Date.now(), "restored from memory (pageshow): a frozen video is restarted");
+      fr.run("toggleVid()"); setHidden(true); fr.document.dispatchEvent(new fr.w.Event("visibilitychange"));
+      setHidden(false); fr.document.dispatchEvent(new fr.w.Event("visibilitychange")); fr.w.dispatchEvent(new fr.w.Event("pageshow")); fr.run("vidWatch()"); await settle();
+      ok(fv.paused && /Play video/.test(fb()), "paused by the person: stays paused after reopening, button says Play video");
+    }
     const sw = rd("sw.js");
     ok(/headers\.get\('range'\)/.test(sw) && !/'\.\/media\/hero\.mp4'/.test(sw), "service worker leaves the video alone (iPhone range requests)");
     ["media/hero-poster.jpg", "media/snf-logo-160.png", "fonts/oswald-latin.woff2", "fonts/oswald-cyrillic.woff2"].forEach(f => ok(sw.indexOf("'./" + f + "'") >= 0 && fs.existsSync(path.join(DIR, f)), "offline copy of " + f));
