@@ -76,6 +76,11 @@ a{color:var(--red-d)}
 .langpick button{display:flex;align-items:center;gap:4px;background:transparent;border:0;color:var(--ink);border-radius:4px;padding:4px 8px;font-size:11.5px;font-weight:800;letter-spacing:.02em;font-family:inherit;cursor:pointer}
 .langpick button svg{width:16px;height:11px;border-radius:2px;display:block;box-shadow:0 0 0 1px rgba(24,43,65,.18)}
 .langpick button.on{background:var(--navy);color:#fff}
+.sharebtn{display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:6px;width:34px;height:34px;background:#fff;border:1px solid var(--line);border-radius:6px;color:var(--navy);cursor:pointer;padding:0}
+.sharebtn svg{width:17px;height:17px;display:block}
+.sharetoast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:9px 14px;border-radius:6px;box-shadow:0 6px 18px rgba(9,18,35,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:95;max-width:calc(100% - 28px);text-align:center}
+.sharetoast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:400px){.brandbar .wrap{gap:8px}.langpick button{padding:4px 6px}.sharebtn{margin-left:4px;width:32px}}
 /* ---------- hero (video backdrop, as on snfchicago.com) ---------- */
 .hero{position:relative;overflow:hidden;color:#fff;background:var(--navy-d) url(media/hero-poster.jpg) center/cover;padding:24px 0 18px;isolation:isolate}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
@@ -272,6 +277,19 @@ details.tsched .trow:first-of-type{border-top:1px dashed var(--dash);margin-top:
 .pillars+.hostline{border-top:0;margin-top:4px}
 .hostline b{display:block;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:3px}
 .welcome,.sponsor{padding:18px 16px}
+/* ---------- SNF lodge history ---------- */
+.lodgecard{padding:18px 16px}
+.lodgecard>p{font-size:14px;line-height:1.6;color:#4a5766;margin:0 0 10px}
+.lodgecard details>summary{cursor:pointer;font-weight:800;font-size:13.5px;color:var(--navy);padding:6px 0}
+.lodges{list-style:none;margin:8px 0 0;padding:0}
+.lodge{display:flex;gap:11px;padding:11px 0;border-top:1px dashed var(--dash)}
+.lodge .pnum{align-self:flex-start;min-width:46px}
+.lbody{min-width:0}
+.lname{font-weight:800;font-size:14.5px;color:var(--ink)}
+.lpar{font-size:13px;color:#3f4d5c;margin-top:2px}
+.laddr{display:inline-block;background:none;border:0;padding:3px 0;margin-top:2px;font:inherit;font-size:12.5px;color:var(--navy);text-align:left;text-decoration:underline;text-decoration-color:rgba(25,37,74,.35);text-underline-offset:2px;cursor:pointer}
+.lhist{font-size:13px;line-height:1.55;color:#4a5766;margin:4px 0 0}
+.lsrc{font-size:11.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px;margin:10px 0 0}
 /* ---------- events / menus ---------- */
 .evt .eday{font-family:var(--disp);font-weight:600;font-size:15px;color:var(--red);letter-spacing:.08em}
 .evt .ewhat{font-size:14px;font-weight:700;margin-top:2px}
@@ -448,6 +466,7 @@ footer.foot{background:var(--navy);color:#c6d2df;margin-top:22px;font-size:13px;
       <button type="button" data-lang="sr-Latn" onclick="setLang('sr-Latn')"><svg viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#C6363C"/><rect y="4" width="18" height="4" fill="#0C4076"/><rect y="8" width="18" height="4" fill="#fff"/></svg>SR</button>
       <button type="button" data-lang="sr-Cyrl" onclick="setLang('sr-Cyrl')"><svg viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#C6363C"/><rect y="4" width="18" height="4" fill="#0C4076"/><rect y="8" width="18" height="4" fill="#fff"/></svg>СР</button>
   </div>
+  <button type="button" id="shareBtn" class="sharebtn" onclick="shareApp()" aria-label="Share this app" title="Share this app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></button>
 </div></div>
 <div class="flag"></div>
 <header class="hero">
@@ -525,6 +544,15 @@ footer.foot{background:var(--navy);color:#c6d2df;margin-top:22px;font-size:13px;
     <h2 class="big" data-i18n="sp_title">Help make this weekend possible.</h2>
     <p data-i18n="sp_body">As we prepare for this exciting tournament, we are seeking generous donations and sponsorships to help us bring this vision to life. Your support would go a long way in ensuring that we can offer an unforgettable experience to all teams and spectators.</p>
     <div class="btnrow"><a class="navbtn" href="https://snfchicago.com/sponsorships/" target="_blank" rel="noopener"><span data-i18n="sp_btn">Become a sponsor</span><span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="card lodgecard" id="lodgeHistory">
+    <div class="kick2" data-i18n="lh_kick">Our SNF family</div>
+    <h2 class="big" data-i18n="lh_title">SNF Lodge History</h2>
+    <p data-i18n="lh_body">The Serb National Federation, founded in 1901, is one of the oldest Serbian-American fraternal benefit societies, and its newspaper, the American Srbobran, has been published since 1906. Its lodges carry that work in Serbian Orthodox parishes across North America. Here, in lodge-number order, are the lodges whose parish ties we could confirm: a small tribute to the Federation and its chapters.</p>
+    <details id="lodgeMore"><summary id="lodgeCount">See all lodges</summary>
+      <ol class="lodges" id="lodgeList"></ol>
+      <p class="lsrc" data-i18n="lh_src">Addresses are each parish’s public church address; tap one for directions. Details come from the American Srbobran, SNF event pages and parish websites.</p>
+    </details>
   </div>
 </section>
 
@@ -640,12 +668,14 @@ footer.foot{background:var(--navy);color:#c6d2df;margin-top:22px;font-size:13px;
       <li><a href="https://snfchicago.com/sponsorships/" target="_blank" rel="noopener" data-i18n="fl_sponsorships">Sponsorships</a></li>
       <li><a href="https://snfchicago.com/sponsors/" target="_blank" rel="noopener" data-i18n="fl_sponsors">Sponsors</a></li>
       <li><a href="https://snfchicago.com/contact/" target="_blank" rel="noopener" data-i18n="fl_contact">Contact Us</a></li>
+      <li><a href="#lodgeHistory" onclick="openLodges(event)" data-i18n="fl_lodgehist">SNF Lodge History</a></li>
     </ul>
     <div class="fconnect"><div class="ft" data-i18n="foot_connect">Let’s stay connected</div><a class="mail" href="mailto:snfchicago@hrsoc.org">snfchicago@hrsoc.org ↗</a><div class="fhost" data-i18n="top_host">Hosted by Holy Resurrection Serbian Orthodox Cathedral</div></div>
   </div>
   <div class="fbottom"><div class="wrap"><span><span data-i18n="foot_official">Official tournament site:</span> <a href="https://snfchicago.com/" target="_blank" rel="noopener">snfchicago.com</a></span><span class="cstars" aria-hidden="true">✶ ✶ ✶ ✶</span></div></div>
   <div class="fsync"><div class="wrap syncrow" id="syncRow"><span class="syncline" data-i18n="live_connect">Live scores: connecting…</span><button class="syncbtn" type="button" onclick="syncNow()" data-i18n="refresh_scores">↻ Refresh scores</button></div></div>
 </footer>
+<div class="sharetoast" id="shareToast" role="status" aria-live="polite"></div>
 <div class="scrim" id="scrim" onclick="closeSheet()"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Choose a navigation app">
   <h4 data-i18n="dlg_open">🧭 Open directions in…</h4>
@@ -799,7 +829,14 @@ var I18N={
  r_unsport:{en:"🚫 Unsportsmanlike conduct",sr:"🚫 Nesportsko ponašanje"},
  r_uns_1:{en:"Ejected for unsportsmanlike conduct (profanity, fighting, etc.) = suspended for the next SNF tournament game. If it was your last game, it carries to next year's opener.",sr:"Isključenje zbog nesportskog ponašanja (psovke, tuča itd.) = suspenzija za sledeću utakmicu SNF turnira. Ako je to bila vaša poslednja utakmica, prenosi se na prvu utakmicu sledeće godine."},
  r_uns_2:{en:"Further discipline up to a one-year ban after review by the basketball director, president, and SNF board.",sr:"Dalje sankcije do jednogodišnje zabrane nakon razmatranja košarkaškog direktora, predsednika i odbora SNF-a."},
- footer_msg:{en:"Good luck to all! 🏀 See you in Chicago.",sr:"Srećno svima! 🏀 Vidimo se u Čikagu."}
+ footer_msg:{en:"Good luck to all! 🏀 See you in Chicago.",sr:"Srećno svima! 🏀 Vidimo se u Čikagu."},
+ lh_kick:{en:"Our SNF family",sr:"Naša SNF porodica"},lh_title:{en:"SNF Lodge History",sr:"Istorija SNF loža"},
+ lh_body:{en:"The Serb National Federation, founded in 1901, is one of the oldest Serbian-American fraternal benefit societies, and its newspaper, the American Srbobran, has been published since 1906. Its lodges carry that work in Serbian Orthodox parishes across North America. Here, in lodge-number order, are the lodges whose parish ties we could confirm: a small tribute to the Federation and its chapters.",sr:"Srpski narodni savez (SNF), osnovan 1901. godine, jedno je od najstarijih srpsko-američkih bratskih potpornih udruženja, a njegov list, Amerikanski Srbobran, izlazi od 1906. godine. Njegove lože nose taj rad u srpskim pravoslavnim parohijama širom Severne Amerike. Ovde su, po broju lože, lože čiju vezu sa parohijom smo mogli da potvrdimo: mali znak poštovanja prema Savezu i njegovim ograncima."},
+ lh_src:{en:"Addresses are each parish’s public church address; tap one for directions. Details come from the American Srbobran, SNF event pages and parish websites.",sr:"Adrese su javne adrese parohijskih crkava; dodirnite adresu za uputstva. Podaci su iz Amerikanskog Srbobrana, sa SNF stranica o događajima i sajtova parohija."},
+ fl_lodgehist:{en:"SNF Lodge History",sr:"Istorija SNF loža"},
+ share_lbl:{en:"Share this app",sr:"Podelite aplikaciju"},share_title:{en:"SNF Chicago 2027",sr:"SNF Čikago 2027"},
+ share_text:{en:"SNF Chicago 2027 tournament guide: brackets, live scores and directions",sr:"Vodič za SNF turnir u Čikagu 2027: tabele, rezultati uživo i uputstva"},
+ share_copied:{en:"Link copied",sr:"Link je kopiran"}
 };
 /* Free-text prose (division notes, team "next" lines, location notes).
    Keyed by the exact English string. cy keeps foreign proper nouns (WHS, AUX,
@@ -831,6 +868,121 @@ function applyLang(){
  try{renderSyncStatus();}catch(e){}
  try{renderCountdown();}catch(e){}
  try{vidUI();}catch(e){}
+ try{renderLodges();}catch(e){}
+ try{shareUI();}catch(e){}
+}
+/* ================= SNF LODGE HISTORY =================
+   Only lodges whose parish tie is confirmed by a public source (American Srbobran,
+   SNF event pages, parish websites). Addresses are the parishes' public church
+   addresses. A field we could not confirm is left out, never guessed.
+   p: parish [EN, SR-Latin]  a: church address (stays Latin)  h: history [EN, SR-Latin] */
+const PAR={
+ SN_MON:["St. Nicholas Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Nikole"],
+ SG:["St. George Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Đorđa"],
+ SS_MKE:["St. Sava Serbian Orthodox Cathedral","Saborni hram Svetog Save"],
+ HRSOC:["Holy Resurrection Serbian Orthodox Cathedral","Saborni hram Vaskrsenja Hristovog"]
+};
+const HRSOC_H=["One of the three SNF lodges of Holy Resurrection Cathedral, host of SNF 2027.","Jedna od tri SNF lože Sabornog hrama Vaskrsenja Hristovog, domaćina SNF 2027."];
+const MKE_H=["One of the three Milwaukee lodges that hosted the 85th SNF Basketball Tournament with St. Sava Cathedral in 2025.","Jedna od tri lože iz Milvokija koje su sa Sabornim hramom Svetog Save bile domaćini 85. SNF košarkaškog turnira 2025. godine."];
+const LODGES=[
+ {n:6,name:"St. George",p:["Holy Trinity Serbian Orthodox Cathedral","Saborni hram Svete Trojice"],c:"Pittsburgh, PA",a:"450 Maxwell Drive, Pittsburgh, PA 15236",
+  h:["Hosts SNF events together with the cathedral. The parish itself was organized in 1905 under the name St. George.","Zajedno sa sabornim hramom organizuje SNF događaje. Sama parohija osnovana je 1905. godine pod imenom Sveti Đorđe."]},
+ {n:7,name:"Unity Lodge",p:PAR.SN_MON,c:"Monroeville, PA",a:"2110 Haymaker Road, Monroeville, PA 15146",
+  h:["Began in Wilmerding, Pennsylvania, as the St. Nikola lodge. Its parish was founded in Wilmerding in 1904 and moved to Monroeville in 1971.","Počela je u Vilmerdingu u Pensilvaniji kao loža Sveti Nikola. Njena parohija osnovana je u Vilmerdingu 1904, a u Monrovil se preselila 1971. godine."]},
+ {n:23,name:"Kraljevich Aleksandar",p:["St. Elijah Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Ilije"],c:"Aliquippa, PA",a:"2200 Irwin Street, Aliquippa, PA 15001",
+  h:["Named for King Alexander. In 1977 the lodge was meeting in the St. Elijah church hall, and the parish marked its 100th year in 2014.","Nosi ime kralja Aleksandra. Godine 1977. loža se sastajala u sali crkve Svetog Ilije, a parohija je 2014. proslavila 100 godina."]},
+ {n:30,name:"Lika i Krbava",p:["St. Archangel Michael Serbian Orthodox Church","Srpska pravoslavna crkva Svetog arhangela Mihaila"],c:"Lansing, IL",a:"1500 186th Street, Lansing, IL",
+  h:["Hosted the 2022 SNF Basketball Tournament with Lodges 25 and 118 and the parish. The parish traces its roots to South Chicago in 1904; its Lansing church was consecrated in 2001.","Sa ložama 25 i 118 i parohijom bila je domaćin SNF košarkaškog turnira 2022. godine. Parohija vodi poreklo iz Južnog Čikaga iz 1904. godine, a njena crkva u Lansingu osvećena je 2001."]},
+ {n:37,name:"American Serb Lodge",p:PAR.SN_MON,c:"Steelton, PA",a:"601 South Harrisburg Street, Oberlin-Steelton, PA 17113",
+  h:["Organized July 1, 1902, as the St. Nicholas lodge, it bought the land for Steelton’s first Serbian church. In 1934 the town’s last three lodges merged as “Yugoslavia,” and in 1963 SNF approved the name American Serb Lodge. It hosted the 37th SNF Bowling Tournament in 1982.","Osnovana 1. jula 1902. kao loža Sveti Nikola, kupila je zemlju za prvu srpsku crkvu u Stiltonu. Godine 1934. tri preostale lože u gradu spojile su se pod imenom „Jugoslavija”, a 1963. SNF je odobrio ime American Serb Lodge. Bila je domaćin 37. SNF kuglaškog turnira 1982. godine."]},
+ {n:40,name:"Kosovo",p:["St. Sava Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Save"],c:"Phoenix, AZ",a:"4436 E. McKinley St., Phoenix, AZ 85008",
+  h:["Hosted the 55th SNF Mid-Winter Golf Tournament with the parish in 2024, and the two host the 58th in 2027. The parish was founded in 1958.","Sa parohijom je bila domaćin 55. SNF zimskog golf turnira 2024. godine, a zajedno su domaćini i 58. turnira 2027. Parohija je osnovana 1958."]},
+ {n:43,name:"St. George Lodge",p:PAR.SG,c:"Lenexa, KS",a:"11001 Greenwood St., Lenexa, KS 66215",
+  h:["Grew from Srbobran #59, organized April 22, 1904, and the Brotherhood of St. John the Baptist #146, founded in 1908. They merged as Sloga #59 in 1911, and by 1934 it was St. George Lodge SNF #43. About 30 members volunteered in World War I; two came home.","Nastala je od Srbobrana br. 59, osnovanog 22. aprila 1904, i Bratstva Svetog Jovana Krstitelja br. 146, osnovanog 1908. Spojili su se 1911. kao Sloga br. 59, a do 1934. postala je Loža Sveti Đorđe SNF br. 43. Tridesetak članova otišlo je kao dobrovoljci u Prvi svetski rat; vratila su se dvojica."]},
+ {n:82,name:"Young America Serbs",p:PAR.SN_MON,c:"Monroeville, PA",a:"2110 Haymaker Road, Monroeville, PA 15146",
+  h:["A lodge from Trafford, Pennsylvania, that has held its meetings in the St. Nicholas church hall in Monroeville.","Loža iz Traforda u Pensilvaniji koja održava sastanke u sali crkve Svetog Nikole u Monrovilu."]},
+ {n:86,name:"Srpsko Amerikansko Drustvo",p:PAR.HRSOC,c:"Chicago, IL",a:"5701 N. Redwood Drive, Chicago, IL 60631",
+  h:["One of the three SNF lodges of Holy Resurrection Cathedral, host of SNF 2027. Serbian services in Chicago go back to 1892; the parish took the name Holy Resurrection in 1905, and the cathedral was consecrated in 1975.","Jedna od tri SNF lože Sabornog hrama Vaskrsenja Hristovog, domaćina SNF 2027. Srpska bogosluženja u Čikagu sežu do 1892. godine; parohija je dobila ime Vaskrsenje Hristovo 1905, a saborni hram osvećen je 1975."]},
+ {n:89,p:PAR.SG,c:"San Diego, CA",a:"3025 Denver Street, San Diego, CA 92117",
+  h:["Hosts the SNF Mid-Winter Golf Tournament with the parish, most recently in 2026. The parish was founded in 1952.","Sa parohijom je domaćin SNF zimskog golf turnira, poslednji put 2026. godine. Parohija je osnovana 1952."]},
+ {n:93,name:"St. George Lodge",p:PAR.SS_MKE,c:"Milwaukee, WI",a:"3201 South 51st Street, Milwaukee, WI 53219",
+  h:["Founded December 24, 1912, the same year as St. Sava parish, it helped lay the foundation for the cathedral. Since 1999 its golf outing has raised money for St. Sava Orthodox School. Hosted the 85th SNF Basketball Tournament in 2025 with Lodges 99 and 145.","Osnovana 24. decembra 1912, iste godine kad i parohija Svetog Save, pomogla je da se postave temelji sabornog hrama. Od 1999. njen golf turnir prikuplja novac za pravoslavnu školu Svetog Save. Sa ložama 99 i 145 bila je domaćin 85. SNF košarkaškog turnira 2025."]},
+ {n:97,name:"Sv. Djordje",p:PAR.SG,c:"Joliet, IL",a:"300 Stryker Avenue, Joliet, IL 60436",
+  h:["Hosted the 70th SNF Bowling Tournament with the parish in 2016. The parish’s first church was consecrated in 1928.","Sa parohijom je bila domaćin 70. SNF kuglaškog turnira 2016. godine. Prva crkva parohije osvećena je 1928."]},
+ {n:98,name:"Beograd",p:["St. Lazarus Serbian Orthodox Cathedral “Ravanica”","Saborni hram Svetog Lazara „Ravanica”"],c:"Detroit, MI",a:"4575 East Outer Drive, Detroit, MI 48234",
+  h:["Detroit’s only active SNF lodge; its Slava is Ascension (Spasovdan). The lodge helped pay for Ravanica’s church, built in the 1960s.","Jedina aktivna SNF loža u Detroitu; Slava joj je Spasovdan. Loža je pomogla izgradnju crkve Ravanica šezdesetih godina."]},
+ {n:99,name:"Jedinstvo",p:PAR.SS_MKE,c:"Milwaukee, WI",a:"3201 South 51st Street, Milwaukee, WI 53219",h:MKE_H},
+ {n:124,name:"Obilich",p:PAR.HRSOC,c:"Chicago, IL",a:"5701 N. Redwood Drive, Chicago, IL 60631",h:HRSOC_H},
+ {n:143,name:"St. George Lodge",p:PAR.SG,c:"North Canton, OH",a:"4667 Applegrove St. NW, Jackson Township (North Canton), OH",
+  h:["In 1977 the lodge was meeting in the St. George church hall. One of two SNF lodges tied to St. George parish.","Godine 1977. loža se sastajala u sali crkve Svetog Đorđa. Jedna od dve SNF lože vezane za parohiju Svetog Đorđa."]},
+ {n:145,name:"Draza Mihailovich",p:PAR.SS_MKE,c:"Milwaukee, WI",a:"3201 South 51st Street, Milwaukee, WI 53219",h:MKE_H},
+ {n:170,name:"Srbija",p:["St. Elijah Serbian Orthodox Cathedral","Saborni hram Svetog Ilije"],c:"Merrillville, IN",a:"8700 Taft Street, Merrillville, IN 46410",
+  h:["Hosts SNF tournaments with the cathedral, from 1977 to the 2025 SNF Bowling Tournament. The parish was founded in 1964.","Sa sabornim hramom je domaćin SNF turnira, od 1977. do SNF kuglaškog turnira 2025. Parohija je osnovana 1964."]},
+ {n:171,p:PAR.SG,c:"Schererville, IN",a:"905 E. Joliet Street, Schererville, IN 46375",
+  h:["Hosted the 76th SNF Bowling Tournament with the parish in 2023.","Sa parohijom je bila domaćin 76. SNF kuglaškog turnira 2023. godine."]},
+ {n:195,name:"St. George",p:PAR.HRSOC,c:"Chicago, IL",a:"5701 N. Redwood Drive, Chicago, IL 60631",h:HRSOC_H},
+ {n:216,p:["St. John the Baptist Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Jovana Krstitelja"],c:"Lakewood, CO",a:"9305 W. Cedar Ave., Lakewood, CO 80226",
+  h:["Hosted the 84th SNF Summer Golf Tournament with the parish in July 2026. The parish church was consecrated in 2016.","Sa parohijom je bila domaćin 84. SNF letnjeg golf turnira u julu 2026. Parohijska crkva osvećena je 2016."]},
+ {n:223,name:"Nikola Tesla",p:PAR.SG,c:"North Canton, OH",a:"4667 Applegrove St. NW, Jackson Township (North Canton), OH",
+  h:["Hosted the 86th SNF Basketball Tournament with St. George parish in June 2026, and the two also host the SNF Summer Golf Tournament.","Sa parohijom Svetog Đorđa bila je domaćin 86. SNF košarkaškog turnira u junu 2026, a zajedno su domaćini i SNF letnjeg golf turnira."]},
+ {n:231,p:["St. Stevan of Dechani Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Stefana Dečanskog"],c:"Columbus, OH",a:"1840 N. Cassady Ave., Columbus, OH 43219",
+  h:["Hosted the 76th SNF Basketball Tournament with the parish. The parish was founded in 1967.","Sa parohijom je bila domaćin 76. SNF košarkaškog turnira. Parohija je osnovana 1967."]},
+ {n:345,name:"Srpska Kruna",p:["Gračanica Serbian Orthodox Church","Srpska pravoslavna crkva Gračanica"],c:"Windsor, ON",a:"1960 Meldrum Road, Windsor, ON N8E 4E2",
+  h:["Hosted the 83rd SNF Summer Golf Tournament with the parish. The church, finished in 1952, is modeled on the medieval Gračanica monastery in Kosovo and is a protected heritage building in Windsor.","Sa parohijom je bila domaćin 83. SNF letnjeg golf turnira. Crkva, završena 1952, sagrađena je po uzoru na srednjovekovni manastir Gračanicu na Kosovu i zaštićeni je spomenik kulture u Vindzoru."]},
+ {n:363,p:["St. George and St. Archangel Michael Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Đorđa i Svetog arhangela Mihaila"],c:"Niagara Falls, ON",a:"6085 Montrose Road, Niagara Falls, ON L2H 1L5",
+  h:["Hosted the 77th SNF Bowling Tournament with the parish in October 2024. The church was consecrated in 1970; after a 2016 fire, a new hall was consecrated in 2022.","Sa parohijom je bila domaćin 77. SNF kuglaškog turnira u oktobru 2024. Crkva je osvećena 1970; posle požara 2016. nova sala osvećena je 2022."]}
+];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function renderLodges(){
+ var box=document.getElementById("lodgeList");if(!box)return;
+ var cnt=document.getElementById("lodgeCount");if(cnt)cnt.textContent=L("See all "+LODGES.length+" lodges","Pogledajte svih "+LODGES.length+" loža");
+ box.innerHTML=LODGES.slice().sort(function(a,b){return a.n-b.n;}).map(function(o){
+  var title=o.name?esc(o.name):L("SNF Lodge "+o.n,"SNF loža "+o.n);
+  var par=L(o.p[0],o.p[1]);
+  return '<li class="lodge"><span class="pnum" aria-hidden="true">#'+o.n+'</span><div class="lbody">'+
+   '<div class="lname"><span class="sr-only">'+L("Lodge","Loža")+' '+o.n+': </span>'+title+'</div>'+
+   '<div class="lpar">'+esc(par)+' · '+esc(o.c)+'</div>'+
+   '<button type="button" class="laddr" data-q="'+esc(o.p[0]+", "+o.a)+'" onclick="go(this.getAttribute(\'data-q\'))" aria-label="'+esc(L("Directions to ","Uputstva do ")+par+", "+o.a)+'"><span aria-hidden="true">📍</span> '+esc(o.a)+'</button>'+
+   (o.h?'<p class="lhist">'+esc(L(o.h[0],o.h[1]))+'</p>':'')+
+   '</div></li>';
+ }).join("");
+}
+function openLodges(ev){
+ if(ev)ev.preventDefault();
+ var b=document.querySelector('.tabs button[onclick*="\'ours\'"]');if(b)showTab("ours",b);
+ var d=document.getElementById("lodgeMore");if(d)d.open=true;
+ var c=document.getElementById("lodgeHistory");
+ if(c)try{c.scrollIntoView({behavior:(window.RM&&window.RM()?"auto":"smooth"),block:"start"});var h=c.querySelector("h2");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}catch(e){}
+}
+/* ================= SHARE (top bar, next to the language flags) ================= */
+const SHARE_URL="https://snf2027.netlify.app/";
+function shareUI(){
+ var b=document.getElementById("shareBtn");if(!b)return;
+ var lab=t("share_lbl");b.setAttribute("aria-label",lab);b.setAttribute("title",lab);
+}
+function shareApp(){
+ var title=t("share_title"),text=t("share_text");
+ if(navigator.share){
+  navigator.share({title:title,text:text,url:SHARE_URL}).catch(function(e){if(e&&e.name!=="AbortError")copyLink();});
+  return;
+ }
+ copyLink();
+}
+function copyLink(){
+ function done(ok){shareToast(ok?t("share_copied"):SHARE_URL);}
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(SHARE_URL).then(function(){done(true);},function(){done(fallbackCopy());});return;}
+ }catch(e){}
+ done(fallbackCopy());
+}
+function fallbackCopy(){
+ try{var ta=document.createElement("textarea");ta.value=SHARE_URL;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=document.execCommand("copy");document.body.removeChild(ta);return !!ok;}catch(e){return false;}
+}
+var shareTimer=null;
+function shareToast(msg){
+ var el=document.getElementById("shareToast");if(!el)return;
+ el.textContent=msg;el.classList.add("on");
+ clearTimeout(shareTimer);shareTimer=setTimeout(function(){el.classList.remove("on");el.textContent="";},3200);
 }
 /* ================= LOCATIONS ================= */
 /* TEMPLATE: add each 2027 gym here once it is set, e.g.

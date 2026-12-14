@@ -299,6 +299,46 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     ok(!/More than a|Help make|Become a sponsor|Weekend Schedule|Let’s stay/.test(txt(srw.getElementById("welcome")) + txt(srw.getElementById("sponsor")) + txt(srw.querySelector("footer"))), "[sr-Latn] welcome, sponsor and footer fully translated");
   }
 
+  /* SNF Lodge History: confirmed lodges only, in number order, under the sponsor card */
+  {
+    const { document, run } = boot("en");
+    const card = document.getElementById("lodgeHistory");
+    ok(card && card.previousElementSibling === document.getElementById("sponsor") && card.closest("#tab-ours"), "Lodge History card sits right under the sponsor card on Home");
+    const nums = [...document.querySelectorAll("#lodgeList .lodge .pnum")].map(e => +e.textContent.replace("#", ""));
+    ok(nums.length === 25 && nums.every((n, i) => !i || n > nums[i - 1]), "25 lodges, in lodge-number order (" + nums.join(",") + ")");
+    ok([86, 124, 195].every(n => nums.includes(n)), "the cathedral's lodges 086, 124 and 195 are listed");
+    ok([100, 127, 188, 64, 74, 15, 79, 108, 1, 208, 25, 118].every(n => !nums.includes(n)), "unproven and unconfirmed lodges are left out");
+    ok([...document.querySelectorAll("#lodgeList .laddr")].every(b => b.textContent.trim().length > 10), "every lodge shows its parish's church address");
+    ok(/oldest Serbian-American fraternal/.test(txt(card)) && /See all 25 lodges/.test(txt(card)), "intro and lodge count");
+    const hrs = [...document.querySelectorAll("#lodgeList .lodge")].find(li => /#195/.test(txt(li)));
+    ok(hrs && /Holy Resurrection Serbian Orthodox Cathedral/.test(txt(hrs)) && /5701 N\. Redwood Drive, Chicago, IL 60631/.test(txt(hrs)), "Lodge 195: Holy Resurrection, 5701 N. Redwood Drive");
+    ok(document.querySelector('footer a[href="#lodgeHistory"]'), "footer links to SNF Lodge History");
+    run("showTab('sched',document.querySelectorAll('.tabs button')[1]);openLodges()");
+    ok(document.getElementById("tab-ours").classList.contains("on") && document.getElementById("lodgeMore").open, "footer link opens Home and the lodge list");
+    const sr = boot("sr-Latn").document, cy = boot("sr-Cyrl").document;
+    ok(/Istorija SNF loža/.test(txt(sr.getElementById("lodgeHistory"))) && /Saborni hram Vaskrsenja Hristovog/.test(txt(sr.getElementById("lodgeList"))) && !/Hosted the|One of the/.test(txt(sr.getElementById("lodgeList"))), "[sr-Latn] lodge history translated");
+    ok(/Историја (SNF|СНФ) ложа/.test(txt(cy.getElementById("lodgeHistory"))) && /5701 N\. Redwood Drive/.test(txt(cy.getElementById("lodgeList"))), "[sr-Cyrl] lodge history in Cyrillic, addresses kept in Latin");
+  }
+
+  /* share button next to the language flags */
+  {
+    const { w, document, run, sb } = boot("en");
+    sb.setTimeout = () => 0; sb.clearTimeout = () => {};   /* keep the "Link copied" note on screen */
+    const b = document.getElementById("shareBtn");
+    ok(b && b.previousElementSibling === document.getElementById("langPick") && b.getAttribute("aria-label") === "Share this app", "share button sits next to the language flags, named");
+    let shared = null;
+    w.navigator.share = o => { shared = o; return Promise.resolve(); };
+    run("shareApp()");
+    ok(shared && shared.url === "https://snf2027.netlify.app/" && /SNF Chicago 2027/.test(shared.title), "phones: opens the share sheet with the site link");
+    delete w.navigator.share;
+    let copied = null;
+    Object.defineProperty(w.navigator, "clipboard", { configurable: true, value: { writeText: u => { copied = u; return Promise.resolve(); } } });
+    run("shareApp()"); await settle();
+    ok(copied === "https://snf2027.netlify.app/" && /Link copied/.test(txt(document.getElementById("shareToast"))), "desktop: copies the link and says so");
+    const sr = boot("sr-Latn").document;
+    ok(sr.getElementById("shareBtn").getAttribute("aria-label") === "Podelite aplikaciju", "[sr-Latn] share button label translated");
+  }
+
   console.log("\n" + (fail ? "❌ " : "✅ ") + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
 })();
