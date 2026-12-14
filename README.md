@@ -50,7 +50,7 @@ Everything below is marked `TEMPLATE` in `index.html`.
 | Hotels and shuttles | `ROUTES`, `HOTEL_CITY` | Empty; the tab links to snfchicago.com/lodging until routes are set. |
 | Picnic and food, rules | `I18N` keys `soc_soon`, `rules_note` | Placeholders; the Picnic tab links to snfchicago.com/weekend-schedule. |
 | Saved copy | `data/games.csv`, `data/teams.csv` | 2026 games. Replace with a CSV download of the 2027 Games and Teams tabs. |
-| Offline cache | `VER` in `sw.js` | `snf27-v6`. Bump it (v2, v3…) on every deploy so phones pick up the new version. |
+| Offline cache | `VER` in `sw.js` | `snf27-v7`. Bump it (v2, v3…) on every deploy so phones pick up the new version. |
 
 ## Tests
 
@@ -58,7 +58,7 @@ Run from the repo folder (jsdom needed for the page tests: `npm install jsdom`):
 
 ```
 node tests/test-engine.js     # 39 checks: the sheet engine against all 167 games of 2026
-node tests/test-site.js       # 150 checks: the 2027 page in all three languages, countdown, video (including reopening the app), look
+node tests/test-site.js       # 153 checks: the 2027 page in all three languages, countdown, video (including reopening the app), look
 node tests/test-offline.js    # 30 checks: offline and the service worker
 node tests/test-swipe.js      # 27 checks: swiping and arrow keys between tabs
 node tests/test-a11y.js       # 58 checks: accessibility and the 2026 audit fixes

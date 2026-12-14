@@ -309,15 +309,17 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     ok([86, 124, 195].every(n => nums.includes(n)), "the cathedral's lodges 086, 124 and 195 are listed");
     ok([100, 127, 188, 64, 74, 15, 79, 108, 1, 208, 25, 118].every(n => !nums.includes(n)), "unproven and unconfirmed lodges are left out");
     ok([...document.querySelectorAll("#lodgeList .laddr")].every(b => b.textContent.trim().length > 10), "every lodge shows its parish's church address");
-    ok(/oldest Serbian-American fraternal/.test(txt(card)) && /See all 25 lodges/.test(txt(card)), "intro and lodge count");
+    ok(/whose parish ties we could confirm/.test(txt(card)) && /See all 25 lodges/.test(txt(card)), "intro and lodge count");
     const hrs = [...document.querySelectorAll("#lodgeList .lodge")].find(li => /#195/.test(txt(li)));
     ok(hrs && /Holy Resurrection Serbian Orthodox Cathedral/.test(txt(hrs)) && /5701 N\. Redwood Drive, Chicago, IL 60631/.test(txt(hrs)), "Lodge 195: Holy Resurrection, 5701 N. Redwood Drive");
     ok(document.querySelector('footer a[href="#lodgeHistory"]'), "footer links to SNF Lodge History");
     run("showTab('sched',document.querySelectorAll('.tabs button')[1]);openLodges()");
-    ok(document.getElementById("tab-ours").classList.contains("on") && document.getElementById("lodgeMore").open, "footer link opens Home and the lodge list");
+    ok(document.getElementById("tab-ours").classList.contains("on") && !document.getElementById("lodgeMore").open, "footer link opens Home with the lodge list still closed");
+    ok(!document.getElementById("lodgeMore").hasAttribute("open"), "lodge list loads closed");
+    { const hs = document.getElementById("snfHistory"); ok(hs && hs.parentNode.id === "lodgeHistory" && hs.compareDocumentPosition(document.getElementById("lodgeMore")) & 4, "SNF history sits at the top of the card, above the lodge list"); ok(/1901/.test(txt(hs)) && /Pupin/.test(txt(hs)) && /Sloga, Sloboda and Svesna Srbadija/.test(txt(hs)) && /1906/.test(txt(hs)), "SNF history names its founding, the 1929 merger and the Srbobran"); }
     const sr = boot("sr-Latn").document, cy = boot("sr-Cyrl").document;
-    ok(/Istorija SNF loža/.test(txt(sr.getElementById("lodgeHistory"))) && /Saborni hram Vaskrsenja Hristovog/.test(txt(sr.getElementById("lodgeList"))) && !/Hosted the|One of the/.test(txt(sr.getElementById("lodgeList"))), "[sr-Latn] lodge history translated");
-    ok(/Историја (SNF|СНФ) ложа/.test(txt(cy.getElementById("lodgeHistory"))) && /5701 N\. Redwood Drive/.test(txt(cy.getElementById("lodgeList"))), "[sr-Cyrl] lodge history in Cyrillic, addresses kept in Latin");
+    ok(/Istorija SNF loža/.test(txt(sr.getElementById("lodgeHistory"))) && /Kratka istorija SNF-a/.test(txt(sr.getElementById("snfHistory"))) && /Svesnom Srbadijom/.test(txt(sr.getElementById("snfHistory"))) && /Saborni hram Vaskrsenja Hristovog/.test(txt(sr.getElementById("lodgeList"))) && !/Hosted the|One of the/.test(txt(sr.getElementById("lodgeList"))), "[sr-Latn] lodge history translated");
+    ok(/Историја (SNF|СНФ) ложа/.test(txt(cy.getElementById("lodgeHistory"))) && /Пупин/.test(txt(cy.getElementById("snfHistory"))) && /5701 N\. Redwood Drive/.test(txt(cy.getElementById("lodgeList"))), "[sr-Cyrl] lodge history in Cyrillic, addresses kept in Latin");
   }
 
   /* share button next to the language flags */
