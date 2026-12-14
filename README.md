@@ -12,7 +12,7 @@ The site for the 87th SNF basketball tournament, hosted by HRSOC at Holy Resurre
 | `_redirects` | Netlify relay: `/gs/<tab>` reads that tab from the Google Sheet. |
 | `_headers` | Caching and security headers. |
 | `sw.js` | Offline support (service worker). |
-| `site.webmanifest`, icons, `social-card.jpg` | Home-screen install and link previews. The icons are the SNF Chicago 2027 logo from snfchicago.com. |
+| `site.webmanifest`, icons, `social-card.jpg` | Home-screen install and link previews. The icons are the SNF Chicago 2027 logo from snfchicago.com, as a full circle with navy (not white) around it on iPhone and Android home screens. |
 | `media/` | From snfchicago.com: the hero video (`hero.mp4`, re-encoded to 1.5 MB, no sound), its still photo, and the logo. |
 | `fonts/` | Oswald, the heading font (works in Cyrillic and offline). |
 | `tests/` | Five test files (below). |
@@ -50,7 +50,7 @@ Everything below is marked `TEMPLATE` in `index.html`.
 | Hotels and shuttles | `ROUTES`, `HOTEL_CITY` | Empty; the tab links to snfchicago.com/lodging until routes are set. |
 | Picnic and food, rules | `I18N` keys `soc_soon`, `rules_note` | Placeholders; the Picnic tab links to snfchicago.com/weekend-schedule. |
 | Saved copy | `data/games.csv`, `data/teams.csv` | 2026 games. Replace with a CSV download of the 2027 Games and Teams tabs. |
-| Offline cache | `VER` in `sw.js` | `snf27-v3`. Bump it (v2, v3…) on every deploy so phones pick up the new version. |
+| Offline cache | `VER` in `sw.js` | `snf27-v5`. Bump it (v2, v3…) on every deploy so phones pick up the new version. |
 
 ## Tests
 
@@ -58,7 +58,7 @@ Run from the repo folder (jsdom needed for the page tests: `npm install jsdom`):
 
 ```
 node tests/test-engine.js     # 39 checks: the sheet engine against all 167 games of 2026
-node tests/test-site.js       # 121 checks: the 2027 page in all three languages, countdown, video, look
+node tests/test-site.js       # 135 checks: the 2027 page in all three languages, countdown, video (including reopening the app), look
 node tests/test-offline.js    # 30 checks: offline and the service worker
 node tests/test-swipe.js      # 27 checks: swiping and arrow keys between tabs
 node tests/test-a11y.js       # 58 checks: accessibility and the 2026 audit fixes
