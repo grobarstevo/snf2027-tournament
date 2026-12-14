@@ -279,6 +279,10 @@ details.tsched .trow:first-of-type{border-top:1px dashed var(--dash);margin-top:
 .welcome,.sponsor{padding:18px 16px}
 /* ---------- SNF lodge history ---------- */
 .lodgecard{padding:18px 16px}
+.snfhist{background:#f6f8fb;border-left:3px solid var(--navy);border-radius:6px;padding:10px 12px;margin:4px 0 12px}
+.snfhist h3{font-size:14px;font-weight:800;color:var(--navy);margin:0 0 6px}
+.snfhist p{font-size:13.5px;line-height:1.6;color:#4a5766;margin:0 0 8px}
+.snfhist p:last-child{margin-bottom:0}
 .lodgecard>p{font-size:14px;line-height:1.6;color:#4a5766;margin:0 0 10px}
 .lodgecard details>summary{cursor:pointer;font-weight:800;font-size:13.5px;color:var(--navy);padding:6px 0}
 .lodges{list-style:none;margin:8px 0 0;padding:0}
@@ -548,7 +552,14 @@ footer.foot{background:var(--navy);color:#c6d2df;margin-top:22px;font-size:13px;
   <div class="card lodgecard" id="lodgeHistory">
     <div class="kick2" data-i18n="lh_kick">Our SNF family</div>
     <h2 class="big" data-i18n="lh_title">SNF Lodge History</h2>
-    <p data-i18n="lh_body">The Serb National Federation, founded in 1901, is one of the oldest Serbian-American fraternal benefit societies, and its newspaper, the American Srbobran, has been published since 1906. Its lodges carry that work in Serbian Orthodox parishes across North America. Here, in lodge-number order, are the lodges whose parish ties we could confirm: a small tribute to the Federation and its chapters.</p>
+    <div class="snfhist" id="snfHistory">
+      <h3 data-i18n="lh_htitle">A short history of SNF</h3>
+      <p data-i18n="lh_h1">The Serb National Federation began in Pittsburgh in 1901 as the Serbian Orthodox Federation “Srbobran”. Led by Sava Hajdin, it brought together Serbian immigrants, many of them miners and steelworkers from Lika, Kordun, Banija and Montenegro, to help one another and to keep their Orthodox faith and heritage alive in America.</p>
+      <p data-i18n="lh_h2">In 1906 it began publishing the American Srbobran, today the oldest Serbian newspaper still published in the United States and Canada.</p>
+      <p data-i18n="lh_h3">In 1929, with the help of the scientist Mihajlo Pupin, Srbobran united with three other Serbian fraternal societies, Sloga, Sloboda and Svesna Srbadija, to form today’s Serb National Federation. Pupin became its honorary president that year, and Nikola Tesla was named honorary president in 1935.</p>
+      <p data-i18n="lh_h4">For more than a century SNF has offered its members life insurance and annuities and given back through church, cultural, youth and sports programs. Its national basketball tournament goes back to the 1930s, and the 14th was played in Detroit in 1952. In 2026 the Federation marked 125 years.</p>
+    </div>
+    <p data-i18n="lh_body">Its lodges carry that work in Serbian Orthodox parishes across North America. Below, in lodge-number order, are the lodges whose parish ties we could confirm: a small tribute to the Federation and its chapters.</p>
     <details id="lodgeMore"><summary id="lodgeCount">See all lodges</summary>
       <ol class="lodges" id="lodgeList"></ol>
       <p class="lsrc" data-i18n="lh_src">Addresses are each parish’s public church address; tap one for directions. Details come from the American Srbobran, SNF event pages and parish websites.</p>
@@ -831,7 +842,12 @@ var I18N={
  r_uns_2:{en:"Further discipline up to a one-year ban after review by the basketball director, president, and SNF board.",sr:"Dalje sankcije do jednogodišnje zabrane nakon razmatranja košarkaškog direktora, predsednika i odbora SNF-a."},
  footer_msg:{en:"Good luck to all! 🏀 See you in Chicago.",sr:"Srećno svima! 🏀 Vidimo se u Čikagu."},
  lh_kick:{en:"Our SNF family",sr:"Naša SNF porodica"},lh_title:{en:"SNF Lodge History",sr:"Istorija SNF loža"},
- lh_body:{en:"The Serb National Federation, founded in 1901, is one of the oldest Serbian-American fraternal benefit societies, and its newspaper, the American Srbobran, has been published since 1906. Its lodges carry that work in Serbian Orthodox parishes across North America. Here, in lodge-number order, are the lodges whose parish ties we could confirm: a small tribute to the Federation and its chapters.",sr:"Srpski narodni savez (SNF), osnovan 1901. godine, jedno je od najstarijih srpsko-američkih bratskih potpornih udruženja, a njegov list, Amerikanski Srbobran, izlazi od 1906. godine. Njegove lože nose taj rad u srpskim pravoslavnim parohijama širom Severne Amerike. Ovde su, po broju lože, lože čiju vezu sa parohijom smo mogli da potvrdimo: mali znak poštovanja prema Savezu i njegovim ograncima."},
+ lh_htitle:{en:"A short history of SNF",sr:"Kratka istorija SNF-a"},
+ lh_h1:{en:"The Serb National Federation began in Pittsburgh in 1901 as the Serbian Orthodox Federation “Srbobran”. Led by Sava Hajdin, it brought together Serbian immigrants, many of them miners and steelworkers from Lika, Kordun, Banija and Montenegro, to help one another and to keep their Orthodox faith and heritage alive in America.",sr:"Srpski narodni savez nastao je u Pitsburgu 1901. godine kao Srpski pravoslavni savez „Srbobran”. Pod vođstvom Save Hajdina okupio je srpske doseljenike, mahom rudare i čeličane iz Like, Korduna, Banije i Crne Gore, da jedni drugima pomažu i da u Americi sačuvaju pravoslavnu veru i nasleđe."},
+ lh_h2:{en:"In 1906 it began publishing the American Srbobran, today the oldest Serbian newspaper still published in the United States and Canada.",sr:"Godine 1906. pokrenuo je list Amerikanski Srbobran, danas najstariji srpski list koji još izlazi u Sjedinjenim Državama i Kanadi."},
+ lh_h3:{en:"In 1929, with the help of the scientist Mihajlo Pupin, Srbobran united with three other Serbian fraternal societies, Sloga, Sloboda and Svesna Srbadija, to form today’s Serb National Federation. Pupin became its honorary president that year, and Nikola Tesla was named honorary president in 1935.",sr:"Godine 1929, uz pomoć naučnika Mihajla Pupina, Srbobran se ujedinio sa još tri srpska bratska društva, Slogom, Slobodom i Svesnom Srbadijom, i tako je nastao današnji Srpski narodni savez. Pupin je te godine postao njegov počasni predsednik, a Nikola Tesla je za počasnog predsednika izabran 1935."},
+ lh_h4:{en:"For more than a century SNF has offered its members life insurance and annuities and given back through church, cultural, youth and sports programs. Its national basketball tournament goes back to the 1930s, and the 14th was played in Detroit in 1952. In 2026 the Federation marked 125 years.",sr:"Više od jednog veka SNF svojim članovima nudi životno osiguranje i anuitete i uzvraća zajednici kroz crkvene, kulturne, omladinske i sportske programe. Njegov nacionalni košarkaški turnir datira iz 1930-ih, a 14. turnir odigran je u Detroitu 1952. Savez je 2026. obeležio 125 godina."},
+ lh_body:{en:"Its lodges carry that work in Serbian Orthodox parishes across North America. Below, in lodge-number order, are the lodges whose parish ties we could confirm: a small tribute to the Federation and its chapters.",sr:"Njegove lože nose taj rad u srpskim pravoslavnim parohijama širom Severne Amerike. Ispod su, po broju lože, lože čiju vezu sa parohijom smo mogli da potvrdimo: mali znak poštovanja prema Savezu i njegovim ograncima."},
  lh_src:{en:"Addresses are each parish’s public church address; tap one for directions. Details come from the American Srbobran, SNF event pages and parish websites.",sr:"Adrese su javne adrese parohijskih crkava; dodirnite adresu za uputstva. Podaci su iz Amerikanskog Srbobrana, sa SNF stranica o događajima i sajtova parohija."},
  fl_lodgehist:{en:"SNF Lodge History",sr:"Istorija SNF loža"},
  share_lbl:{en:"Share this app",sr:"Podelite aplikaciju"},share_title:{en:"SNF Chicago 2027",sr:"SNF Čikago 2027"},
@@ -950,7 +966,6 @@ function renderLodges(){
 function openLodges(ev){
  if(ev)ev.preventDefault();
  var b=document.querySelector('.tabs button[onclick*="\'ours\'"]');if(b)showTab("ours",b);
- var d=document.getElementById("lodgeMore");if(d)d.open=true;
  var c=document.getElementById("lodgeHistory");
  if(c)try{c.scrollIntoView({behavior:(window.RM&&window.RM()?"auto":"smooth"),block:"start"});var h=c.querySelector("h2");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}catch(e){}
 }
