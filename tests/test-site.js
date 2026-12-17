@@ -219,6 +219,8 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     ok(/Turnir počinje za/.test(txt(sr.document.getElementById("cdown"))) && /Dana/.test(txt(sr.document.getElementById("cdown"))), "[sr-Latn] countdown in Serbian");
     const cy = boot("sr-Cyrl"); cy.run('renderCountdown(Date.parse("2027-06-11T15:00:00-05:00"))');
     ok(/у току/.test(txt(cy.document.getElementById("cdown"))) && /2\. дан од 4/.test(txt(cy.document.getElementById("cdown"))), "[sr-Cyrl] live banner in Cyrillic");
+    ok(/snfchicago\.com/.test(cy.run('toCyrillic(I18N.lodge_btn.sr)')) && /snflodge223@gmail\.com/.test(cy.run('toCyrillic(I18N.aw3.sr)')) && /Pee Wee B Girls/.test(cy.run('toCyrillic(I18N.r_balls_2.sr)')), "[sr-Cyrl] web addresses, emails and division names stay Latin");
+    ok(/Српски народни савез/.test(cy.run('toCyrillic(I18N.hero_eyebrow.sr)')) && /Шема/.test(cy.run('toCyrillic(I18N.nav_brackets.sr)')), "[sr-Cyrl] federation name and bracket term");
     ok(/СНФ Чикаго/.test(txt(cy.document.querySelector("h1"))) && /10–13\. јун 2027/.test(txt(cy.document.querySelector(".topstrip"))), "[sr-Cyrl] title and dates in Cyrillic");
 
     /* hero video */
