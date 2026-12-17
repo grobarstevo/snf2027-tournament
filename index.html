@@ -370,6 +370,41 @@ html.noscroll,html.noscroll body{overflow:hidden}
 .webpop-load[hidden]{display:none}
 @media(max-width:420px){.webpop-out .long{display:none}}
 @media (hover:hover){.webpop-out:hover{background:rgba(255,255,255,.1)}.webpop-x:hover{background:var(--red-d)}}
+/* ---------- "Get the app" sheet (QR code → snf2027.netlify.app/install) ---------- */
+.instpop{position:fixed;inset:0;z-index:160;background:rgba(9,18,35,.62);display:flex;align-items:flex-end;justify-content:center}
+.instpop[hidden]{display:none}
+.instbox{background:var(--bg);color:var(--ink);width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:14px 14px 0 0;box-shadow:0 -10px 34px rgba(5,16,34,.4);padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:no-preference){.instpop.on .instbox{animation:popUp .26s cubic-bezier(.22,.61,.36,1)}}
+@media(min-width:760px){.instpop{align-items:center;padding:24px}.instbox{border-radius:12px}}
+.insthead{position:relative;background:var(--navy) url(media/hero-poster.jpg) center/cover;color:#fff;padding:18px 18px 20px;isolation:isolate}
+.insthead::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,20,33,.78),rgba(20,40,63,.92))}
+.insttop{display:flex;align-items:center;gap:8px}
+.instlang{display:flex;gap:2px;background:rgba(255,255,255,.12);border-radius:6px;padding:3px}
+.instlang button{border:0;background:transparent;color:#fff;font:800 11.5px/1 Inter,sans-serif;padding:7px 9px;border-radius:4px;cursor:pointer}
+.instlang button.on{background:#fff;color:var(--navy)}
+.instx{margin-left:auto;width:40px;height:40px;border:0;border-radius:4px;background:rgba(255,255,255,.14);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.instbrand{display:flex;align-items:center;gap:14px;margin-top:14px}
+.instbrand img{width:66px;height:66px;border-radius:50%;box-shadow:0 0 0 3px #fff;flex:0 0 auto}
+.insthead h2{font-family:var(--disp);font-weight:600;text-transform:uppercase;font-size:27px;line-height:1.02;margin:0;letter-spacing:.01em}
+.insthead p{color:#d5deea;font-size:13.5px;line-height:1.45;margin:12px 0 0}
+.instbody{padding:16px 18px 2px}
+.instkick{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--mut);margin:0 0 6px}
+.inststeps{list-style:none;counter-reset:st;margin:0;padding:0}
+.inststeps li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.inststeps li:last-child{border-bottom:0}
+.inststeps li::before{counter-increment:st;content:counter(st);flex:0 0 28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:-2px}
+.ikey{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:28px;height:26px;padding:0 7px;margin:0 2px;border:1px solid #cfd6df;border-radius:6px;background:#fff;color:var(--ink);font-weight:800;font-size:13px;vertical-align:middle;white-space:nowrap}
+.ikey svg{width:16px;height:16px;display:block}
+.instbig{width:100%;justify-content:center;font-size:16.5px;padding:16px;border-radius:6px}
+.instnote{font-size:12.5px;color:var(--mut);margin:10px 0 0;line-height:1.45}
+.instqr{display:block;width:180px;height:180px;margin:6px auto 2px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.instok{display:flex;gap:12px;align-items:center;background:var(--win-bg);border:1px solid #b9dcc6;color:var(--win);border-radius:8px;padding:14px;font-weight:700;font-size:15px}
+.instok b{font-size:24px}
+.instwarn{background:#fff6e0;border:1px solid #f0dca8;color:var(--gold-t);border-radius:8px;padding:12px;font-size:14px;margin-bottom:10px}
+.instlater{display:block;width:calc(100% - 36px);margin:14px 18px 0;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:12px;font:700 14px/1 Inter,sans-serif;cursor:pointer}
+.getapp{margin-top:14px;color:#fff;border-color:rgba(255,255,255,.6)}
+html.standalone .getapp{display:none}
+@media (hover:hover){.instlang button:not(.on):hover,.instx:hover{background:rgba(255,255,255,.22)}.getapp:hover{background:#fff;color:var(--navy)}.instlater:hover{border-color:var(--navy)}}
 /* ---------- app chooser ---------- */
 .scrim{position:fixed;inset:0;background:rgba(9,18,35,.55);z-index:90;display:none}
 .scrim.on{display:block}
@@ -412,6 +447,7 @@ html.noscroll,html.noscroll body{overflow:hidden}
 :focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:3px}
 .hero :focus-visible,.topstrip :focus-visible,.foot :focus-visible,.fbottom :focus-visible,.ticker :focus-visible{outline-color:#ffd166}
 .qcard :focus-visible{outline-color:var(--navy)}
+.insthead :focus-visible,.webpop-bar :focus-visible{outline-color:#ffd166}
 
 /* ================= A11Y / RESPONSIVE / POLISH ================= */
 :root{--red-t:#b0303a}                       /* text-safe red: ≥5:1 on white and on the paper background (AA) */
@@ -693,6 +729,7 @@ html.noscroll,html.noscroll body{overflow:hidden}
       <div class="fbrand"><img src="media/snf-logo-160.png" width="56" height="56" alt=""><div><div class="bname" data-i18n="brand_name">SNF Chicago</div><div class="bdate" data-i18n="top_dates">June 10–13, 2027</div></div></div>
       <p class="ftag" data-i18n="foot_tag">Basketball. Heritage. Community.<br>See you in Chicago for SNF 2027!</p>
       <p class="fgood" data-i18n="footer_msg">Good luck to all! 🏀 See you in Chicago.</p>
+      <button type="button" class="altbtn getapp" onclick="openInstall()"><span aria-hidden="true">📲</span> <span data-i18n="inst_get">Get the app</span></button>
     </div>
     <ul class="flinks">
       <li><a href="https://snfchicago.com/weekend-schedule/" target="_blank" rel="noopener" data-pop data-i18n="fl_sched">Weekend Schedule</a></li>
@@ -728,6 +765,20 @@ html.noscroll,html.noscroll body{overflow:hidden}
       <button type="button" class="webpop-x" id="webPopClose" onclick="closeWeb()"><b aria-hidden="true">✕</b><span class="long" data-i18n="pop_close">Close</span></button>
     </div>
     <div class="webpop-body"><div class="webpop-load" id="webPopLoad" data-i18n="pop_loading">Loading…</div><iframe id="webPopFrame" title="snfchicago.com" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  </div>
+</div>
+<div class="instpop" id="instPop" role="dialog" aria-modal="true" aria-labelledby="instTitle" hidden>
+  <div class="instbox">
+    <div class="insthead">
+      <div class="insttop">
+        <div class="instlang" role="group" aria-label="Language / Jezik"><button type="button" data-lang="en" onclick="setLang('en')">EN</button><button type="button" data-lang="sr-Latn" onclick="setLang('sr-Latn')">SR</button><button type="button" data-lang="sr-Cyrl" onclick="setLang('sr-Cyrl')">СР</button></div>
+        <button type="button" class="instx" id="instClose" onclick="closeInstall()" aria-label="Close">✕</button>
+      </div>
+      <div class="instbrand"><img src="media/snf-logo-160.png" width="66" height="66" alt=""><h2 id="instTitle" data-i18n="inst_title">Get the SNF 27 app</h2></div>
+      <p data-i18n="inst_sub">Brackets, live scores and directions right on your home screen. Free, no app store, works without internet.</p>
+    </div>
+    <div class="instbody" id="instBody"></div>
+    <button type="button" class="instlater" id="instLater" onclick="closeInstall()" data-i18n="inst_later">Not now</button>
   </div>
 </div>
 <script src="engine.js"></script>
@@ -891,6 +942,9 @@ var I18N={
  share_lbl:{en:"Share this app",sr:"Podelite aplikaciju"},share_title:{en:"SNF Chicago 2027",sr:"SNF Čikago 2027"},
  share_text:{en:"SNF Chicago 2027 tournament guide: brackets, live scores and directions",sr:"Vodič za SNF turnir u Čikagu 2027: šema takmičenja, rezultati uživo i uputstva"},
  share_copied:{en:"Link copied",sr:"Link je kopiran"},
+ inst_get:{en:"Get the app",sr:"Preuzmite aplikaciju"},inst_title:{en:"Get the SNF 27 app",sr:"Preuzmite SNF 27 aplikaciju"},
+ inst_sub:{en:"Brackets, live scores and directions right on your home screen. Free, no app store, works without internet.",sr:"Tabele, rezultati uživo i uputstva odmah na početnom ekranu. Besplatno, bez prodavnice aplikacija, radi i bez interneta."},
+ inst_later:{en:"Not now",sr:"Ne sada"},
  pop_out:{en:"Open in browser",sr:"Otvori u pregledaču"},pop_close:{en:"Close",sr:"Zatvori"},pop_loading:{en:"Loading…",sr:"Učitavanje…"}
 };
 /* Free-text prose (division notes, team "next" lines, location notes).
@@ -922,6 +976,7 @@ function applyLang(){
  try{prefLine();}catch(e){}
  try{renderSyncStatus();}catch(e){}
  try{renderCountdown();}catch(e){}
+ try{renderInstall();}catch(e){}
  try{vidUI();}catch(e){}
  try{renderLodges();}catch(e){}
  try{shareUI();}catch(e){}
@@ -1147,6 +1202,110 @@ document.addEventListener("click",function(e){
 /* Back closes the pop-up; a late Back from closing an earlier one (state still snfWeb) is ignored */
 window.addEventListener("popstate",function(e){if(webOpen()&&!(e.state&&e.state.snfWeb))closeWeb(true);});
 document.addEventListener("click",function(e){if(e.target&&e.target.id==="webPop")closeWeb();});   /* tap the dimmed edge */
+/* ================= GET THE APP (QR code → snf2027.netlify.app/install) =================
+   No browser lets a site install itself: the person always confirms. So the
+   QR code opens the guide straight onto this sheet with the exact steps for
+   their phone, in their language:
+   - Android / desktop Chrome & Edge: one big Install button (the browser's own
+     prompt) once the browser offers it; menu steps until then
+   - iPhone / iPad: Share → Add to Home Screen → Add (Apple has no install button)
+   - inside Instagram / Facebook / Gmail etc.: open it in the real browser first
+   Once installed, the home-screen app opens normally, without this sheet. */
+var INST={evt:null,done:false,ret:null};
+function isStandalone(){try{return !!((window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true);}catch(e){return false;}}
+function instPlatform(){
+ var ua=(navigator.userAgent||""),touchMac=/Macintosh/.test(ua)&&(navigator.maxTouchPoints||0)>1;
+ var inapp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|GSA\/|Snapchat|TikTok|musical_ly|LinkedInApp|Twitter|Pinterest|GoogleApp/i.test(ua);
+ if(/iPhone|iPad|iPod/.test(ua)||touchMac)return inapp?"ios-inapp":(/CriOS|FxiOS|EdgiOS/.test(ua)?"ios-other":"ios-safari");
+ if(/Android/.test(ua))return inapp?"android-inapp":"android";
+ return "desktop";
+}
+var ICO={
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>',
+ add:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>'
+};
+function ik(x){return '<span class="ikey">'+x+'</span>';}
+function steps(a){return '<ol class="inststeps">'+a.map(function(t){return '<li><span>'+t+'</span></li>';}).join("")+'</ol>';}
+function renderInstall(){
+ var b=document.getElementById("instBody");if(!b)return;
+ document.querySelectorAll(".instlang button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-lang")===LANG);});
+ var c=document.getElementById("instClose");if(c)c.setAttribute("aria-label",L("Close","Zatvori"));
+ var later=document.getElementById("instLater");
+ if(INST.done||isStandalone()){
+  b.innerHTML='<div class="instok"><b aria-hidden="true">✓</b><span>'+L("Installed! Open SNF 27 from your home screen anytime.","Instalirano! Otvorite SNF 27 sa početnog ekrana kad god želite.")+'</span></div>';
+  if(later)later.textContent=L("Done","Gotovo");
+  return;
+ }
+ if(later)later.textContent=L("Not now","Ne sada");
+ var p=instPlatform(),h="";
+ if(INST.evt){
+  h='<button type="button" class="navbtn instbig" id="instGo" onclick="doInstall()"><span aria-hidden="true">⬇</span> '+L("Install SNF 27","Instaliraj SNF 27")+'</button>'+
+    '<p class="instnote">'+L("One tap. Your phone asks you to confirm, then the SNF 27 icon is on your home screen.","Jedan dodir. Telefon traži potvrdu i ikonica SNF 27 je na početnom ekranu.")+'</p>';
+ }else if(p==="ios-safari"){
+  h='<p class="instkick">'+L("iPhone & iPad · 3 taps","iPhone i iPad · 3 dodira")+'</p>'+steps([
+    L("Tap the Share button "+ik(ICO.share)+". On iOS 26 tap "+ik("•••")+" next to the address bar first, then Share.","Dodirnite dugme Deli "+ik(ICO.share)+". Na iOS 26 prvo dodirnite "+ik("•••")+" pored adresne trake, pa Deli."),
+    L("Scroll down and tap <b>Add to Home Screen</b> "+ik(ICO.add)+".","Skrolujte nadole i dodirnite <b>Dodaj na početni ekran</b> "+ik(ICO.add)+"."),
+    L("Leave <b>Open as Web App</b> on and tap <b>Add</b>.","Ostavite uključeno <b>Otvori kao veb-aplikaciju</b> i dodirnite <b>Dodaj</b>.")])+
+    '<p class="instnote">'+L("Apple doesn't let websites add themselves, so these taps are the way on iPhone.","Apple ne dozvoljava sajtovima da se sami dodaju, pa su ovo koraci za iPhone.")+'</p>';
+ }else if(p==="ios-other"){
+  h='<p class="instkick">'+L("iPhone & iPad · 3 taps","iPhone i iPad · 3 dodira")+'</p>'+steps([
+    L("Tap the Share button "+ik(ICO.share)+" in the address bar (or in the "+ik("•••")+" menu).","Dodirnite dugme Deli "+ik(ICO.share)+" u adresnoj traci (ili u meniju "+ik("•••")+")."),
+    L("Tap <b>Add to Home Screen</b> "+ik(ICO.add)+".","Dodirnite <b>Dodaj na početni ekran</b> "+ik(ICO.add)+"."),
+    L("Tap <b>Add</b>.","Dodirnite <b>Dodaj</b>.")]);
+ }else if(p==="ios-inapp"||p==="android-inapp"){
+  h='<div class="instwarn">'+L("This page is open inside another app, which can't install it. Open it in "+(p==="ios-inapp"?"Safari":"Chrome")+" first:","Stranica je otvorena u drugoj aplikaciji, koja ne može da je instalira. Prvo je otvorite u pregledaču "+(p==="ios-inapp"?"Safari":"Chrome")+":")+'</div>'+steps([
+    L("Tap "+ik("•••")+" or "+ik("⋮")+" in this app's corner.","Dodirnite "+ik("•••")+" ili "+ik("⋮")+" u uglu ove aplikacije."),
+    L("Tap <b>Open in "+(p==="ios-inapp"?"Safari":"Chrome")+"</b> (or <b>Open in browser</b>).","Dodirnite <b>Otvori u pregledaču</b> ("+(p==="ios-inapp"?"Safari":"Chrome")+")."),
+    L("This screen opens again there with the install steps.","Tamo se ovaj ekran ponovo otvara sa koracima za instalaciju.")])+
+    '<button type="button" class="altbtn" style="margin-top:12px" onclick="copyInstallLink(this)">'+L("Copy link","Kopiraj link")+'</button>';
+ }else if(p==="android"){
+  h='<p class="instkick">'+L("Android · 3 taps","Android · 3 dodira")+'</p>'+steps([
+    L("Tap the menu "+ik("⋮")+" at the top right of Chrome.","Dodirnite meni "+ik("⋮")+" gore desno u Chrome-u."),
+    L("Tap <b>Install app</b> or <b>Add to Home screen</b>.","Dodirnite <b>Instaliraj aplikaciju</b> ili <b>Dodaj na početni ekran</b>."),
+    L("Tap <b>Install</b>.","Dodirnite <b>Instaliraj</b>.")])+
+    '<p class="instnote">'+L("If a big Install button shows up here, just tap that instead.","Ako se ovde pojavi veliko dugme Instaliraj, samo njega dodirnite.")+'</p>';
+ }else{
+  h='<p class="instkick">'+L("Computer","Računar")+'</p>'+steps([
+    L("In Chrome or Edge, click the install icon at the right end of the address bar, or open the browser menu and choose <b>Install SNF 27</b>.","U Chrome-u ili Edge-u kliknite ikonicu za instalaciju na kraju adresne trake, ili u meniju pregledača izaberite <b>Instaliraj SNF 27</b>."),
+    L("In Safari on a Mac, choose <b>File → Add to Dock</b>.","U Safariju na Mac-u izaberite <b>File → Add to Dock</b>."),
+    L("Or put it on your phone: scan this code with the camera.","Ili je stavite na telefon: skenirajte ovaj kod kamerom.")])+
+    '<img class="instqr" src="media/qr-install.png" width="180" height="180" alt="'+L("QR code for snf2027.netlify.app/install","QR kod za snf2027.netlify.app/install")+'">';
+ }
+ b.innerHTML=h;
+}
+function doInstall(){
+ var e=INST.evt;if(!e)return;INST.evt=null;
+ try{e.prompt();}catch(_){renderInstall();return;}
+ var ch=e.userChoice;if(ch&&ch.then)ch.then(function(r){if(r&&r.outcome==="accepted")INST.done=true;renderInstall();});
+ renderInstall();
+}
+function copyInstallLink(btn){
+ var u="https://snf2027.netlify.app/install";
+ var ok=function(){btn.textContent=L("Link copied ✓","Link kopiran ✓");};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){});return;}}catch(e){}
+ try{var t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();ok();}catch(e){}
+}
+function instOpen(){var p=document.getElementById("instPop");return !!(p&&!p.hidden);}
+function openInstall(){
+ var p=document.getElementById("instPop");if(!p||instOpen())return;
+ INST.ret=document.activeElement;
+ renderInstall();
+ p.hidden=false;p.classList.add("on");
+ document.documentElement.classList.add("noscroll");
+ Array.prototype.forEach.call(document.body.children,function(el){if(el!==p&&el.tagName!=="SCRIPT")el.setAttribute("inert","");});
+ try{setTimeout(function(){var g=document.getElementById("instGo")||document.getElementById("instClose");if(g)g.focus();},30);}catch(e){}
+}
+function closeInstall(){
+ var p=document.getElementById("instPop");if(!p||p.hidden)return;
+ p.classList.remove("on");p.hidden=true;
+ if(!webOpen())document.documentElement.classList.remove("noscroll");
+ Array.prototype.forEach.call(document.body.children,function(el){el.removeAttribute("inert");});
+ if(INST.ret&&INST.ret.focus){try{INST.ret.focus({preventScroll:true});}catch(e){}}
+ INST.ret=null;
+}
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();INST.evt=e;renderInstall();if(instOpen()){var g=document.getElementById("instGo");if(g)g.focus();}});
+window.addEventListener("appinstalled",function(){INST.done=true;INST.evt=null;renderInstall();});
+document.addEventListener("click",function(e){if(e.target&&e.target.id==="instPop")closeInstall();});
 /* ================= SHARE (top bar, next to the language flags) ================= */
 const SHARE_URL="https://snf2027.netlify.app/";
 function shareUI(){
@@ -1800,7 +1959,7 @@ function showTab(id,btn){
   if(e.touches.length!==1){armed=false;return;}
   var t=e.touches[0];
   if(document.getElementById("sheet")&&document.getElementById("sheet").classList.contains("on")){armed=false;return;}
-  if(webOpen()){armed=false;return;}
+  if(webOpen()||instOpen()){armed=false;return;}
   if(e.target.closest&&e.target.closest("select,input,textarea,a,summary")){armed=false;return;}
   x0=t.clientX;y0=t.clientY;t0=Date.now();armed=true;
  },{passive:true});
@@ -2007,8 +2166,18 @@ function vidWatch(){
 try{applyLang();}catch(e){}
 try{renderCountdown();setInterval(tickCountdown,1000);document.addEventListener("visibilitychange",function(){if(!document.hidden)renderCountdown();});}catch(e){}
 try{initVid();}catch(e){}
+/* the QR code opens snf2027.netlify.app/install → /?install: show the Get-the-app sheet.
+   The address goes back to "/" first, so the home-screen icon saves the plain guide. */
+try{
+ if(isStandalone())document.documentElement.classList.add("standalone");
+ if(/[?&]install(=|&|$)/.test(location.search)){
+  try{history.replaceState(null,"",location.pathname+(location.hash||""));}catch(e){}
+  if(!isStandalone())openInstall();
+ }
+}catch(e){}
 document.addEventListener("keydown",function(e){
- if(e.key==="Escape"){if(webOpen()){closeWeb();return;}closeSheet();return;}
+ if(e.key==="Escape"){if(instOpen()){closeInstall();return;}if(webOpen()){closeWeb();return;}closeSheet();return;}
+ if(instOpen())return;
  if(webOpen()){
   /* keep Tab inside the pop-up */
   if(e.key==="Tab"){

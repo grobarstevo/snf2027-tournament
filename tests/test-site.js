@@ -21,6 +21,8 @@ function boot(lang, opts) {
   w.localStorage.setItem("snfLang", lang || "en");
   if (opts.fetch) w.fetch = opts.fetch;
   if (opts.blockAutoplay) { const P = w.HTMLMediaElement.prototype, play = P.play; P.play = function () { return w.__gesture ? play.call(this) : Promise.reject(new Error("NotAllowedError")); }; }
+  if (opts.ua) Object.defineProperty(w.navigator, "userAgent", { configurable: true, get: () => opts.ua });
+  if (opts.standalone) w.matchMedia = q => ({ matches: /standalone/.test(q), media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
   if (opts.reducedMotion) w.matchMedia = q => ({ matches: /reduce/.test(q), media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
   const sb = { window: w, document, console: { log() {}, warn() {}, error() {} }, setInterval: () => 0, clearInterval: () => {},
     setTimeout: (f) => { try { f(); } catch (e) {} return 0; }, fetch: opts.fetch, location: w.location, localStorage: w.localStorage, navigator: w.navigator, history: w.history };
@@ -389,6 +391,53 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     const o = boot("en"); Object.defineProperty(o.w.navigator, "onLine", { configurable: true, get: () => false });
     o.run('openWeb("https://snfchicago.com/contact/","Contact Us")');
     ok(!o.document.getElementById("webPopFrame").getAttribute("src") && /offline/.test(txt(o.document.getElementById("webPopLoad"))), "offline: says the page needs internet instead of showing a broken frame");
+  }
+
+  /* 12. QR code → /install → "Get the app" sheet with the right steps for each phone */
+  {
+    const UA = {
+      iphone: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+      iphoneChrome: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/138.0 Mobile/15E148 Safari/604.1",
+      insta: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 380.0.0",
+      android: "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0 Mobile Safari/537.36",
+      desktop: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0 Safari/537.36"
+    };
+    ok(/^\/install\s+\/\?install\s+302$/m.test(rd("_redirects")), "snf2027.netlify.app/install (the QR code) redirects to the install sheet");
+    const plain = boot("en");
+    ok(plain.document.getElementById("instPop").hidden, "a normal visit does not show the install sheet");
+    ok(plain.document.querySelector("footer .getapp"), "footer has a Get the app button for everyone else");
+    plain.run("openInstall()");
+    ok(!plain.document.getElementById("instPop").hidden && plain.document.querySelector("main").hasAttribute("inert"), "Get the app opens the sheet over a locked page");
+    plain.document.dispatchEvent(new plain.w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    ok(plain.document.getElementById("instPop").hidden && !plain.document.querySelector("main").hasAttribute("inert"), "Esc closes it");
+
+    const ip = boot("en", { query: "?install", ua: UA.iphone });
+    const ipb = txt(ip.document.getElementById("instBody"));
+    ok(!ip.document.getElementById("instPop").hidden && ip.w.location.search === "", "QR visit opens the sheet and cleans the address back to / (so the home-screen icon saves the plain guide)");
+    ok(/Add to Home Screen/.test(ipb) && /Open as Web App/.test(ipb) && /iOS 26/.test(ipb) && ip.document.querySelectorAll("#instBody .inststeps li").length === 3, "iPhone Safari: Share → Add to Home Screen → Add, with the iOS 26 ••• step");
+    const ic = boot("en", { query: "?install", ua: UA.iphoneChrome });
+    ok(/address bar/.test(txt(ic.document.getElementById("instBody"))) && /Add to Home Screen/.test(txt(ic.document.getElementById("instBody"))), "iPhone Chrome: Share in the address bar → Add to Home Screen");
+    const ig = boot("en", { query: "?install", ua: UA.insta });
+    ok(/inside another app/.test(txt(ig.document.getElementById("instBody"))) && /Open in Safari/.test(txt(ig.document.getElementById("instBody"))) && ig.document.querySelector("#instBody button"), "scanned inside Instagram etc.: open in Safari first, with Copy link");
+    const an = boot("en", { query: "?install", ua: UA.android });
+    ok(/Install app/.test(txt(an.document.getElementById("instBody"))) && !an.document.getElementById("instGo"), "Android before Chrome offers the prompt: ⋮ → Install app steps");
+    let prompted = false; const ev = new an.w.Event("beforeinstallprompt", { cancelable: true });
+    ev.prompt = () => { prompted = true; }; ev.userChoice = Promise.resolve({ outcome: "accepted" });
+    an.w.dispatchEvent(ev);
+    ok(ev.defaultPrevented && an.document.getElementById("instGo") && /Install SNF 27/.test(txt(an.document.getElementById("instGo"))), "once Chrome offers it: one big Install SNF 27 button");
+    an.run("doInstall()"); await settle();
+    ok(prompted && /Installed!/.test(txt(an.document.getElementById("instBody"))) && /Done/.test(txt(an.document.getElementById("instLater"))), "tapping it opens Chrome's install prompt; accepted → Installed!");
+    const dk = boot("en", { query: "?install", ua: UA.desktop });
+    ok(/Install SNF 27/.test(txt(dk.document.getElementById("instBody"))) && /Add to Dock/.test(txt(dk.document.getElementById("instBody"))), "computer: install icon / Add to Dock steps");
+    ok(dk.document.querySelector('#instBody img.instqr[src="media/qr-install.png"]') && fs.existsSync(path.join(DIR, "media/qr-install.png")), "computer: shows the QR code to scan with a phone");
+    const sa = boot("en", { query: "?install", standalone: true });
+    ok(sa.document.getElementById("instPop").hidden && sa.document.documentElement.classList.contains("standalone"), "already installed (opened from the home screen): no sheet, no Get the app button");
+    const sr = boot("sr-Latn", { query: "?install", ua: UA.iphone });
+    ok(/Preuzmite SNF 27 aplikaciju/.test(txt(sr.document.getElementById("instTitle"))) && /Dodaj na početni ekran/.test(txt(sr.document.getElementById("instBody"))) && /Ne sada/.test(txt(sr.document.getElementById("instLater"))), "[sr-Latn] sheet in Serbian");
+    sr.run("setLang('sr-Cyrl')");
+    ok(/Додај на почетни екран/.test(txt(sr.document.getElementById("instBody"))) && sr.document.querySelector('.instlang button[data-lang="sr-Cyrl"]').classList.contains("on"), "[sr-Cyrl] language buttons on the sheet switch it to Cyrillic");
+    sr.run("setLang('en')");
+    ok(/Add to Home Screen/.test(txt(sr.document.getElementById("instBody"))), "…and back to English");
   }
 
   console.log("\n" + (fail ? "❌ " : "✅ ") + pass + " passed, " + fail + " failed");

@@ -1,1 +1,4 @@
+# QR code target: opens the guide on the "Get the app" sheet
+/install  /?install  302
+/install/  /?install  302
 /gs/*  https://docs.google.com/spreadsheets/d/1DEODq3212hVNriBTD7nUYRYpOl26dhvp3LvntAfcNGQ/gviz/tq?tqx=out:csv&headers=1&sheet=:splat  200
