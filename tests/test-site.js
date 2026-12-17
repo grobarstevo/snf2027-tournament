@@ -305,11 +305,12 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     const card = document.getElementById("lodgeHistory");
     ok(card && card.previousElementSibling === document.getElementById("sponsor") && card.closest("#tab-ours"), "Lodge History card sits right under the sponsor card on Home");
     const nums = [...document.querySelectorAll("#lodgeList .lodge .pnum")].map(e => +e.textContent.replace("#", ""));
-    ok(nums.length === 25 && nums.every((n, i) => !i || n > nums[i - 1]), "25 lodges, in lodge-number order (" + nums.join(",") + ")");
+    ok(nums.length === 27 && nums.every((n, i) => !i || n > nums[i - 1]), "27 lodges, in lodge-number order (" + nums.join(",") + ")");
     ok([86, 124, 195].every(n => nums.includes(n)), "the cathedral's lodges 086, 124 and 195 are listed");
+    ok([36, 52].every(n => nums.includes(n)), "lodges 36 Butte and 52 Lackawanna are listed");
     ok([100, 127, 188, 64, 74, 15, 79, 108, 1, 208, 25, 118].every(n => !nums.includes(n)), "unproven and unconfirmed lodges are left out");
     ok([...document.querySelectorAll("#lodgeList .laddr")].every(b => b.textContent.trim().length > 10), "every lodge shows its parish's church address");
-    ok(/whose parish ties we could confirm/.test(txt(card)) && /See all 25 lodges/.test(txt(card)), "intro and lodge count");
+    ok(/whose parish ties we could confirm/.test(txt(card)) && /See all 27 lodges/.test(txt(card)), "intro and lodge count");
     const hrs = [...document.querySelectorAll("#lodgeList .lodge")].find(li => /#195/.test(txt(li)));
     ok(hrs && /Holy Resurrection Serbian Orthodox Cathedral/.test(txt(hrs)) && /5701 N\. Redwood Drive, Chicago, IL 60631/.test(txt(hrs)), "Lodge 195: Holy Resurrection, 5701 N. Redwood Drive");
     ok(document.querySelector('footer a[href="#lodgeHistory"]'), "footer links to SNF Lodge History");
