@@ -917,7 +917,7 @@ const LODGES=[
   h:["Hosted the 55th SNF Mid-Winter Golf Tournament with the parish in 2024, and the two host the 58th in 2027. The parish was founded in 1958.","Sa parohijom je bila domaćin 55. SNF zimskog golf turnira 2024. godine, a zajedno su domaćini i 58. turnira 2027. Parohija je osnovana 1958."]},
  {n:43,name:"St. George Lodge",p:PAR.SG,c:"Lenexa, KS",a:"11001 Greenwood St., Lenexa, KS 66215",
   h:["Grew from Srbobran #59, organized April 22, 1904, and the Brotherhood of St. John the Baptist #146, founded in 1908. They merged as Sloga #59 in 1911, and by 1934 it was St. George Lodge SNF #43. About 30 members volunteered in World War I; two came home.","Nastala je od Srbobrana br. 59, osnovanog 22. aprila 1904, i Bratstva Svetog Jovana Krstitelja br. 146, osnovanog 1908. Spojili su se 1911. kao Sloga br. 59, a do 1934. postala je Loža Sveti Đorđe SNF br. 43. Tridesetak članova otišlo je kao dobrovoljci u Prvi svetski rat; vratila su se dvojica."]},
- {n:52,name:"Sveti Stevan i Baklan",p:["St. Stephen Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Stefana"],c:"Lackawanna, NY",a:"177 Weber Road, Lackawanna, NY 14218",
+ {n:52,name:["St. Stevan & Balkan","Sveti Stevan i Balkan"],p:["St. Stephen Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Stefana"],c:"Lackawanna, NY",a:"177 Weber Road, Lackawanna, NY 14218",
   h:["Listed in Lackawanna by the American Srbobran in 2012 and 2017. The lodge carries the name of St. Stephen, the city’s Serbian parish.","Amerikanski Srbobran ju je 2012. i 2017. naveo u Lakavani. Loža nosi ime Svetog Stefana, srpske parohije u tom gradu."]},
  {n:82,name:"Young America Serbs",p:PAR.SN_MON,c:"Monroeville, PA",a:"2110 Haymaker Road, Monroeville, PA 15146",
   h:["A lodge from Trafford, Pennsylvania, that has held its meetings in the St. Nicholas church hall in Monroeville.","Loža iz Traforda u Pensilvaniji koja održava sastanke u sali crkve Svetog Nikole u Monrovilu."]},
@@ -957,7 +957,7 @@ function renderLodges(){
  var box=document.getElementById("lodgeList");if(!box)return;
  var cnt=document.getElementById("lodgeCount");if(cnt)cnt.textContent=L("See all "+LODGES.length+" lodges","Pogledajte svih "+LODGES.length+" loža");
  box.innerHTML=LODGES.slice().sort(function(a,b){return a.n-b.n;}).map(function(o){
-  var title=o.name?esc(o.name):L("SNF Lodge "+o.n,"SNF loža "+o.n);
+  var title=o.name?esc(Array.isArray(o.name)?L(o.name[0],o.name[1]):o.name):L("SNF Lodge "+o.n,"SNF loža "+o.n);
   var par=L(o.p[0],o.p[1]);
   return '<li class="lodge"><span class="pnum" aria-hidden="true">#'+o.n+'</span><div class="lbody">'+
    '<div class="lname"><span class="sr-only">'+L("Lodge","Loža")+' '+o.n+': </span>'+title+'</div>'+
