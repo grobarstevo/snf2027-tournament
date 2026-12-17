@@ -23,7 +23,7 @@ function boot(lang, opts) {
   if (opts.blockAutoplay) { const P = w.HTMLMediaElement.prototype, play = P.play; P.play = function () { return w.__gesture ? play.call(this) : Promise.reject(new Error("NotAllowedError")); }; }
   if (opts.reducedMotion) w.matchMedia = q => ({ matches: /reduce/.test(q), media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
   const sb = { window: w, document, console: { log() {}, warn() {}, error() {} }, setInterval: () => 0, clearInterval: () => {},
-    setTimeout: (f) => { try { f(); } catch (e) {} return 0; }, fetch: opts.fetch, location: w.location, localStorage: w.localStorage, navigator: w.navigator };
+    setTimeout: (f) => { try { f(); } catch (e) {} return 0; }, fetch: opts.fetch, location: w.location, localStorage: w.localStorage, navigator: w.navigator, history: w.history };
   vm.createContext(sb);
   vm.runInContext(ENGINE, sb); vm.runInContext("var SNFEngine=window.SNFEngine;", sb);
   vm.runInContext(CODE, sb);
@@ -347,6 +347,46 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     ok(copied === "https://snf2027.netlify.app/" && /Link copied/.test(txt(document.getElementById("shareToast"))), "desktop: copies the link and says so");
     const sr = boot("sr-Latn").document;
     ok(sr.getElementById("shareBtn").getAttribute("aria-label") === "Podelite aplikaciju", "[sr-Latn] share button label translated");
+  }
+
+  /* 11. snfchicago.com links open in an in-app pop-up with a Close button */
+  {
+    const { w, document, run } = boot("en");
+    const popLinks = [...document.querySelectorAll('a[href^="https://snfchicago.com/"]:not(#webPopOut)')];
+    ok(popLinks.length === 11 && popLinks.every(a => a.hasAttribute("data-pop") && a.target === "_blank"), "all 11 snfchicago.com links open in the pop-up (a new tab stays as the fallback)");
+    let seen = null; w.addEventListener("click", e => { seen = e.defaultPrevented; e.preventDefault(); });
+    const pop = document.getElementById("webPop"), fr = document.getElementById("webPopFrame");
+    ok(pop.hidden && pop.getAttribute("role") === "dialog" && pop.getAttribute("aria-modal") === "true", "pop-up starts closed and is a modal dialog");
+    document.querySelector('footer a[href="https://snfchicago.com/weekend-schedule/"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
+    ok(seen === true && !pop.hidden, "tapping Weekend Schedule opens the pop-up instead of leaving the app");
+    ok(fr.getAttribute("src") === "https://snfchicago.com/weekend-schedule/" && txt(document.getElementById("webPopTitle")) === "Weekend Schedule", "the pop-up shows that page, with its name on top");
+    ok(document.getElementById("webPopOut").href === "https://snfchicago.com/weekend-schedule/" && document.getElementById("webPopOut").target === "_blank", "Open in browser points at the same page");
+    ok(document.documentElement.classList.contains("noscroll") && document.querySelector("main").hasAttribute("inert") && !pop.hasAttribute("inert"), "the guide behind is locked and inert while it is open");
+    ok(document.getElementById("heroVid").paused, "hero video rests while the pop-up is open");
+    ok(run("history.state && history.state.snfWeb") === 1, "opening adds a Back step, so the phone's Back button closes it");
+    document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    ok(pop.hidden && !document.getElementById("webPopFrame").getAttribute("src") && document.getElementById("webPopFrame") !== fr && !document.documentElement.classList.contains("noscroll") && !document.querySelector("main").hasAttribute("inert"), "Esc closes it and unlocks the guide");
+    ok(!document.getElementById("heroVid").paused, "the video picks up again after closing");
+    run('openWeb("https://snfchicago.com/lodging/","Lodging")'); run("closeWeb()");
+    ok(pop.hidden, "the Close button closes it");
+    run('openWeb("https://snfchicago.com/history/","History")');
+    w.dispatchEvent(new w.PopStateEvent("popstate", { state: null }));
+    ok(pop.hidden, "the phone's Back button closes it");
+    seen = null;
+    document.querySelector('#sponsor a[data-pop]').dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: true }));
+    ok(seen === false && pop.hidden, "ctrl/cmd-click still opens a real new tab");
+    document.querySelector('#sponsor a[data-pop]').dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
+    ok(!pop.hidden && txt(document.getElementById("webPopTitle")) === "Become a sponsor", "page buttons (Become a sponsor) open it too, arrow dropped from the name");
+    run("closeWeb()");
+    ok(document.querySelector('footer a[href="mailto:snfchicago@hrsoc.org"]') && !document.querySelector('a[href^="mailto:"][data-pop]'), "the email link still opens the mail app");
+    const s = boot("sr-Latn"); s.w.addEventListener("click", e => e.preventDefault());
+    s.document.querySelector('footer a[href="https://snfchicago.com/lodging/"]').dispatchEvent(new s.w.MouseEvent("click", { bubbles: true, cancelable: true }));
+    ok(txt(s.document.getElementById("webPopTitle")) === "Smeštaj" && /Otvori u pregledaču/.test(txt(s.document.getElementById("webPopOut"))) && /Zatvori/.test(txt(s.document.getElementById("webPopClose"))), "[sr-Latn] pop-up in Serbian");
+    const c = boot("sr-Cyrl"); c.run('openWeb("https://snfchicago.com/","snfchicago.com")');
+    ok(/Затвори/.test(txt(c.document.getElementById("webPopClose"))), "[sr-Cyrl] pop-up in Cyrillic");
+    const o = boot("en"); Object.defineProperty(o.w.navigator, "onLine", { configurable: true, get: () => false });
+    o.run('openWeb("https://snfchicago.com/contact/","Contact Us")');
+    ok(!o.document.getElementById("webPopFrame").getAttribute("src") && /offline/.test(txt(o.document.getElementById("webPopLoad"))), "offline: says the page needs internet instead of showing a broken frame");
   }
 
   console.log("\n" + (fail ? "❌ " : "✅ ") + pass + " passed, " + fail + " failed");

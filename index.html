@@ -348,6 +348,28 @@ footer.foot{background:var(--navy);color:#c6d2df;margin-top:22px;font-size:13px;
 .fbottom a{color:#fff}
 .fbottom .cstars{margin-left:auto;color:var(--coral)}
 @media(min-width:760px){.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}.flinks{margin-top:0}.fconnect{margin-top:0}}
+/* ---------- in-app viewer for snfchicago.com links ---------- */
+html.noscroll,html.noscroll body{overflow:hidden}
+.webpop{position:fixed;inset:0;z-index:150;background:rgba(9,18,35,.62);display:flex;align-items:flex-end;justify-content:center;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.webpop[hidden]{display:none}
+.webpop-box{background:#fff;width:100%;max-width:980px;height:100%;border-radius:12px 12px 0 0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 -10px 34px rgba(5,16,34,.4)}
+@media(prefers-reduced-motion:no-preference){.webpop.on .webpop-box{animation:popUp .24s cubic-bezier(.22,.61,.36,1)}@keyframes popUp{from{transform:translateY(48px);opacity:.3}to{transform:none;opacity:1}}}
+@media(min-width:760px){.webpop{align-items:center;padding:4vh 24px}.webpop-box{height:92vh;border-radius:10px}}
+.webpop-bar{display:flex;align-items:center;gap:10px;padding:9px 9px 9px 14px;background:var(--navy);color:#fff;flex:0 0 auto}
+.webpop-bar img{width:30px;height:30px;border-radius:50%;flex:0 0 auto;display:block}
+.webpop-t{min-width:0;flex:1;line-height:1.2}
+.webpop-t b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.webpop-t small{display:block;font-size:11px;color:#aebdcb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.webpop-out{color:#fff;font-size:12px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:4px;padding:8px 9px;white-space:nowrap;flex:0 0 auto}
+.webpop-x{display:inline-flex;align-items:center;gap:6px;height:40px;flex:0 0 auto;border:0;border-radius:4px;background:var(--red);color:#fff;font-size:13.5px;font-weight:800;padding:0 12px;cursor:pointer;font-family:inherit}
+.webpop-x:active{background:var(--red-d)}
+.webpop-x b{font-size:17px;line-height:1}
+.webpop-body{position:relative;flex:1;background:var(--bg)}
+.webpop-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.webpop-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--mut);font-weight:700;font-size:14px;z-index:1;background:var(--bg)}
+.webpop-load[hidden]{display:none}
+@media(max-width:420px){.webpop-out .long{display:none}}
+@media (hover:hover){.webpop-out:hover{background:rgba(255,255,255,.1)}.webpop-x:hover{background:var(--red-d)}}
 /* ---------- app chooser ---------- */
 .scrim{position:fixed;inset:0;background:rgba(9,18,35,.55);z-index:90;display:none}
 .scrim.on{display:block}
@@ -548,7 +570,7 @@ footer.foot{background:var(--navy);color:#c6d2df;margin-top:22px;font-size:13px;
     <div class="kick2" data-i18n="sp_kick">Make a difference</div>
     <h2 class="big" data-i18n="sp_title">Help make this weekend possible.</h2>
     <p data-i18n="sp_body">As we prepare for this exciting tournament, we are seeking generous donations and sponsorships to help us bring this vision to life. Your support would go a long way in ensuring that we can offer an unforgettable experience to all teams and spectators.</p>
-    <div class="btnrow"><a class="navbtn" href="https://snfchicago.com/sponsorships/" target="_blank" rel="noopener"><span data-i18n="sp_btn">Become a sponsor</span><span aria-hidden="true">↗</span></a></div>
+    <div class="btnrow"><a class="navbtn" href="https://snfchicago.com/sponsorships/" target="_blank" rel="noopener" data-pop><span data-i18n="sp_btn">Become a sponsor</span><span aria-hidden="true">↗</span></a></div>
   </div>
   <div class="card lodgecard" id="lodgeHistory">
     <div class="kick2" data-i18n="lh_kick">Our SNF family</div>
@@ -616,14 +638,14 @@ footer.foot{background:var(--navy);color:#c6d2df;margin-top:22px;font-size:13px;
     <div class="btnrow"><button class="navbtn" onclick="nav('GROUNDS')" data-i18n="soc_navigate">🧭 Navigate to the grounds</button></div>
   </div>
   <div class="card"><div class="note" data-i18n="soc_soon">The 2027 picnic schedule and menus will be posted here.</div>
-    <div class="btnrow"><a class="altbtn" href="https://snfchicago.com/weekend-schedule/" target="_blank" rel="noopener"><span data-i18n="soc_sched_btn">Weekend schedule on snfchicago.com</span><span aria-hidden="true">↗</span></a></div></div>
+    <div class="btnrow"><a class="altbtn" href="https://snfchicago.com/weekend-schedule/" target="_blank" rel="noopener" data-pop><span data-i18n="soc_sched_btn">Weekend schedule on snfchicago.com</span><span aria-hidden="true">↗</span></a></div></div>
 </section>
 
 <!-- ============ SHUTTLES ============ -->
 <section id="tab-shuttle" class="tab">
   <h2 class="sec" data-i18n="shut_title">Hotel Shuttles</h2>
   <div class="card"><div class="note" data-i18n="lodge_note">🏨 Hotel and lodging details will be posted on snfchicago.com. Shuttle routes will appear here once they are set.</div>
-    <div class="btnrow"><a class="altbtn" href="https://snfchicago.com/lodging/" target="_blank" rel="noopener"><span data-i18n="lodge_btn">Lodging on snfchicago.com</span><span aria-hidden="true">↗</span></a></div></div>
+    <div class="btnrow"><a class="altbtn" href="https://snfchicago.com/lodging/" target="_blank" rel="noopener" data-pop><span data-i18n="lodge_btn">Lodging on snfchicago.com</span><span aria-hidden="true">↗</span></a></div></div>
   <div id="routes"></div>
 </section>
 
@@ -673,18 +695,18 @@ footer.foot{background:var(--navy);color:#c6d2df;margin-top:22px;font-size:13px;
       <p class="fgood" data-i18n="footer_msg">Good luck to all! 🏀 See you in Chicago.</p>
     </div>
     <ul class="flinks">
-      <li><a href="https://snfchicago.com/weekend-schedule/" target="_blank" rel="noopener" data-i18n="fl_sched">Weekend Schedule</a></li>
-      <li><a href="https://snfchicago.com/lodging/" target="_blank" rel="noopener" data-i18n="fl_lodging">Lodging</a></li>
-      <li><a href="https://snfchicago.com/visiting-lodges/" target="_blank" rel="noopener" data-i18n="fl_lodges">Visiting Lodges</a></li>
-      <li><a href="https://snfchicago.com/history/" target="_blank" rel="noopener" data-i18n="fl_history">History</a></li>
-      <li><a href="https://snfchicago.com/sponsorships/" target="_blank" rel="noopener" data-i18n="fl_sponsorships">Sponsorships</a></li>
-      <li><a href="https://snfchicago.com/sponsors/" target="_blank" rel="noopener" data-i18n="fl_sponsors">Sponsors</a></li>
-      <li><a href="https://snfchicago.com/contact/" target="_blank" rel="noopener" data-i18n="fl_contact">Contact Us</a></li>
+      <li><a href="https://snfchicago.com/weekend-schedule/" target="_blank" rel="noopener" data-pop data-i18n="fl_sched">Weekend Schedule</a></li>
+      <li><a href="https://snfchicago.com/lodging/" target="_blank" rel="noopener" data-pop data-i18n="fl_lodging">Lodging</a></li>
+      <li><a href="https://snfchicago.com/visiting-lodges/" target="_blank" rel="noopener" data-pop data-i18n="fl_lodges">Visiting Lodges</a></li>
+      <li><a href="https://snfchicago.com/history/" target="_blank" rel="noopener" data-pop data-i18n="fl_history">History</a></li>
+      <li><a href="https://snfchicago.com/sponsorships/" target="_blank" rel="noopener" data-pop data-i18n="fl_sponsorships">Sponsorships</a></li>
+      <li><a href="https://snfchicago.com/sponsors/" target="_blank" rel="noopener" data-pop data-i18n="fl_sponsors">Sponsors</a></li>
+      <li><a href="https://snfchicago.com/contact/" target="_blank" rel="noopener" data-pop data-i18n="fl_contact">Contact Us</a></li>
       <li><a href="#lodgeHistory" onclick="openLodges(event)" data-i18n="fl_lodgehist">SNF Lodge History</a></li>
     </ul>
     <div class="fconnect"><div class="ft" data-i18n="foot_connect">Let’s stay connected</div><a class="mail" href="mailto:snfchicago@hrsoc.org">snfchicago@hrsoc.org ↗</a><div class="fhost" data-i18n="top_host">Hosted by Holy Resurrection Serbian Orthodox Cathedral</div></div>
   </div>
-  <div class="fbottom"><div class="wrap"><span><span data-i18n="foot_official">Official tournament site:</span> <a href="https://snfchicago.com/" target="_blank" rel="noopener">snfchicago.com</a></span><span class="cstars" aria-hidden="true">✶ ✶ ✶ ✶</span></div></div>
+  <div class="fbottom"><div class="wrap"><span><span data-i18n="foot_official">Official tournament site:</span> <a href="https://snfchicago.com/" target="_blank" rel="noopener" data-pop>snfchicago.com</a></span><span class="cstars" aria-hidden="true">✶ ✶ ✶ ✶</span></div></div>
   <div class="fsync"><div class="wrap syncrow" id="syncRow"><span class="syncline" data-i18n="live_connect">Live scores: connecting…</span><button class="syncbtn" type="button" onclick="syncNow()" data-i18n="refresh_scores">↻ Refresh scores</button></div></div>
 </footer>
 <div class="sharetoast" id="shareToast" role="status" aria-live="polite"></div>
@@ -696,6 +718,17 @@ footer.foot{background:var(--navy);color:#c6d2df;margin-top:22px;font-size:13px;
   <a class="appbtn" id="lnkA" href="#" target="_blank" rel="noopener" onclick="armPick('apple')"><span class="appdot" style="background:#16243A"></span>Apple Maps</a>
   <label class="remrow"><input type="checkbox" id="rememberApp"> <span data-i18n="dlg_remember">Remember my choice on this phone</span></label>
   <button class="cancelbtn" data-i18n="dlg_cancel" onclick="closeSheet()">Cancel</button>
+</div>
+<div class="webpop" id="webPop" role="dialog" aria-modal="true" aria-labelledby="webPopTitle" hidden>
+  <div class="webpop-box">
+    <div class="webpop-bar">
+      <img src="media/snf-logo-160.png" width="30" height="30" alt="">
+      <div class="webpop-t"><b id="webPopTitle">snfchicago.com</b><small id="webPopHost">snfchicago.com</small></div>
+      <a class="webpop-out" id="webPopOut" href="https://snfchicago.com/" target="_blank" rel="noopener"><span class="long" data-i18n="pop_out">Open in browser</span> ↗</a>
+      <button type="button" class="webpop-x" id="webPopClose" onclick="closeWeb()"><b aria-hidden="true">✕</b><span class="long" data-i18n="pop_close">Close</span></button>
+    </div>
+    <div class="webpop-body"><div class="webpop-load" id="webPopLoad" data-i18n="pop_loading">Loading…</div><iframe id="webPopFrame" title="snfchicago.com" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  </div>
 </div>
 <script src="engine.js"></script>
 <script>
@@ -853,7 +886,8 @@ var I18N={
  fl_lodgehist:{en:"SNF Lodge History",sr:"Istorija SNF loža"},
  share_lbl:{en:"Share this app",sr:"Podelite aplikaciju"},share_title:{en:"SNF Chicago 2027",sr:"SNF Čikago 2027"},
  share_text:{en:"SNF Chicago 2027 tournament guide: brackets, live scores and directions",sr:"Vodič za SNF turnir u Čikagu 2027: tabele, rezultati uživo i uputstva"},
- share_copied:{en:"Link copied",sr:"Link je kopiran"}
+ share_copied:{en:"Link copied",sr:"Link je kopiran"},
+ pop_out:{en:"Open in browser",sr:"Otvori u pregledaču"},pop_close:{en:"Close",sr:"Zatvori"},pop_loading:{en:"Loading…",sr:"Učitavanje…"}
 };
 /* Free-text prose (division notes, team "next" lines, location notes).
    Keyed by the exact English string. cy keeps foreign proper nouns (WHS, AUX,
@@ -1052,6 +1086,63 @@ function openLodges(ev){
  var c=document.getElementById("lodgeHistory");
  if(c)try{c.scrollIntoView({behavior:(window.RM&&window.RM()?"auto":"smooth"),block:"start"});var h=c.querySelector("h2");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}catch(e){}
 }
+/* ================= IN-APP VIEWER for snfchicago.com links =================
+   Footer and page links to snfchicago.com open in a pop-up over the guide
+   with a Close button (also Esc, or the phone's Back button). "Open in
+   browser" and ctrl/cmd-click still give the real page in a new tab. */
+var WEB={ret:null,pushed:false,vid:false};
+function webOpen(){var p=document.getElementById("webPop");return !!(p&&!p.hidden);}
+function openWeb(url,title){
+ var p=document.getElementById("webPop"),f=document.getElementById("webPopFrame"),ld=document.getElementById("webPopLoad");
+ if(!p||!f)return false;
+ if(webOpen())closeWeb(true);
+ WEB.ret=document.activeElement;
+ title=(title||"snfchicago.com").replace(/[↗↘]/g,"").replace(/\s+/g," ").trim();
+ document.getElementById("webPopTitle").textContent=title;
+ document.getElementById("webPopHost").textContent=url.replace(/^https?:\/\//,"").replace(/\/$/,"");
+ document.getElementById("webPopOut").href=url;
+ document.getElementById("webPopClose").setAttribute("aria-label",L("Close","Zatvori"));
+ f.title=title;
+ if(typeof navigator!=="undefined"&&navigator.onLine===false){
+  ld.textContent=L("You're offline. This page opens once you're back online — the rest of the guide still works.","Van mreže ste. Ova stranica se otvara kada se ponovo povežete — ostatak vodiča i dalje radi.");
+  ld.hidden=false;f.removeAttribute("src");
+ }else{
+  ld.textContent=L("Loading…","Učitavanje…");ld.hidden=false;
+  f.onload=function(){if(f.getAttribute("src"))ld.hidden=true;};
+  f.src=url;
+ }
+ /* the hero video rests while the pop-up is open */
+ var v=document.getElementById("heroVid");WEB.vid=!!(v&&!v.paused);if(WEB.vid)try{v.pause();}catch(e){}
+ p.hidden=false;p.classList.add("on");
+ document.documentElement.classList.add("noscroll");
+ Array.prototype.forEach.call(document.body.children,function(el){if(el!==p&&el.tagName!=="SCRIPT")el.setAttribute("inert","");});
+ try{history.pushState({snfWeb:1},"");WEB.pushed=true;}catch(e){WEB.pushed=false;}
+ try{setTimeout(function(){var c=document.getElementById("webPopClose");if(c)c.focus();},30);}catch(e){}
+ return true;
+}
+function closeWeb(fromHistory){
+ var p=document.getElementById("webPop"),f=document.getElementById("webPopFrame");
+ if(!p||p.hidden)return;
+ p.classList.remove("on");p.hidden=true;
+ /* swap in a fresh, empty frame: unloads the page and drops any pages browsed inside it from Back */
+ if(f){var nf=document.createElement("iframe");nf.id="webPopFrame";nf.title="snfchicago.com";nf.setAttribute("referrerpolicy","strict-origin-when-cross-origin");f.onload=null;f.parentNode.replaceChild(nf,f);}
+ document.documentElement.classList.remove("noscroll");
+ Array.prototype.forEach.call(document.body.children,function(el){el.removeAttribute("inert");});
+ if(WEB.pushed&&fromHistory!==true){WEB.pushed=false;try{history.back();}catch(e){}}
+ WEB.pushed=false;
+ if(WEB.vid&&typeof VID!=="undefined"&&VID.user!=="pause"){WEB.vid=false;try{playVid();}catch(e){}}
+ if(WEB.ret&&WEB.ret.focus){try{WEB.ret.focus({preventScroll:true});}catch(e){}}
+ WEB.ret=null;
+}
+document.addEventListener("click",function(e){
+ var a=e.target&&e.target.closest&&e.target.closest("a[data-pop]");
+ if(!a)return;
+ if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||(e.button&&e.button!==0))return;  /* new tab on purpose */
+ if(openWeb(a.href,a.getAttribute("data-pop-title")||a.textContent))e.preventDefault();
+});
+/* Back closes the pop-up; a late Back from closing an earlier one (state still snfWeb) is ignored */
+window.addEventListener("popstate",function(e){if(webOpen()&&!(e.state&&e.state.snfWeb))closeWeb(true);});
+document.addEventListener("click",function(e){if(e.target&&e.target.id==="webPop")closeWeb();});   /* tap the dimmed edge */
 /* ================= SHARE (top bar, next to the language flags) ================= */
 const SHARE_URL="https://snf2027.netlify.app/";
 function shareUI(){
@@ -1705,6 +1796,7 @@ function showTab(id,btn){
   if(e.touches.length!==1){armed=false;return;}
   var t=e.touches[0];
   if(document.getElementById("sheet")&&document.getElementById("sheet").classList.contains("on")){armed=false;return;}
+  if(webOpen()){armed=false;return;}
   if(e.target.closest&&e.target.closest("select,input,textarea,a,summary")){armed=false;return;}
   x0=t.clientX;y0=t.clientY;t0=Date.now();armed=true;
  },{passive:true});
@@ -1912,7 +2004,18 @@ try{applyLang();}catch(e){}
 try{renderCountdown();setInterval(tickCountdown,1000);document.addEventListener("visibilitychange",function(){if(!document.hidden)renderCountdown();});}catch(e){}
 try{initVid();}catch(e){}
 document.addEventListener("keydown",function(e){
- if(e.key==="Escape"){closeSheet();return;}
+ if(e.key==="Escape"){if(webOpen()){closeWeb();return;}closeSheet();return;}
+ if(webOpen()){
+  /* keep Tab inside the pop-up */
+  if(e.key==="Tab"){
+   var box=document.getElementById("webPop"),els=[document.getElementById("webPopOut"),document.getElementById("webPopClose"),document.getElementById("webPopFrame")];
+   var i=els.indexOf(document.activeElement);
+   if(i<0||!box.contains(document.activeElement)){e.preventDefault();els[1].focus();}
+   else if(e.shiftKey&&i===0){e.preventDefault();els[els.length-1].focus();}
+   else if(!e.shiftKey&&i===els.length-1){e.preventDefault();els[0].focus();}
+  }
+  return;
+ }
  if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
  if(e.altKey||e.ctrlKey||e.metaKey)return;                 /* leave browser back/forward alone */
  var sh=document.getElementById("sheet");
