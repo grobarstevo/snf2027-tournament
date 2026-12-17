@@ -945,14 +945,14 @@ const LODGES=[
  {n:145,name:"Draza Mihailovich",p:PAR.SS_MKE,c:"Milwaukee, WI",a:"3201 South 51st Street, Milwaukee, WI 53219",h:MKE_H},
  {n:170,name:"Srbija",p:["St. Elijah Serbian Orthodox Cathedral","Saborni hram Svetog Ilije"],c:"Merrillville, IN",a:"8700 Taft Street, Merrillville, IN 46410",
   h:["Hosts SNF tournaments with the cathedral, from 1977 to the 2025 SNF Bowling Tournament. The parish was founded in 1964.","Sa sabornim hramom je domaćin SNF turnira, od 1977. do SNF kuglaškog turnira 2025. Parohija je osnovana 1964."]},
- {n:171,p:PAR.SG,c:"Schererville, IN",a:"905 E. Joliet Street, Schererville, IN 46375",
+ {n:171,name:["Djurdjevdanski Uranak","Đurđevdanski uranak"],p:PAR.SG,c:"Schererville, IN",a:"905 E. Joliet Street, Schererville, IN 46375",
   h:["Hosted the 76th SNF Bowling Tournament with the parish in 2023.","Sa parohijom je bila domaćin 76. SNF kuglaškog turnira 2023. godine."]},
  {n:195,name:"St. George",p:PAR.HRSOC,c:"Chicago, IL",a:"5701 N. Redwood Drive, Chicago, IL 60631",h:HRSOC_H},
  {n:216,p:["St. John the Baptist Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Jovana Krstitelja"],c:"Lakewood, CO",a:"9305 W. Cedar Ave., Lakewood, CO 80226",
   h:["Hosted the 84th SNF Summer Golf Tournament with the parish in July 2026. The parish church was consecrated in 2016.","Sa parohijom je bila domaćin 84. SNF letnjeg golf turnira u julu 2026. Parohijska crkva osvećena je 2016."]},
  {n:223,name:"Nikola Tesla",p:PAR.SG,c:"North Canton, OH",a:"4667 Applegrove St. NW, Jackson Township (North Canton), OH",
   h:["Hosted the 86th SNF Basketball Tournament with St. George parish in June 2026, and the two also host the SNF Summer Golf Tournament.","Sa parohijom Svetog Đorđa bila je domaćin 86. SNF košarkaškog turnira u junu 2026, a zajedno su domaćini i SNF letnjeg golf turnira."]},
- {n:231,p:["St. Stevan of Dechani Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Stefana Dečanskog"],c:"Columbus, OH",a:"1840 N. Cassady Ave., Columbus, OH 43219",
+ {n:231,name:["St. Nicholas","Sveti Nikola"],p:["St. Stevan of Dechani Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Stefana Dečanskog"],c:"Columbus, OH",a:"1840 N. Cassady Ave., Columbus, OH 43219",
   h:["Hosted the 76th SNF Basketball Tournament with the parish. The parish was founded in 1967.","Sa parohijom je bila domaćin 76. SNF košarkaškog turnira. Parohija je osnovana 1967."]},
  {n:345,name:"Srpska Kruna",p:["Gračanica Serbian Orthodox Church","Srpska pravoslavna crkva Gračanica"],c:"Windsor, ON",a:"1960 Meldrum Road, Windsor, ON N8E 4E2",
   h:["Hosted the 83rd SNF Summer Golf Tournament with the parish. The church, finished in 1952, is modeled on the medieval Gračanica monastery in Kosovo and is a protected heritage building in Windsor.","Sa parohijom je bila domaćin 83. SNF letnjeg golf turnira. Crkva, završena 1952, sagrađena je po uzoru na srednjovekovni manastir Gračanicu na Kosovu i zaštićeni je spomenik kulture u Vindzoru."]},
@@ -970,7 +970,7 @@ const LODGES=[
   h:["A lodge from Campbell, Ohio. In 2011 the American Srbobran noted that its members attend Holy Trinity in neighboring Youngstown.","Loža iz Kembela u Ohaju. Amerikanski Srbobran je 2011. zabeležio da njeni članovi idu u crkvu Svete Trojice u susednom Jangstaunu."]},
  {n:20,u:1,name:"Jugoslavija",p:["St. Nicholas Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Nikole"],c:"Universal, IN",a:"3626 W. 16th Street, Indianapolis, IN 46222",
   h:["Listed in Universal, Indiana, by the American Srbobran in 2012. The nearest Serbian church is in Indianapolis, about 75 miles away.","Amerikanski Srbobran ju je 2012. naveo u Juniverzalu u Indijani. Najbliža srpska crkva je u Indijanapolisu, oko 120 km daleko."]},
- {n:57,u:1,name:["Lovchen","Lovćen"],c:"Douglas, AK",
+ {n:57,u:1,name:["Serbian Cultural Society “Lovchen”","Srpsko kulturno društvo „Lovćen”"],c:"Douglas, AK",
   h:["A photo of this lodge from 1905 appears in the SNF centennial photo exhibit. No Serbian church address was found in Alaska, and no recent record of the lodge was found.","Fotografija ove lože iz 1905. godine prikazana je na izložbi fotografija povodom stogodišnjice SNF-a. Na Aljasci nije pronađena adresa srpske crkve, a nisu pronađeni ni noviji podaci o loži."]},
  {n:66,u:1,name:["St. Nicholas Lodge","Sveti Nikola"],p:["St. Petka Serbian Orthodox Church","Srpska pravoslavna crkva Svete Petke"],c:"Clermont, FL",a:"1990 Lake Emma Road, Longwood, FL 32750",
   h:["The IRS lists it at Clermont, Florida, but in 2005 the American Srbobran placed Lodge 66 St. Nicholas in Lorain, Ohio, so its home city is unclear. St. Petka in Longwood, near Orlando, is about 35 miles from Clermont.","Poreska uprava SAD (IRS) vodi je u Klermontu na Floridi, ali ju je Amerikanski Srbobran 2005. smestio u Lorejn u Ohaju, pa nije jasno odakle je. Crkva Svete Petke u Longvudu, kod Orlanda, udaljena je oko 55 km od Klermonta."]},
@@ -1015,12 +1015,24 @@ const LODGES=[
  {n:248,u:1,name:["Bratska Sloga","Bratska sloga"],p:["St. Stephen Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Stefana"],c:"Tonawanda, NY",a:"177 Weber Road, Lackawanna, NY 14218",
   h:["A Tonawanda, New York, lodge named in the American Srbobran in 1986 and 2005. St. Stephen in Lackawanna is about 15 miles away.","Loža iz Tonavande u državi Njujork koju je Amerikanski Srbobran naveo 1986. i 2005. Crkva Svetog Stefana u Lakavani udaljena je oko 25 km."]},
  {n:252,u:1,name:["Braca Jugovici","Braća Jugovići"],p:PAR.SE_ALQ,c:"Freedom, PA",a:"2200 Irwin Street, Aliquippa, PA 15001",
-  h:["Listed by the IRS at Freedom, Pennsylvania. St. Elijah in Aliquippa is about 8 miles away, and St. George in Midland is also close.","Poreska uprava SAD (IRS) vodi je u Fridomu u Pensilvaniji. Crkva Svetog Ilije u Alikvipi udaljena je oko 13 km, a blizu je i crkva Svetog Đorđa u Midlendu."]}
+  h:["Listed by the IRS at Freedom, Pennsylvania. St. Elijah in Aliquippa is about 8 miles away, and St. George in Midland is also close.","Poreska uprava SAD (IRS) vodi je u Fridomu u Pensilvaniji. Crkva Svetog Ilije u Alikvipi udaljena je oko 13 km, a blizu je i crkva Svetog Đorđa u Midlendu."]},
+ {n:22,name:["Jedinstvo","Jedinstvo"],p:["Holy Resurrection Serbian Orthodox Church","Srpska pravoslavna crkva Vaskrsenja Hristovog"],c:"Steubenville, OH",a:"Steubenville, OH 43952",
+  h:["Listed by the IRS in Steubenville, Ohio, and placed there by the American Srbobran in 2012, the same city as Holy Resurrection parish. The church’s street address could not be confirmed.","Poreska uprava SAD (IRS) vodi je u Stjubenvilu u Ohaju, a i Amerikanski Srbobran ju je 2012. naveo tamo, u istom gradu u kome je i parohija Vaskrsenja Hristovog. Tačna adresa crkve nije potvrđena."]},
+ {n:29,name:["Sv. Arhandjel Mihailo","Sveti arhanđel Mihailo"],p:["Assumption of the Blessed Virgin Mary Serbian Orthodox Church","Srpska pravoslavna crkva Uspenja Presvete Bogorodice"],c:"Fair Oaks, CA",a:"7777 Sunset Avenue, Fair Oaks, CA 95628",
+  h:["Listed in Sacramento by the American Srbobran in 2012. The parish of the Assumption is in Fair Oaks, in the Sacramento area.","Amerikanski Srbobran ju je 2012. naveo u Sakramentu. Parohija Uspenja Presvete Bogorodice nalazi se u Fer Ouksu, u okolini Sakramenta."]},
+ {n:101,name:["Svetozar Miletich","Svetozar Miletić"],p:PAR.SG,c:"Cincinnati, OH",
+  h:["Listed in Cincinnati by the IRS and by the American Srbobran in 2012, the same city as St. George parish. The church’s street address could not be confirmed.","Poreska uprava SAD (IRS) i Amerikanski Srbobran (2012) vode je u Sinsinatiju, istom gradu u kome je i parohija Svetog Đorđa. Adresa crkve nije potvrđena."]},
+ {n:116,name:["Sv. Petar Ostroski","Sveti Petar Ostroški"],p:["St. Basil of Ostrog Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Vasilija Ostroškog"],c:"Chisholm, MN",
+  h:["Listed in Chisholm, Minnesota, by the American Srbobran in 2012, the same town as St. Basil of Ostrog parish. The church’s street address could not be confirmed.","Amerikanski Srbobran ju je 2012. naveo u Čizolmu u Minesoti, istom mestu u kome je i parohija Svetog Vasilija Ostroškog. Adresa crkve nije potvrđena."]},
+ {n:144,name:["Ostrog","Ostrog"],p:PAR.SS,c:"Jackson, CA",a:"724 North Main Street, Jackson, CA 95642",
+  h:["Listed in Jackson, California, by the American Srbobran in 2012, the same town as St. Sava parish. Members of Lodge 144 also appear in the paper’s parish news from 1977.","Amerikanski Srbobran ju je 2012. naveo u Džeksonu u Kaliforniji, istom mestu u kome je i parohija Svetog Save. Članovi lože 144 pominju se i u parohijskim vestima tog lista iz 1977. godine."]},
+ {n:176,name:["Svete Petke","Svete Petke"],p:["St. Petka Serbian Orthodox Church","Srpska pravoslavna crkva Svete Petke"],c:"San Marcos, CA",a:"1854 Knob Hill Road, San Marcos, CA 92069",
+  h:["Listed in Escondido, California, by the IRS and by the American Srbobran in 2012. It carries the name of St. Petka parish in neighboring San Marcos.","Poreska uprava SAD (IRS) i Amerikanski Srbobran (2012) vode je u Eskondidu u Kaliforniji. Nosi ime parohije Svete Petke u susednom San Markosu."]}
 ];
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function renderLodges(){
  var box=document.getElementById("lodgeList");if(!box)return;
- var cnt=document.getElementById("lodgeCount");if(cnt)cnt.textContent=L("See all "+LODGES.length+" lodges","Pogledajte svih "+LODGES.length+" loža");
+ var cnt=document.getElementById("lodgeCount");if(cnt)cnt.textContent=L("See all "+LODGES.length+" lodges","Pogledajte svih "+LODGES.length+(LODGES.length%10>=2&&LODGES.length%10<=4&&(LODGES.length%100<12||LODGES.length%100>14)?" lože":" loža"));
  box.innerHTML=LODGES.slice().sort(function(a,b){return a.n-b.n;}).map(function(o){
   var title=o.name?esc(Array.isArray(o.name)?L(o.name[0],o.name[1]):o.name):L("SNF Lodge "+o.n,"SNF loža "+o.n);
   var par=o.p?L(o.p[0],o.p[1]):"";
