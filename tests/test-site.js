@@ -321,6 +321,7 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     const sr = boot("sr-Latn").document, cy = boot("sr-Cyrl").document;
     ok(/Istorija SNF loža/.test(txt(sr.getElementById("lodgeHistory"))) && /Kratka istorija SNF-a/.test(txt(sr.getElementById("snfHistory"))) && /Svesnom Srbadijom/.test(txt(sr.getElementById("snfHistory"))) && /Saborni hram Vaskrsenja Hristovog/.test(txt(sr.getElementById("lodgeList"))) && !/Hosted the|One of the/.test(txt(sr.getElementById("lodgeList"))), "[sr-Latn] lodge history translated");
     ok(/Историја (SNF|СНФ) ложа/.test(txt(cy.getElementById("lodgeHistory"))) && /Пупин/.test(txt(cy.getElementById("snfHistory"))) && /5701 N\. Redwood Drive/.test(txt(cy.getElementById("lodgeList"))), "[sr-Cyrl] lodge history in Cyrillic, addresses kept in Latin");
+    { const n52 = d => txt([...d.querySelectorAll("#lodgeList .lodge")].find(li => /#52/.test(txt(li))) || d.body); ok(/St\. Stevan & Balkan/.test(n52(document)) && /Sveti Stevan i Balkan/.test(n52(sr)) && /Свети Стеван и Балкан/.test(n52(cy)) && !/Baklan|Blakan/.test(n52(document) + n52(sr)), "Lodge 52 named St. Stevan & Balkan / Sveti Stevan i Balkan / Свети Стеван и Балкан"); }
   }
 
   /* share button next to the language flags */
