@@ -70,7 +70,7 @@ Everything below is marked `TEMPLATE` in `index.html`.
 | Hotels and shuttles | `ROUTES`, `HOTEL_CITY` | Empty; the tab links to snfchicago.com/lodging until routes are set. |
 | Picnic and food, rules | `I18N` keys `soc_soon`, `rules_note` | Placeholders; the Picnic tab links to snfchicago.com/weekend-schedule. |
 | Saved copy | `data/games.csv`, `data/teams.csv` | 2026 games. Replace with a CSV download of the 2027 Games and Teams tabs. |
-| Offline cache | `VER` in `sw.js` | `snf27-v16`. Bump it on every deploy so phones pick up the new version. |
+| Offline cache | `VER` in `sw.js` | `snf27-v17`. Bump it on every deploy so phones pick up the new version. |
 
 ## Tests
 
