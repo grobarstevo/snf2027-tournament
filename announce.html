@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SNF 27 · Send an announcement</title>
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--navy:#14283f;--red:#c6363c;--line:#dfe4ea;--mut:#5b6878;--ok:#1b6f3f;--bad:#a3262d}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#16202c;background:#f4f6f8}
+header{background:var(--navy);color:#fff;padding:18px 16px}
+header h1{margin:0;font-size:20px}
+header p{margin:4px 0 0;color:#cfd8e3;font-size:13.5px}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:15px;margin:0 0 10px}
+label{display:block;font-weight:700;font-size:13.5px;margin:12px 0 4px}
+label small{font-weight:400;color:var(--mut)}
+input[type=text],input[type=password],textarea{width:100%;padding:10px 12px;border:1px solid #c9d1db;border-radius:6px;font:inherit}
+textarea{min-height:84px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+button{font:700 14px/1 inherit;padding:12px 14px;border-radius:6px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:8px}
+.out{white-space:pre-wrap;font-size:13.5px;margin-top:12px;color:var(--mut)}
+.out.ok{color:var(--ok)}.out.bad{color:var(--bad)}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.preview{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;background:#fafbfc;font-size:14px}
+.preview b{display:block}
+</style>
+</head>
+<body>
+<header>
+  <h1>📣 SNF 27 announcements</h1>
+  <p>For tournament organizers. Sends a push alert to every phone that turned on "Important announcements".</p>
+</header>
+<main>
+  <div class="card">
+    <h2>Organizer key</h2>
+    <label for="key">Key <small>(the ANNOUNCE_KEY value set in Netlify)</small></label>
+    <input type="password" id="key" autocomplete="current-password">
+    <label class="chk"><input type="checkbox" id="remember"> Remember the key on this device</label>
+  </div>
+
+  <div class="card">
+    <h2>Announcement</h2>
+    <label for="tEn">Title in English <small>(short, optional)</small></label>
+    <input type="text" id="tEn" maxlength="120" placeholder="SNF Chicago 2027">
+    <label for="bEn">Message in English</label>
+    <textarea id="bEn" maxlength="300" placeholder="Saturday's games at MIDDLE start 30 minutes late."></textarea>
+    <label for="tSr">Title in Serbian, Latin letters <small>(optional)</small></label>
+    <input type="text" id="tSr" maxlength="120" placeholder="SNF Čikago 2027">
+    <label for="bSr">Message in Serbian, Latin letters <small>(Cyrillic readers get it converted)</small></label>
+    <textarea id="bSr" maxlength="300" placeholder="Subotnje utakmice u sali MIDDLE počinju 30 minuta kasnije."></textarea>
+    <p class="hint">If a Serbian field is left empty, Serbian readers get the English text.</p>
+    <div class="preview" id="preview"></div>
+    <div class="row">
+      <button type="button" id="count">How many phones?</button>
+      <button type="button" class="go" id="send">Send announcement</button>
+    </div>
+    <div class="out" id="sendOut" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <h2>Score alerts</h2>
+    <p class="hint">The site checks the scores sheet every minute during the tournament (every 10 minutes the rest of the year) and alerts followers of each new result. Use these only if something looks wrong.</p>
+    <div class="row">
+      <button type="button" id="stats">Show subscribers and recent alerts</button>
+      <button type="button" id="check">Check the sheet now</button>
+      <button type="button" id="reset">Start over without alerts</button>
+    </div>
+    <p class="hint">"Start over without alerts" takes the sheet as it is now as the new starting point and sends nothing, for example after loading the real 2027 schedule or fixing many cells at once.</p>
+    <div class="out" id="adminOut" role="status" aria-live="polite"></div>
+  </div>
+</main>
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id);};
+ try{var k=localStorage.getItem("snfAnnounceKey");if(k){$("key").value=k;$("remember").checked=true;}}catch(e){}
+ function key(){
+  var k=$("key").value.trim();
+  try{if($("remember").checked&&k)localStorage.setItem("snfAnnounceKey",k);else localStorage.removeItem("snfAnnounceKey");}catch(e){}
+  return k;
+ }
+ function post(action,body){
+  body.key=key();
+  return fetch("/api/push/"+action,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)})
+   .then(function(r){return r.json().catch(function(){return {};}).then(function(j){j.status=r.status;return j;});});
+ }
+ function why(j){
+  if(j.error==="not-set-up")return "The organizer key isn't set up yet. In Netlify, add the environment variable ANNOUNCE_KEY, then redeploy.";
+  if(j.error==="wrong-key")return "That key isn't right.";
+  if(j.error==="empty")return "Write a message first.";
+  if(j.status===429)return "Too many tries. Wait a minute.";
+  return "Something went wrong ("+(j.status||"no connection")+").";
+ }
+ function show(id,t,cls){var o=$(id);o.textContent=t;o.className="out"+(cls?" "+cls:"");}
+ function checkTxt(c){
+  if(!c)return "";
+  if(c.ok===false)return "problem: "+(c.error||"unknown");
+  return c.games+" games, "+(c.bulk?"took the sheet as the new starting point ("+c.bulk+"), no alerts":c.events+" new update(s)"+(c.events?" sent to followers":""));
+ }
+ function msg(){return {titleEn:$("tEn").value,bodyEn:$("bEn").value,titleSr:$("tSr").value,bodySr:$("bSr").value};}
+ function preview(){
+  var m=msg(),esc=function(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});};
+  $("preview").innerHTML="<b>"+esc(m.titleEn.trim()||"📣 SNF Chicago 2027")+"</b>"+esc(m.bodyEn.trim()||"(English message)")+
+   "<hr style='border:0;border-top:1px solid #e3e7ec;margin:8px 0'><b>"+esc(m.titleSr.trim()||m.titleEn.trim()||"📣 SNF Čikago 2027")+"</b>"+esc(m.bodySr.trim()||m.bodyEn.trim()||"(poruka na srpskom)");
+ }
+ ["tEn","bEn","tSr","bSr"].forEach(function(id){$(id).addEventListener("input",preview);});preview();
+ $("count").onclick=function(){
+  var m=msg();m.dryRun=true;if(!m.bodyEn.trim()&&!m.bodySr.trim())m.bodyEn="-";
+  post("announce",m).then(function(j){show("sendOut",j.ok?j.subscribers+" phone(s) have alerts on. Those that kept announcements on will get it.":why(j),j.ok?"ok":"bad");},function(){show("sendOut","No connection.","bad");});
+ };
+ $("send").onclick=function(){
+  var m=msg();
+  if(!m.bodyEn.trim()&&!m.bodySr.trim()){show("sendOut","Write a message first.","bad");return;}
+  if(!confirm("Send this announcement to every phone with announcements on? It can't be taken back."))return;
+  $("send").disabled=true;show("sendOut","Sending…");
+  post("announce",m).then(function(j){
+   show("sendOut",j.ok?"Sent. It's going out to "+j.subscribers+" phone(s) now.":why(j),j.ok?"ok":"bad");
+  },function(){show("sendOut","No connection.","bad");}).then(function(){setTimeout(function(){$("send").disabled=false;},5000);});
+ };
+ $("stats").onclick=function(){
+  post("stats",{}).then(function(j){
+   if(!j.ok){show("adminOut",why(j),"bad");return;}
+   var lines=["Phones with alerts on: "+j.subscribers,
+    "Want results: "+j.topics.results+" · schedule changes: "+j.topics.sched+" · announcements: "+j.topics.news,
+    "Languages: "+Object.keys(j.langs).map(function(k){return k+" "+j.langs[k];}).join(", ")];
+   if(j.top&&j.top.length)lines.push("","Most followed teams:"),j.top.slice(0,10).forEach(function(t){lines.push("  "+t.team.replace("|"," · ")+": "+t.phones);});
+   if(j.lastCheck)lines.push("","Last sheet check: "+new Date(j.lastCheck.at).toLocaleString()+" · "+checkTxt(j.lastCheck));
+   if(j.recent&&j.recent.length)lines.push("","Recent alerts:"),j.recent.filter(Boolean).forEach(function(r){lines.push("  "+new Date(r.at).toLocaleString()+" · "+(r.note==="sheet"?"scores sheet":r.note||"")+" · sent "+(r.sent||0)+(r.failed?" · failed "+r.failed:""));});
+   show("adminOut",lines.join("\n"));
+  },function(){show("adminOut","No connection.","bad");});
+ };
+ $("check").onclick=function(){post("check",{}).then(function(j){show("adminOut",j.error&&!j.games?(j.status>=400?why(j):"Problem: "+j.error):"Checked. "+checkTxt(j),j.ok===false?"bad":"ok");},function(){show("adminOut","No connection.","bad");});};
+ $("reset").onclick=function(){
+  if(!confirm("Take the sheet as it is now as the new starting point? No alerts go out for anything already in it."))return;
+  post("check",{reset:true}).then(function(j){show("adminOut",j.error&&!j.games?(j.status>=400?why(j):"Problem: "+j.error):"Done. "+checkTxt(j),j.ok===false?"bad":"ok");},function(){show("adminOut","No connection.","bad");});
+ };
+})();
+</script>
+</body>
+</html>

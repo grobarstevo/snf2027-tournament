@@ -404,6 +404,27 @@ html.noscroll,html.noscroll body{overflow:hidden}
 .instlater{display:block;width:calc(100% - 36px);margin:14px 18px 0;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:12px;font:700 14px/1 Inter,sans-serif;cursor:pointer}
 .getapp{margin-top:14px;color:#fff;border-color:rgba(255,255,255,.6)}
 html.standalone .getapp{display:none}
+.appcard{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-left:5px solid var(--red)}
+.apptxt{flex:1 1 230px;min-width:0}
+.apptxt b{display:block;font-size:15px;color:var(--ink);line-height:1.3}
+.apptxt span{display:block;font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.45}
+.appbtns{display:flex;gap:8px;flex-wrap:wrap}
+html.standalone .appinst{display:none}
+.alrsec{margin-top:18px}
+.alrchk{display:flex;gap:11px;align-items:flex-start;padding:9px 0;font-size:15px;line-height:1.35;cursor:pointer;border-bottom:1px solid var(--line)}
+.alrchk:last-child{border-bottom:0}
+.alrchk input{width:20px;height:20px;flex:0 0 20px;margin:0;accent-color:var(--red)}
+.alrsearch{width:100%;box-sizing:border-box;margin:4px 0 2px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:15px}
+.alrdiv{border-bottom:1px solid var(--line)}
+.alrdiv summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;font-weight:800;font-size:14.5px;cursor:pointer}
+.alrdiv summary em{font-style:normal;color:var(--red);font-size:12.5px;white-space:nowrap}
+.alrdiv .alrchk{padding-left:4px}
+.alrrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.alrrow:empty{display:none}
+.alrmsg{font-size:13px;color:var(--mut);margin:10px 0 0;min-height:1.2em;line-height:1.4}
+.alrmsg.ok{color:var(--win)}
+.alrmsg.bad{color:var(--red-t)}
+.alr .navbtn[disabled],.alr .altbtn[disabled]{opacity:.55;cursor:default}
 @media (hover:hover){.instlang button:not(.on):hover,.instx:hover{background:rgba(255,255,255,.22)}.getapp:hover{background:#fff;color:var(--navy)}.instlater:hover{border-color:var(--navy)}}
 /* ---------- app chooser ---------- */
 .scrim{position:fixed;inset:0;background:rgba(9,18,35,.55);z-index:90;display:none}
@@ -585,6 +606,7 @@ html.standalone .getapp{display:none}
     <span class="picklabel" data-i18n="follow">🔎 Follow a team</span>
     <select id="teamPick" onchange="onTeamPick()"><option>HRSOC Chicago</option></select>
   </div>
+  <div class="card appcard" id="appCard"><div class="apptxt"><b>📲 Install the app &amp; get score alerts</b></div><div class="appbtns"><button type="button" class="navbtn appinst" onclick="installTap()"><span aria-hidden="true">⬇</span> Install the app</button><button type="button" class="altbtn" onclick="openAlerts()"><span aria-hidden="true">🔔</span> Score alerts</button></div></div>
   <div id="hrsocView">
   <div id="teamView"></div>
   </div>
@@ -781,6 +803,20 @@ html.standalone .getapp{display:none}
     <button type="button" class="instlater" id="instLater" onclick="closeInstall()" data-i18n="inst_later">Not now</button>
   </div>
 </div>
+<div class="instpop" id="alertPop" role="dialog" aria-modal="true" aria-labelledby="alrTitle" hidden>
+  <div class="instbox">
+    <div class="insthead">
+      <div class="insttop">
+        <div class="instlang" role="group" aria-label="Language / Jezik"><button type="button" data-lang="en" onclick="setLang('en')">EN</button><button type="button" data-lang="sr-Latn" onclick="setLang('sr-Latn')">SR</button><button type="button" data-lang="sr-Cyrl" onclick="setLang('sr-Cyrl')">СР</button></div>
+        <button type="button" class="instx" id="alrClose" onclick="closeAlerts()" aria-label="Close">✕</button>
+      </div>
+      <div class="instbrand"><img src="media/snf-logo-160.png" width="66" height="66" alt=""><h2 id="alrTitle">Score alerts</h2></div>
+      <p id="alrSub">Follow as many teams as you like, in any division.</p>
+    </div>
+    <div class="instbody alr" id="alrBody"></div>
+    <button type="button" class="instlater" id="alrDone" onclick="closeAlerts()">Done</button>
+  </div>
+</div>
 <script src="engine.js"></script>
 <script>
 /* ================= i18n (EN / Serbian Latin / Serbian Cyrillic) ================= */
@@ -961,7 +997,7 @@ function srName(s){if(LANG!=="sr-Cyrl"||!s)return s;return toCyrillic(String(s).
 function coachLine(s){if(!isSr()||!s)return s;var out=String(s).replace(/^\s*Coaches\s*:/i,"Treneri:").replace(/^\s*Coach\s*:/i,"Trener:");return LANG==="sr-Cyrl"?toCyrillic(out.replace(/ic\b/g,"ić")):out;}
 /* Shuttle route colour names (data is UPPERCASE). */
 function routeName(n){if(!isSr()||!n)return n;var m={"RED SHUTTLE":"CRVENI PREVOZ","BLUE SHUTTLE":"PLAVI PREVOZ","WHITE SHUTTLE":"BELI PREVOZ","GOLD SHUTTLE":"ZLATNI PREVOZ"};var s=m[String(n).toUpperCase()]||n;return LANG==="sr-Cyrl"?toCyrillic(s):s;}
-function setLang(l){LANG=l;try{localStorage.setItem("snfLang",l);}catch(e){}applyLang();}
+function setLang(l){LANG=l;try{localStorage.setItem("snfLang",l);}catch(e){}applyLang();try{if(alertsOn()&&PP.lang!==LANG){PUSH.msg="";queueAlertSave();}}catch(e){}}
 function applyLang(){
  try{document.documentElement.lang=(LANG==="sr-Cyrl"?"sr-Cyrl":LANG==="sr-Latn"?"sr-Latn":"en");}catch(e){}
  try{document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(I18N[k])el.innerHTML=t(k);});}catch(e){}
@@ -977,6 +1013,8 @@ function applyLang(){
  try{renderSyncStatus();}catch(e){}
  try{renderCountdown();}catch(e){}
  try{renderInstall();}catch(e){}
+ try{renderAppCard();}catch(e){}
+ try{if(alrOpen())renderAlerts();}catch(e){}
  try{vidUI();}catch(e){}
  try{renderLodges();}catch(e){}
  try{shareUI();}catch(e){}
@@ -1232,7 +1270,8 @@ function renderInstall(){
  var c=document.getElementById("instClose");if(c)c.setAttribute("aria-label",L("Close","Zatvori"));
  var later=document.getElementById("instLater");
  if(INST.done||isStandalone()){
-  b.innerHTML='<div class="instok"><b aria-hidden="true">✓</b><span>'+L("Installed! Open SNF 27 from your home screen anytime.","Instalirano! Otvorite SNF 27 sa početnog ekrana kad god želite.")+'</span></div>';
+  b.innerHTML='<div class="instok"><b aria-hidden="true">✓</b><span>'+L("Installed! Open SNF 27 from your home screen anytime.","Instalirano! Otvorite SNF 27 sa početnog ekrana kad god želite.")+'</span></div>'+
+   '<button type="button" class="navbtn instbig" style="margin-top:12px" onclick="installToAlerts()"><span aria-hidden="true">🔔</span> '+L("Turn on score alerts","Uključi obaveštenja o rezultatima")+'</button>';
   if(later)later.textContent=L("Done","Gotovo");
   return;
  }
@@ -1246,7 +1285,8 @@ function renderInstall(){
     L("Tap the Share button "+ik(ICO.share)+". On iOS 26 tap "+ik("•••")+" next to the address bar first, then Share.","Dodirnite dugme Deli "+ik(ICO.share)+". Na iOS 26 prvo dodirnite "+ik("•••")+" pored adresne trake, pa Deli."),
     L("Scroll down and tap <b>Add to Home Screen</b> "+ik(ICO.add)+".","Skrolujte nadole i dodirnite <b>Dodaj na početni ekran</b> "+ik(ICO.add)+"."),
     L("Leave <b>Open as Web App</b> on and tap <b>Add</b>.","Ostavite uključeno <b>Otvori kao veb-aplikaciju</b> i dodirnite <b>Dodaj</b>.")])+
-    '<p class="instnote">'+L("Apple doesn't let websites add themselves, so these taps are the way on iPhone.","Apple ne dozvoljava sajtovima da se sami dodaju, pa su ovo koraci za iPhone.")+'</p>';
+    '<p class="instnote">'+L("Apple doesn't let websites add themselves, so these taps are the way on iPhone.","Apple ne dozvoljava sajtovima da se sami dodaju, pa su ovo koraci za iPhone.")+'</p>'+
+    '<p class="instnote">🔔 '+L("Then open SNF 27 from your home screen and tap <b>Score alerts</b> to get live results for your teams.","Zatim otvorite SNF 27 sa početnog ekrana i dodirnite <b>Obaveštenja</b> da biste dobijali rezultate svojih ekipa uživo.")+'</p>';
  }else if(p==="ios-other"){
   h='<p class="instkick">'+L("iPhone & iPad · 3 taps","iPhone i iPad · 3 dodira")+'</p>'+steps([
     L("Tap the Share button "+ik(ICO.share)+" in the address bar (or in the "+ik("•••")+" menu).","Dodirnite dugme Deli "+ik(ICO.share)+" u adresnoj traci (ili u meniju "+ik("•••")+")."),
@@ -1306,6 +1346,288 @@ function closeInstall(){
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();INST.evt=e;renderInstall();if(instOpen()){var g=document.getElementById("instGo");if(g)g.focus();}});
 window.addEventListener("appinstalled",function(){INST.done=true;INST.evt=null;renderInstall();});
 document.addEventListener("click",function(e){if(e.target&&e.target.id==="instPop")closeInstall();});
+/* ================= SCORE ALERTS (web push) =================
+   People tick any teams, in any division, plus the kinds of news they want.
+   The choices live on this phone (no account) and are sent to the Netlify
+   function /api/push/subscribe with the phone's push address. A scheduled
+   function watches the scores sheet and sends each new result, schedule change
+   or organizer announcement only to the phones that asked for it.
+   Android Chrome: works in the browser. iPhone/iPad: Apple allows web alerts
+   only in the installed app (iOS 16.4+), so the sheet sends them to install first.
+   A follow is "Division|Official team name", because one club can have teams
+   in several divisions and the same name can appear in more than one. */
+var PUSH={busy:false,q:"",msg:"",tone:"",timer:null,ret:null,checked:false};
+function loadPushPrefs(){
+ var d={follows:[],topics:{results:true,sched:true,news:true},on:false,ep:null,lang:null};
+ try{var s=JSON.parse(localStorage.getItem("snfPush")||"null");
+  if(s){if(Array.isArray(s.follows))d.follows=s.follows.filter(function(x){return typeof x==="string"&&x.indexOf("|")>0;}).slice(0,80);
+   if(s.topics)["results","sched","news"].forEach(function(k){d.topics[k]=s.topics[k]!==false;});
+   d.on=!!s.on;d.ep=typeof s.ep==="string"?s.ep:null;d.lang=s.lang||null;}}catch(e){}
+ return d;
+}
+var PP=loadPushPrefs();
+function savePushLocal(){try{localStorage.setItem("snfPush",JSON.stringify(PP));}catch(e){}}
+function pushSupported(){try{return location.protocol.indexOf("http")===0&&"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;}catch(e){return false;}}
+function pushPerm(){try{return Notification.permission;}catch(e){return "default";}}
+function alertsOn(){return !!(PP.on&&pushSupported()&&pushPerm()==="granted");}
+function b64u(s){var p="===".slice((s.length+3)%4),r=atob((s+p).replace(/-/g,"+").replace(/_/g,"/")),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
+function sameKey(sub,k){try{var a=new Uint8Array(sub.options.applicationServerKey),b=b64u(k);if(a.length!==b.length)return false;for(var i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true;}catch(e){return true;}}
+function pushPost(action,body){
+ return fetch("/api/push/"+action,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)})
+  .then(function(r){return r.json().catch(function(){return {};}).then(function(j){j.status=r.status;return j;});});
+}
+function swReady(){
+ return navigator.serviceWorker.getRegistration().then(function(r){return r||navigator.serviceWorker.register("sw.js");}).then(function(){return navigator.serviceWorker.ready;});
+}
+/* subscribe this phone (or reuse its address) and send the choices */
+function pushSubscribe(reg){
+ return fetch("/api/push/key",{cache:"no-store"}).then(function(r){return r.json();}).then(function(k){
+  if(!k||!k.publicKey)throw {net:1};
+  return reg.pushManager.getSubscription().then(function(s){
+   if(s&&!sameKey(s,k.publicKey))return s.unsubscribe().then(function(){return null;},function(){return null;});
+   return s;
+  }).then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.publicKey)});});
+ }).then(function(sub){return pushSend(sub);});
+}
+function pushSend(sub){
+ var j=sub.toJSON?sub.toJSON():sub;
+ return pushPost("subscribe",{subscription:j,follows:PP.follows,topics:PP.topics,lang:LANG,oldEndpoint:(PP.ep&&PP.ep!==sub.endpoint)?PP.ep:undefined}).then(function(r){
+  if(!r.ok)throw {net:1};
+  PP.on=true;PP.ep=sub.endpoint;PP.lang=LANG;savePushLocal();return sub;
+ });
+}
+function setAlertMsg(m,tone){PUSH.msg=m||"";PUSH.tone=tone||"";var el=document.getElementById("alrMsg");if(el){el.textContent=PUSH.msg;el.className="alrmsg"+(PUSH.tone?" "+PUSH.tone:"");}}
+function turnOnAlerts(){
+ if(PUSH.busy||!pushSupported())return;
+ PUSH.busy=true;setAlertMsg(L("Turning on…","Uključivanje…"));renderAlertState();
+ var ask;
+ /* the permission question has to come straight from the tap (Safari insists) */
+ try{ask=Notification.requestPermission();}catch(e){ask=null;}
+ Promise.resolve(ask).then(function(p){
+  p=p||pushPerm();
+  if(p!=="granted")throw {perm:p};
+  return swReady();
+ }).then(pushSubscribe).then(function(sub){
+  setAlertMsg(L("Alerts are on. A test alert is on its way.","Obaveštenja su uključena. Probno obaveštenje stiže za koji trenutak."),"ok");
+  return pushPost("test",{endpoint:sub.endpoint}).catch(function(){});
+ }).catch(function(e){
+  if(e&&e.perm==="denied")setAlertMsg("");
+  else if(e&&e.perm)setAlertMsg(L("Alerts stay off until you tap Allow.","Obaveštenja ostaju isključena dok ne dodirnete Dozvoli."),"bad");
+  else setAlertMsg(L("Couldn't turn on alerts. Check your connection and try again.","Uključivanje obaveštenja nije uspelo. Proverite vezu i pokušajte ponovo."),"bad");
+ }).then(function(){PUSH.busy=false;renderAlertState();renderAppCard();});
+}
+function turnOffAlerts(){
+ if(PUSH.busy)return;
+ PUSH.busy=true;renderAlertState();
+ var ep=PP.ep;
+ var done=function(){PP.on=false;PP.ep=null;savePushLocal();PUSH.busy=false;setAlertMsg(L("Alerts are off. Your teams stay ticked for next time.","Obaveštenja su isključena. Izabrane ekipe ostaju zapamćene."));renderAlertState();renderAppCard();};
+ swReady().then(function(reg){return reg.pushManager.getSubscription();}).then(function(s){
+  if(s){ep=s.endpoint;return s.unsubscribe();}
+ }).catch(function(){}).then(function(){
+  if(ep)return pushPost("unsubscribe",{endpoint:ep}).catch(function(){});
+ }).then(done,done);
+}
+function sendTestAlert(btn){
+ if(!PP.ep||PUSH.busy)return;
+ if(btn)btn.disabled=true;
+ setAlertMsg(L("Sending…","Slanje…"));
+ pushPost("test",{endpoint:PP.ep}).then(function(r){
+  if(r.ok)setAlertMsg(L("Test sent. It should arrive in a few seconds.","Probno obaveštenje je poslato. Trebalo bi da stigne za nekoliko sekundi."),"ok");
+  else if(r.status===429)setAlertMsg(L("Wait a few seconds before the next test.","Sačekajte nekoliko sekundi pre sledeće probe."));
+  else if(r.status===404){return swReady().then(pushSubscribe).then(function(){setAlertMsg(L("Alerts were set up again. Tap Send a test once more.","Obaveštenja su ponovo podešena. Dodirnite još jednom Pošalji probno obaveštenje."));});}
+  else setAlertMsg(L("The test didn't go through. Try again in a minute.","Probno obaveštenje nije poslato. Pokušajte ponovo za minut."),"bad");
+ }).catch(function(){setAlertMsg(L("No connection. Try again when you're online.","Nema veze. Pokušajte ponovo kada budete na mreži."),"bad");})
+ .then(function(){if(btn)setTimeout(function(){btn.disabled=false;},3000);});
+}
+/* every change is saved on the phone at once, and sent to the server a moment later */
+function queueAlertSave(){
+ savePushLocal();
+ if(!alertsOn()){setAlertMsg(L("Saved on this phone. Turn on alerts to get them.","Sačuvano na ovom telefonu. Uključite obaveštenja da biste ih dobijali."));return;}
+ setAlertMsg(L("Saving…","Čuvanje…"));
+ clearTimeout(PUSH.timer);
+ PUSH.timer=setTimeout(function(){
+  swReady().then(function(reg){return reg.pushManager.getSubscription();}).then(function(s){
+   if(!s)return swReady().then(pushSubscribe);
+   return pushSend(s);
+  }).then(function(){setAlertMsg(L("Saved ✓","Sačuvano ✓"),"ok");},function(){setAlertMsg(L("Couldn't save. Check your connection and try again.","Čuvanje nije uspelo. Proverite vezu i pokušajte ponovo."),"bad");});
+ },700);
+}
+/* once per visit: make sure the server still has this phone, with today's language */
+function checkAlertSub(){
+ if(PUSH.checked||!PP.on||!pushSupported())return;
+ PUSH.checked=true;
+ if(pushPerm()!=="granted"){PP.on=false;savePushLocal();renderAppCard();return;}
+ swReady().then(function(reg){
+  return reg.pushManager.getSubscription().then(function(s){
+   if(!s)return pushSubscribe(reg);
+   if(s.endpoint!==PP.ep||PP.lang!==LANG)return pushSend(s);
+  });
+ }).catch(function(){});
+}
+function teamsByDiv(){
+ return DIVS.map(function(dv){
+  var seen={},list=[];
+  dv.games.forEach(function(g){[g.a,g.b].forEach(function(t){if(t&&!seen[t]){seen[t]=1;list.push(t);}});});
+  list.sort(function(a,b){return a.localeCompare(b);});
+  return {div:dv.div,teams:list};
+ }).filter(function(x){return x.teams.length;});
+}
+function isFollowed(k){return PP.follows.indexOf(k)>=0;}
+function setFollowed(k,on){
+ var i=PP.follows.indexOf(k);
+ if(on&&i<0){if(PP.follows.length>=80){setAlertMsg(L("That's the most teams one phone can follow (80).","To je najviše ekipa koje jedan telefon može da prati (80)."),"bad");return false;}PP.follows.push(k);}
+ if(!on&&i>=0)PP.follows.splice(i,1);
+ return true;
+}
+function alertState(){
+ var p=instPlatform();
+ if((p==="ios-safari"||p==="ios-other")&&!isStandalone())return "ios-install";
+ if(p==="ios-inapp"||p==="android-inapp")return "inapp";
+ if(!pushSupported())return "unsupported";
+ if(pushPerm()==="denied")return "denied";
+ return alertsOn()?"on":"off";
+}
+function renderAlertState(){
+ var el=document.getElementById("alrState");if(!el)return;
+ var s=alertState(),h="";
+ if(s==="ios-install"){
+  h='<div class="instwarn">'+L("On iPhone and iPad, Apple allows alerts only in the installed app (iOS 16.4 or newer).","Na iPhone-u i iPad-u Apple dozvoljava obaveštenja samo u instaliranoj aplikaciji (iOS 16.4 ili noviji).")+'</div>'+
+   steps([L("Install SNF 27 on your home screen (3 taps).","Instalirajte SNF 27 na početni ekran (3 dodira)."),
+          L("Open SNF 27 from its home screen icon.","Otvorite SNF 27 preko ikonice na početnom ekranu."),
+          L("Tap <b>Score alerts</b>, pick your teams and turn alerts on.","Dodirnite <b>Obaveštenja</b>, izaberite ekipe i uključite obaveštenja.")])+
+   '<button type="button" class="navbtn instbig" onclick="alertsToInstall()"><span aria-hidden="true">⬇</span> '+L("Show me how to install","Pokaži mi kako da instaliram")+'</button>';
+ }else if(s==="inapp"){
+  h='<div class="instwarn">'+L("This page is open inside another app, which can't show alerts. Open it in your browser first.","Stranica je otvorena u drugoj aplikaciji, koja ne može da prikazuje obaveštenja. Prvo je otvorite u pregledaču.")+'</div>'+
+   '<button type="button" class="navbtn instbig" onclick="alertsToInstall()">'+L("Show me how","Pokaži mi kako")+'</button>';
+ }else if(s==="unsupported"){
+  h='<div class="instwarn">'+L("This browser can't show alerts. Use Chrome on Android, or the installed app on iPhone.","Ovaj pregledač ne može da prikazuje obaveštenja. Koristite Chrome na Android-u ili instaliranu aplikaciju na iPhone-u.")+'</div>';
+ }else if(s==="denied"){
+  h='<div class="instwarn">'+L("Alerts are blocked for SNF 27 on this phone. Allow notifications in the browser's site settings (on iPhone: Settings › Notifications › SNF 27), then come back here.","Obaveštenja za SNF 27 su blokirana na ovom telefonu. Dozvolite ih u podešavanjima sajta u pregledaču (na iPhone-u: Podešavanja › Obaveštenja › SNF 27), pa se vratite ovde.")+'</div>';
+ }else if(s==="on"){
+  h='<div class="instok"><b aria-hidden="true">🔔</b><span>'+L("Alerts are on for this phone.","Obaveštenja su uključena na ovom telefonu.")+'</span></div>'+
+   '<div class="alrrow"><button type="button" class="altbtn" onclick="sendTestAlert(this)"'+(PUSH.busy?" disabled":"")+'>'+L("Send a test","Pošalji probno obaveštenje")+'</button>'+
+   '<button type="button" class="altbtn" onclick="turnOffAlerts()"'+(PUSH.busy?" disabled":"")+'>'+L("Turn off","Isključi")+'</button></div>';
+ }else{
+  h='<button type="button" class="navbtn instbig" id="alrGo" onclick="turnOnAlerts()"'+(PUSH.busy?" disabled":"")+'><span aria-hidden="true">🔔</span> '+L("Turn on alerts","Uključi obaveštenja")+'</button>'+
+   '<p class="instnote">'+L("Your phone asks once to allow notifications. Tick your teams below first, or anytime later.","Telefon će jednom tražiti dozvolu za obaveštenja. Ekipe ispod možete izabrati sada ili bilo kada kasnije.")+'</p>';
+ }
+ h+='<p class="alrmsg'+(PUSH.tone?" "+PUSH.tone:"")+'" id="alrMsg" role="status" aria-live="polite">'+esc(PUSH.msg)+'</p>';
+ el.innerHTML=h;
+ var pick=document.getElementById("alrPick");
+ if(pick)pick.hidden=(s==="ios-install"||s==="inapp"||s==="unsupported");
+}
+function topicRow(k,label){return '<label class="alrchk"><input type="checkbox" data-topic="'+k+'"'+(PP.topics[k]?" checked":"")+'><span>'+label+'</span></label>';}
+function renderAlerts(){
+ var b=document.getElementById("alrBody");if(!b)return;
+ document.querySelectorAll("#alertPop .instlang button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-lang")===LANG);});
+ var c=document.getElementById("alrClose");if(c)c.setAttribute("aria-label",L("Close","Zatvori"));
+ var tt=document.getElementById("alrTitle");if(tt)tt.textContent=L("Score alerts","Obaveštenja o rezultatima");
+ var sb=document.getElementById("alrSub");if(sb)sb.textContent=L("Follow as many teams as you like, in any division. Your choices stay on this phone: no account, no email.","Pratite koliko god ekipa želite, iz bilo koje kategorije. Izbor ostaje na ovom telefonu: bez naloga i bez e-pošte.");
+ var dn=document.getElementById("alrDone");if(dn)dn.textContent=L("Done","Gotovo");
+ var focusSearch=document.activeElement&&document.activeElement.id==="alrQ";
+ b.innerHTML='<div id="alrState"></div><div id="alrPick">'+
+  '<p class="instkick alrsec">'+L("What to send","Šta da vam šaljemo")+'</p>'+
+  topicRow("results",L("Final scores for my teams","Konačni rezultati mojih ekipa"))+
+  topicRow("sched",L("Schedule changes and next games for my teams","Izmene rasporeda i sledeće utakmice mojih ekipa"))+
+  topicRow("news",L("Important announcements from the organizers","Važna obaveštenja organizatora"))+
+  '<p class="instkick alrsec" id="alrCount"></p>'+
+  '<input type="search" class="alrsearch" id="alrQ" autocomplete="off" placeholder="'+esc(L("Search teams","Pretražite ekipe"))+'" aria-label="'+esc(L("Search teams","Pretražite ekipe"))+'" value="'+esc(PUSH.q)+'">'+
+  '<div class="alrrow" id="alrQuick"></div><div id="alrList"></div></div>';
+ renderAlertState();renderAlertList();
+ if(focusSearch){var q=document.getElementById("alrQ");if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length);}catch(e){}}}
+}
+function alertCount(){
+ var el=document.getElementById("alrCount");if(!el)return;
+ el.textContent=L("My teams","Moje ekipe")+" · "+PP.follows.length;
+ document.querySelectorAll("#alrList [data-cnt]").forEach(function(x){
+  var d=x.getAttribute("data-cnt"),n=PP.follows.filter(function(f){return f.indexOf(d+"|")===0;}).length;
+  x.textContent=n?n+" ✓":"";
+ });
+}
+function renderAlertList(){
+ var el=document.getElementById("alrList");if(!el)return;
+ var groups=teamsByDiv(),q=PUSH.q.trim().toLowerCase(),h="";
+ PUSH.sig=JSON.stringify(groups);
+ /* the schedule moved on (e.g. the 2027 teams replaced last year's test data): drop follows that no longer exist */
+ if(groups.length&&SYNCSTATE.when){
+  var have={};groups.forEach(function(g){g.teams.forEach(function(t){have[g.div+"|"+t]=1;});});
+  var kept=PP.follows.filter(function(f){return have[f];});
+  if(kept.length!==PP.follows.length){PP.follows=kept;savePushLocal();if(alertsOn())queueAlertSave();}
+ }
+ renderQuick(groups);
+ if(!groups.length){el.innerHTML='<p class="instnote">'+L("Teams appear here once the schedule is loaded.","Ekipe će se pojaviti ovde kada se raspored učita.")+'</p>';alertCount();return;}
+ groups.forEach(function(g){
+  var ts=q?g.teams.filter(function(t){return t.toLowerCase().indexOf(q)>=0||g.div.toLowerCase().indexOf(q)>=0;}):g.teams;
+  if(!ts.length)return;
+  var any=ts.some(function(t){return isFollowed(g.div+"|"+t);});
+  h+='<details class="alrdiv"'+(q||any?" open":"")+'><summary><span>'+esc(g.div)+'</span><em data-cnt="'+esc(g.div)+'"></em></summary>'+
+   ts.map(function(t){var k=g.div+"|"+t;return '<label class="alrchk"><input type="checkbox" data-k="'+esc(k)+'"'+(isFollowed(k)?" checked":"")+'><span>'+esc(t)+'</span></label>';}).join("")+
+   '</details>';
+ });
+ el.innerHTML=h||'<p class="instnote">'+L("No team matches that search.","Nijedna ekipa ne odgovara pretrazi.")+'</p>';
+ alertCount();
+}
+function renderQuick(groups){
+ groups=groups||teamsByDiv();
+ var quick=document.getElementById("alrQuick");
+ if(quick){
+  var club=FOLLOW,mine=[];
+  groups.forEach(function(g){g.teams.forEach(function(t){if(clubOf(t)===club)mine.push(g.div+"|"+t);});});
+  var todo=mine.filter(function(k){return !isFollowed(k);});
+  quick.innerHTML=(todo.length?'<button type="button" class="altbtn" onclick="followClub()">＋ '+(LANG==="en"?"All "+esc(club)+" teams":L("","Sve ekipe")+": "+esc(club))+' ('+mine.length+')</button>':'')+
+   (PP.follows.length?'<button type="button" class="altbtn" onclick="clearFollows()">'+L("Clear all","Ukloni sve")+'</button>':'');
+ }
+}
+function followClub(){
+ var club=FOLLOW;
+ teamsByDiv().forEach(function(g){g.teams.forEach(function(t){if(clubOf(t)===club)setFollowed(g.div+"|"+t,true);});});
+ renderAlertList();queueAlertSave();renderAppCard();
+}
+function clearFollows(){PP.follows=[];renderAlertList();queueAlertSave();renderAppCard();}
+function alrOpen(){var p=document.getElementById("alertPop");return !!(p&&!p.hidden);}
+function openAlerts(){
+ var p=document.getElementById("alertPop");if(!p||alrOpen())return;
+ if(instOpen())closeInstall();
+ PUSH.ret=document.activeElement;
+ renderAlerts();
+ p.hidden=false;p.classList.add("on");
+ document.documentElement.classList.add("noscroll");
+ Array.prototype.forEach.call(document.body.children,function(el){if(el!==p&&el.tagName!=="SCRIPT")el.setAttribute("inert","");});
+ try{setTimeout(function(){var g=document.getElementById("alrGo")||document.getElementById("alrClose");if(g)g.focus();},30);}catch(e){}
+}
+function closeAlerts(keep){
+ var p=document.getElementById("alertPop");if(!p||p.hidden)return;
+ p.classList.remove("on");p.hidden=true;
+ if(!webOpen()&&!instOpen())document.documentElement.classList.remove("noscroll");
+ Array.prototype.forEach.call(document.body.children,function(el){el.removeAttribute("inert");});
+ if(!keep&&PUSH.ret&&PUSH.ret.focus){try{PUSH.ret.focus({preventScroll:true});}catch(e){}}
+ PUSH.ret=null;
+}
+function alertsToInstall(){closeAlerts(true);openInstall();}
+function installToAlerts(){closeInstall();openAlerts();}
+/* Home card: one tap to install (Android/desktop Chrome hand over their own
+   prompt; iPhone gets the 3-tap guide) and the way into the alerts checklist */
+function installTap(){if(INST.evt){doInstall();return;}openInstall();}
+function renderAppCard(){
+ var el=document.getElementById("appCard");if(!el)return;
+ var sa=isStandalone()||INST.done,on=alertsOn();
+ var h='<div class="apptxt"><b>'+(sa?L("🔔 Score alerts for your teams","🔔 Obaveštenja o rezultatima vaših ekipa"):L("📲 Install the app & get score alerts","📲 Instalirajte aplikaciju i uključite obaveštenja"))+'</b>'+
+  '<span>'+(on?L("Alerts are on. Tap to change your teams.","Obaveštenja su uključena. Dodirnite da biste promenili ekipe."):L("Pick any teams, in any division. Your phone alerts you to every final score, schedule change and announcement.","Izaberite bilo koje ekipe, iz bilo koje kategorije. Telefon vas obaveštava o svakom konačnom rezultatu, izmeni rasporeda i obaveštenju organizatora."))+'</span></div><div class="appbtns">';
+ if(!sa)h+='<button type="button" class="navbtn appinst" onclick="installTap()"><span aria-hidden="true">⬇</span> '+L("Install the app","Instaliraj aplikaciju")+'</button>';
+ h+='<button type="button" class="'+(sa&&!on?"navbtn":"altbtn")+'" onclick="openAlerts()"><span aria-hidden="true">🔔</span> '+(on?L("My alerts","Moja obaveštenja"):L("Score alerts","Obaveštenja"))+'</button></div>';
+ if(el.innerHTML!==h)el.innerHTML=h;
+}
+document.addEventListener("change",function(e){
+ var x=e.target;if(!x||!x.closest||!x.closest("#alertPop"))return;
+ var k=x.getAttribute("data-k"),tp=x.getAttribute("data-topic");
+ if(k){if(!setFollowed(k,x.checked)){x.checked=false;return;}alertCount();renderQuick();queueAlertSave();renderAppCard();}
+ else if(tp){PP.topics[tp]=x.checked;queueAlertSave();}
+});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="alrQ"){PUSH.q=e.target.value;renderAlertList();}});
+document.addEventListener("click",function(e){if(e.target&&e.target.id==="alertPop")closeAlerts();});
+window.addEventListener("appinstalled",function(){try{renderAppCard();}catch(e){}});
+/* a new score alert arrived while the app is open: pull the new scores now */
+try{if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.snf==="push"&&window.fetch){try{syncNow();}catch(_){}}});}catch(e){}
 /* ================= SHARE (top bar, next to the language flags) ================= */
 const SHARE_URL="https://snf2027.netlify.app/";
 function shareUI(){
@@ -1493,6 +1815,7 @@ function fetchTab(tab){
 function rerender(){
  try{document.body.classList.toggle("nogyms",!hasGymLinks());}catch(e){}
  [renderDivChips,syncSideTog,renderGames,renderOurs,renderFinals,renderSyncStatus,renderCheck].forEach(function(f){try{f();}catch(e){}});
+ try{if(alrOpen()&&JSON.stringify(teamsByDiv())!==PUSH.sig)renderAlertList();}catch(e){}
 }
 function applyData(gamesCsv,teamsCsv,snapshot){
  var t=SNFEngine.build(gamesCsv,teamsCsv);
@@ -2174,10 +2497,13 @@ try{
   try{history.replaceState(null,"",location.pathname+(location.hash||""));}catch(e){}
   if(!isStandalone())openInstall();
  }
+ /* a tapped alert opens /?from=push: keep the address plain */
+ if(/[?&]from=push(&|$)/.test(location.search)){try{history.replaceState(null,"",location.pathname+(location.hash||""));}catch(e){}}
 }catch(e){}
+try{renderAppCard();setTimeout(checkAlertSub,4000);}catch(e){}
 document.addEventListener("keydown",function(e){
- if(e.key==="Escape"){if(instOpen()){closeInstall();return;}if(webOpen()){closeWeb();return;}closeSheet();return;}
- if(instOpen())return;
+ if(e.key==="Escape"){if(alrOpen()){closeAlerts();return;}if(instOpen()){closeInstall();return;}if(webOpen()){closeWeb();return;}closeSheet();return;}
+ if(instOpen()||alrOpen())return;
  if(webOpen()){
   /* keep Tab inside the pop-up */
   if(e.key==="Tab"){
