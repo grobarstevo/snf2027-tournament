@@ -15,7 +15,10 @@ The site for the 87th SNF basketball tournament, hosted by HRSOC at Holy Resurre
 | `site.webmanifest`, icons, `social-card.jpg` | Home-screen install and link previews. The icons are the SNF Chicago 2027 logo from snfchicago.com, as a full circle with navy (not white) around it on iPhone and Android home screens. |
 | `media/` | From snfchicago.com: the hero video (`hero.mp4`, re-encoded to 1.5 MB, no sound), its still photo, and the logo. |
 | `fonts/` | Oswald, the heading font (works in Cyrillic and offline). |
-| `tests/` | Five test files (below). |
+| `tests/` | Seven test files (below). |
+| `netlify/functions/`, `netlify/push-lib/` | Score alerts: the sheet watcher, the push API and the background sender (below). |
+| `announce.html` | Organizer page for sending announcements (not linked from the site). |
+| `package.json` | The two libraries the score-alert functions use, and `npm test`. |
 
 ## The look
 
@@ -33,6 +36,23 @@ The site follows the official tournament site, [snfchicago.com](https://snfchica
 
 For step 2 to work, the sheet must be shared as **Anyone with the link: Viewer**.
 
+## Install button and score alerts
+
+**Install:** the Home tab has a card right under "Follow a team" with **Install the app** and **Score alerts**. On Android and desktop Chrome or Edge, Install opens the browser's own install prompt in one tap. On iPhone and iPad it opens the 3-tap guide (Share, Add to Home Screen, Add). Inside Instagram, Facebook and similar apps it explains how to open the real browser first. The button disappears once the app is installed. The footer's Get the app button and the `/install` QR code still work.
+
+**Score alerts:** people tick any teams in any division, plus what to get: final scores for their teams, schedule changes and next games, and organizer announcements. No account: choices stay on the phone and go to the server with the phone's push address. Android works in the browser. iPhone and iPad need the installed app (iOS 16.4 or newer), and the sheet sends people to install first.
+
+How it works:
+- `push-watch` (scheduled, every minute) reads the Games and Teams tabs straight from Google, every minute between `TOURNEY_START` and `TOURNEY_END` and every 10 minutes the rest of the year. It compares the sheet with the last check (kept in Netlify Blobs) and finds new results, corrected scores, schedule changes and newly set games.
+- `push-send-background` sends each update only to phones that follow one of its teams, in the phone's language (English, Serbian Latin or Cyrillic). It removes phones that uninstalled.
+- A first check, a replaced schedule, or a huge batch of changes (for example pasting the real 2027 games) is taken as the new starting point without sending anything, so nobody gets 100 alerts at once.
+- `push-api` handles subscribing, the test alert, and the organizer actions.
+- The push keys (VAPID) are made on first use and kept in Netlify Blobs; nothing to set up.
+
+**Organizer key (one-time):** announcements, the subscriber count and the manual sheet check need an environment variable `ANNOUNCE_KEY` in Netlify (Site configuration > Environment variables, scope Functions), then a redeploy. Pick a long passphrase and share it only with organizers. Then open `https://snf2027.netlify.app/announce.html`, enter the key, and send. Without the key, everything else (score alerts, test alerts) works.
+
+The sheet ID is in three places that must match: `SHEET_ID` in `index.html`, `_redirects`, and `SHEET_ID` in `netlify/push-lib/notify.mjs`. The tournament dates are also in `notify.mjs`. `tests/test-push.js` checks that they match.
+
 ## Sheet check (for the scoring lead)
 
 Open the site with `?check` at the end of the address (for example `https://snf2027.netlify.app/?check`). A card at the top of Brackets lists every row the site can't use, with the game ID and what to fix: a misspelled team, one score only, a tie, a bad link. Nicknames that point to exactly one team in that division are accepted; anything else is listed, never guessed.
@@ -45,23 +65,25 @@ Everything below is marked `TEMPLATE` in `index.html`.
 |---|---|---|
 | Practice tag | `PRACTICE` in `index.html` | `true`: shows "Practice mode — 2026 games loaded for testing". Set to `false` when the real 2027 games are in. |
 | Dates | `TOURNEY_START`, `TOURNEY_END`, `COUNTDOWN_AT`, `EVENT_END` | June 10–13, 2027 (from snfchicago.com). |
-| The sheet | `SHEET_ID` in `index.html` **and** the ID in `_redirects` | The test copy with 2026 games. Both must match. |
+| The sheet | `SHEET_ID` in `index.html`, the ID in `_redirects`, and `SHEET_ID` in `netlify/push-lib/notify.mjs` | The test copy with 2026 games. All three must match. |
 | Gyms | `LOCS` and `LOC_ALIAS` | Only the Cathedral grounds. Each gym added turns its court chips into direction buttons, and the "tap a gym" hints appear by themselves. |
 | Hotels and shuttles | `ROUTES`, `HOTEL_CITY` | Empty; the tab links to snfchicago.com/lodging until routes are set. |
 | Picnic and food, rules | `I18N` keys `soc_soon`, `rules_note` | Placeholders; the Picnic tab links to snfchicago.com/weekend-schedule. |
 | Saved copy | `data/games.csv`, `data/teams.csv` | 2026 games. Replace with a CSV download of the 2027 Games and Teams tabs. |
-| Offline cache | `VER` in `sw.js` | `snf27-v7`. Bump it (v2, v3…) on every deploy so phones pick up the new version. |
+| Offline cache | `VER` in `sw.js` | `snf27-v16`. Bump it on every deploy so phones pick up the new version. |
 
 ## Tests
 
-Run from the repo folder (jsdom needed for the page tests: `npm install jsdom`):
+Run from the repo folder after `npm install`, all at once with `npm test`, or one by one:
 
 ```
 node tests/test-engine.js     # 39 checks: the sheet engine against all 167 games of 2026
-node tests/test-site.js       # 153 checks: the 2027 page in all three languages, countdown, video (including reopening the app), look
+node tests/test-site.js       # 199 checks: the 2027 page in all three languages, countdown, video (including reopening the app), look
 node tests/test-offline.js    # 30 checks: offline and the service worker
 node tests/test-swipe.js      # 27 checks: swiping and arrow keys between tabs
 node tests/test-a11y.js       # 58 checks: accessibility and the 2026 audit fixes
+node tests/test-push.js       # 46 checks: score alerts on the server: what changed, who gets it, the wording in 3 languages
+node tests/test-alerts.js     # 53 checks: the Install button and the Score alerts sheet on Android, iPhone and other browsers
 ```
 
 Each prints `✅ N passed, 0 failed` and exits 0 when everything is right.

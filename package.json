@@ -1,0 +1,16 @@
+{
+  "name": "snf2027-tournament",
+  "private": true,
+  "description": "SNF Chicago 2027 tournament guide: static site plus Netlify Functions for push notifications.",
+  "scripts": {
+    "test": "node tests/test-engine.js && node tests/test-site.js && node tests/test-offline.js && node tests/test-swipe.js && node tests/test-a11y.js && node tests/test-push.js && node tests/test-alerts.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^7.4.0",
+    "web-push": "^4.0.0"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^7.1.0",
+    "jsdom": "^31.3.0"
+  }
+}

@@ -1,0 +1,162 @@
+/* ============================================================================
+   SNF 2027 push notifications: storage and sending (Netlify Blobs + Web Push).
+   ----------------------------------------------------------------------------
+   Store "snf-push" (site-wide, persists across deploys):
+     subs/<sha256 of endpoint>  {sub, follows, topics, lang, created, updated}
+     state/vapid                the VAPID key pair, made once on first use
+     state/secret               a random secret the functions use to call each other
+     state/last                 the last snapshot of the sheet (for diffs)
+     state/check                when and how the last sheet check went
+     jobs/<id>                  a batch of events waiting to be sent
+     log/<time>                 what each batch sent (last few kept)
+   No names, emails or accounts: a subscriber is a browser push address plus
+   the teams and topics it picked.
+   ========================================================================== */
+import { getStore } from "@netlify/blobs";
+import * as webpush from "web-push";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { SHEET_ID, buildTournament, snapshot, diff, messagesFor, testMessage } from "./notify.mjs";
+
+export const SUBJECT = "https://snf2027.netlify.app";
+const STORE = "snf-push";
+export const store = () => getStore({ name: STORE, consistency: "strong" });
+
+export const subId = endpoint => createHash("sha256").update(endpoint).digest("hex").slice(0, 40);
+
+export async function vapidKeys() {
+  const s = store();
+  let k = await s.get("state/vapid", { type: "json" });
+  if (k && k.publicKey && k.privateKey) return k;
+  const fresh = webpush.generateVAPIDKeys();
+  await s.setJSON("state/vapid", fresh, { onlyIfNew: true });
+  k = await s.get("state/vapid", { type: "json" });   /* whoever wrote first wins */
+  return k;
+}
+
+export async function internalSecret() {
+  const s = store();
+  let v = await s.get("state/secret");
+  if (v) return v;
+  await s.set("state/secret", randomBytes(24).toString("hex"), { onlyIfNew: true });
+  return s.get("state/secret");
+}
+
+export function sameSecret(a, b) {
+  const x = Buffer.from(String(a || "")), y = Buffer.from(String(b || ""));
+  return x.length > 0 && x.length === y.length && timingSafeEqual(x, y);
+}
+
+/* ---------- sending ---------- */
+export async function sendOne(rec, msg, keys) {
+  const payload = JSON.stringify({ title: msg.title, body: msg.body, tag: msg.tag, url: msg.url || "/?from=push" });
+  try {
+    await webpush.sendNotification(rec.sub, payload, {
+      vapidDetails: { subject: SUBJECT, publicKey: keys.publicKey, privateKey: keys.privateKey },
+      TTL: msg.ttl || 6 * 3600, urgency: msg.urgency || "normal"
+    });
+    return "sent";
+  } catch (e) {
+    const code = e && e.statusCode;
+    if (code === 404 || code === 410) return "gone";      /* the phone unsubscribed or reinstalled */
+    console.log("push failed", code || "", (e && e.body) || (e && e.message) || e);
+    return "failed";
+  }
+}
+
+async function eachLimit(items, n, fn) {
+  let i = 0;
+  const run = async () => { while (i < items.length) { const x = items[i++]; await fn(x); } };
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, run));
+}
+
+export async function allSubIds() {
+  const { blobs } = await store().list({ prefix: "subs/" });
+  return blobs.map(b => b.key);
+}
+
+/* Send one batch of events to everyone who asked for them. */
+export async function fanOut(events) {
+  const s = store(), keys = await vapidKeys(), ids = await allSubIds();
+  const tally = { subscribers: ids.length, phones: 0, sent: 0, gone: 0, failed: 0 };
+  await eachLimit(ids, 25, async key => {
+    const rec = await s.get(key, { type: "json" });
+    if (!rec || !rec.sub) return;
+    const msgs = messagesFor(rec, events);
+    if (!msgs.length) return;
+    tally.phones++;
+    for (const m of msgs) {
+      const r = await sendOne(rec, m, keys);
+      tally[r]++;
+      if (r === "gone") { await s.delete(key); break; }
+    }
+  });
+  return tally;
+}
+
+/* ---------- jobs: the sheet check (or an announcement) hands a batch to the background sender ---------- */
+export async function queueJob(events, origin, note) {
+  const s = store(), id = Date.now() + "-" + randomBytes(4).toString("hex");
+  await s.setJSON("jobs/" + id, { events, note: note || "", at: Date.now() });
+  const secret = await internalSecret();
+  const res = await fetch(origin.replace(/\/$/, "") + "/api/push-sender", {
+    method: "POST", headers: { "content-type": "application/json", "x-snf-secret": secret },
+    body: JSON.stringify({ job: id })
+  }).catch(e => ({ ok: false, status: String(e && e.message || e) }));
+  return { id, started: !!(res && (res.ok || res.status === 202)), status: res && res.status };
+}
+
+export async function writeLog(entry) {
+  const s = store();
+  await s.setJSON("log/" + String(9e15 - Date.now()).padStart(16, "0"), entry);   /* newest first when listed */
+  const { blobs } = await s.list({ prefix: "log/" });
+  const old = blobs.map(b => b.key).sort().slice(30);
+  await Promise.all(old.map(k => s.delete(k)));
+}
+
+export async function recentLog(n) {
+  const s = store(), { blobs } = await s.list({ prefix: "log/" });
+  const keys = blobs.map(b => b.key).sort().slice(0, n || 10);
+  return Promise.all(keys.map(k => s.get(k, { type: "json" })));
+}
+
+/* ---------- the sheet check ---------- */
+function gviz(tab) {
+  return "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&headers=1&sheet=" + encodeURIComponent(tab);
+}
+async function fetchTab(tab) {
+  const r = await fetch(gviz(tab), { cache: "no-store" });
+  if (!r.ok) throw new Error(tab + " tab: HTTP " + r.status);
+  const t = await r.text();
+  if (!t || /^\s*<(!doctype|html)/i.test(t)) throw new Error(tab + " tab: not shared as CSV");
+  return t;
+}
+
+/* Read the sheet, compare with the last check, queue notifications.
+   opts.reset: take the sheet as it is now as the new starting point, send nothing. */
+export async function checkSheet(origin, opts) {
+  opts = opts || {};
+  const s = store(), started = Date.now();
+  let result;
+  try {
+    const [g, t] = await Promise.all([fetchTab("Games"), fetchTab("Teams")]);
+    const tour = buildTournament(g, t);
+    if (tour.missingColumns && tour.missingColumns.length) throw new Error("sheet is missing " + tour.missingColumns.join(", "));
+    if (!tour.games.length) throw new Error("no games in the sheet");
+    const cur = snapshot(tour);
+    const prev = opts.reset ? null : await s.get("state/last", { type: "json" });
+    const d = diff(prev, cur);
+    await s.setJSON("state/last", cur);
+    result = { ok: true, games: tour.games.length, events: d.events.length, bulk: d.bulk || "", found: d.found || 0 };
+    if (d.events.length) {
+      const job = await queueJob(d.events, origin, "sheet");
+      result.job = job;
+    }
+  } catch (e) {
+    result = { ok: false, error: String(e && e.message || e) };
+  }
+  result.at = started; result.ms = Date.now() - started;
+  await s.setJSON("state/check", result);
+  return result;
+}
+
+export { messagesFor, testMessage };
