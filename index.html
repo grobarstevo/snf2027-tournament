@@ -1405,7 +1405,15 @@ function turnOnAlerts(){
  var ask;
  /* the permission question has to come straight from the tap (Safari insists) */
  try{ask=Notification.requestPermission();}catch(e){ask=null;}
+ /* Some browsers show the question quietly (a small bell in the address bar) or not at all.
+    Don't leave the button stuck: after 15 s, say where to look and let them tap again. */
+ var asked=true,wait=setTimeout(function(){
+  if(!asked)return;
+  PUSH.busy=false;renderAlertState();
+  setAlertMsg(L("Waiting for your browser's Allow question. On some phones it's a small bell in the address bar. You can also tap Turn on alerts again.","Čeka se pitanje pregledača da dozvolite obaveštenja. Na nekim telefonima to je mala ikonica zvona u traci za adresu. Možete i ponovo da dodirnete Uključi obaveštenja."));
+ },15000);
  Promise.resolve(ask).then(function(p){
+  asked=false;clearTimeout(wait);PUSH.busy=true;
   p=p||pushPerm();
   if(p!=="granted")throw {perm:p};
   return swReady();
@@ -1416,7 +1424,7 @@ function turnOnAlerts(){
   if(e&&e.perm==="denied")setAlertMsg("");
   else if(e&&e.perm)setAlertMsg(L("Alerts stay off until you tap Allow.","Obaveštenja ostaju isključena dok ne dodirnete Dozvoli."),"bad");
   else setAlertMsg(L("Couldn't turn on alerts. Check your connection and try again.","Uključivanje obaveštenja nije uspelo. Proverite vezu i pokušajte ponovo."),"bad");
- }).then(function(){PUSH.busy=false;renderAlertState();renderAppCard();});
+ }).then(function(){asked=false;clearTimeout(wait);PUSH.busy=false;renderAlertState();renderAppCard();});
 }
 function turnOffAlerts(){
  if(PUSH.busy)return;
