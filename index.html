@@ -417,6 +417,8 @@ html.standalone .appinst{display:none}
 .alrsearch{width:100%;box-sizing:border-box;margin:4px 0 2px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:15px}
 .alrdiv{border-bottom:1px solid var(--line)}
 .alrdiv summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;font-weight:800;font-size:14.5px;cursor:pointer}
+.alrdiv summary{list-style:none}.alrdiv summary::-webkit-details-marker{display:none}
+.alrdiv summary span::before{content:"\25B8\00a0";color:var(--mut)}.alrdiv[open] summary span::before{content:"\25BE\00a0"}
 .alrdiv summary em{font-style:normal;color:var(--red);font-size:12.5px;white-space:nowrap}
 .alrdiv .alrchk{padding-left:4px}
 .alrrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
