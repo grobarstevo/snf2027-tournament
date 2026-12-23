@@ -91,5 +91,5 @@ ok(/forced-colors:active/.test(PAGE),"forced-colors support");
 ok(/property="og:image" content="https:\/\/[^"]+\.(jpg|png)"/.test(PAGE),"og:image is absolute");
 ok(/property="og:url"/.test(PAGE)&&/rel="canonical"/.test(PAGE),"og:url + canonical");
 ok(/const TOURNEY_END="\d{4}-\d{2}-\d{2}"/.test(PAGE),"TOURNEY_END defined");
-ok(/now>=Date\.parse\(TOURNEY_START\)&&now<Date\.parse\(TOURNEY_END\)\)setInterval\(syncNow/.test(PAGE),"auto-refresh gated on tournament dates");
+ok(/now>=Date\.parse\(TOURNEY_START\)&&now<Date\.parse\(TOURNEY_END\)\)\{\s*lastAuto=now;setInterval\(autoSync/.test(PAGE),"auto-refresh gated on tournament dates");
 console.log("\n"+(fail?"❌ ":"✅ ")+pass+" passed, "+fail+" failed");process.exit(fail?1:0);

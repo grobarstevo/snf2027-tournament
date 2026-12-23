@@ -165,6 +165,34 @@ const settle = () => new Promise(r => setTimeout(r, 30));
     sb.none = true; net = Promise.reject(new Error("offline")); let threw = false; try { await ask(); } catch (e) { threw = true; }
     ok(threw, "nothing saved and no connection: a plain failure, so the page says so");
   }
+  /* Netlify credits: the minute refresh */
+  {
+    const asked = [];
+    const f = u => { asked.push(/Teams/.test(u) ? "T" : "G"); return Promise.resolve({ ok: true, headers: { get: () => null }, text: () => Promise.resolve(/Teams/.test(u) ? TEAMS : GAMES) }); };
+    const a = boot({ fetch: f });
+    let hidden = false; Object.defineProperty(a.document, "hidden", { configurable: true, get: () => hidden });
+    const tick = async s => { asked.length = 0; a.run(s); await settle(); return asked.slice().sort().join(""); };
+    ok(await tick("syncNow()") === "GT", "opening the page reads games and teams");
+    ok(await tick("autoSync()") === "G", "a minute later only the games are read again");
+    ok(await tick("autoSync()") === "", "coming back within the same minute doesn't read twice");
+    hidden = true; ok(await tick("lastAuto=0;autoSync()") === "", "nothing is read while the page is out of sight");
+    hidden = false; ok(await tick("autoSync()") === "G" && a.run("TOURN.games.length") === 167, "back on screen: games are read at once and all 167 are there");
+    ok(await tick("lastAuto=0;TEAMSCSV.at=Date.now()-700000;autoSync()") === "GT", "the team list is read again after 10 minutes");
+    ok(await tick("syncNow()") === "GT", "the Refresh button always reads both");
+  }
+  /* search engines */
+  {
+    const { document: d } = boot();
+    const quiet = el => !!(el && el.closest("[data-nosnippet]"));
+    ok(quiet(d.getElementById("practiceTag")) && [...d.querySelectorAll(".pstrip")].every(quiet) && quiet(d.getElementById("netWarn")) && quiet(d.querySelector(".syncline")), "Google isn't given the practice, sync or no-connection notices to quote");
+    ok(!d.getElementById("practiceTag").hidden, "visitors still see the practice notice");
+    ok(d.title === d.querySelector('meta[property="og:title"]').content && d.title === d.querySelector('meta[name="twitter:title"]').content && /Basketball/.test(d.title) && d.title.length <= 60, "one title for search and shared links, short enough to show whole");
+    const desc = d.querySelector('meta[name="description"]').content;
+    ok(desc.length <= 165 && !/2026|[Pp]ractice/.test(desc), "description fits (" + desc.length + ") and says nothing about 2026 or practice");
+    const canon = d.querySelector('link[rel="canonical"]').href, ld = JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent);
+    ok(rd("sitemap.xml").indexOf("<loc>" + canon + "</loc>") > 0 && rd("robots.txt").indexOf("Sitemap: " + canon + "sitemap.xml") > 0 && ld.url === canon, "page list, robots.txt and site name all use the page's own address");
+    ok(/noindex/.test(rd("announce.html")) && !/announce/.test(rd("sitemap.xml").replace(/<!--[\s\S]*?-->/, "")), "the organizer page stays out of search");
+  }
   ok(!/fonts\.googleapis|fonts\.gstatic/.test(PAGE), "no outside request holds up the page (fonts are our own)");
   console.log("\n" + (fail ? "❌ " : "✅ ") + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);

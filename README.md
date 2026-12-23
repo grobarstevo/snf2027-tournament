@@ -9,6 +9,7 @@ The site for the 87th SNF basketball tournament, hosted by HRSOC at Holy Resurre
 | `index.html` | The whole site: page, styles and script. |
 | `engine.js` | Reads the sheet's Games and Teams tabs and works out every game: teams, scores, winner, bracket side, and a list of problems for a person to fix. |
 | `data/games.csv`, `data/teams.csv` | The saved copy of the sheet. The site shows it at once, and when the sheet can't be reached. |
+| `robots.txt`, `sitemap.xml` | For search engines: the address of the guide. The "Practice mode" notices, sync line and no-JavaScript notice carry `data-nosnippet`, so Google doesn't quote them. |
 | `_redirects` | Netlify relay: `/gs/<tab>` reads that tab from the Google Sheet. |
 | `_headers` | Caching and security headers. |
 | `sw.js` | Offline support (service worker). |
@@ -112,3 +113,10 @@ Each prints `✅ N passed, 0 failed` and exits 0 when everything is right.
 ## Weekly check of snfchicago.com
 
 `watch/snapshot.py` prints the visible text of every page on snfchicago.com plus the photos, videos and PDFs it uses. `watch/snfchicago.txt` is the last copy that was brought into this guide. Once a week a scheduled Claude task runs the script, compares, and when snfchicago.com has something new (schedule, lodging, sponsors, a new photo or video), adds it here in all three languages, runs the tests, pushes, and updates `watch/snfchicago.txt`. When nothing changed it stops without touching the repo.
+
+## Netlify credits
+
+The free plan has 300 credits a month for all sites on the account together, and they start over with each billing cycle. A production deploy (every push or merge to `main`) costs 15; previews are free. Visitors, the score relay and the alert checks use the rest. When the credits run out, Netlify takes **every** site on the account offline until the next cycle.
+
+- Put several changes in one merge instead of many small ones, and go into the tournament with a fresh month and no unneeded deploys.
+- During the tournament the page reads the games once a minute only while it is on screen, and the team list every 10 minutes (`syncNow(true)`). The Refresh button always reads both.

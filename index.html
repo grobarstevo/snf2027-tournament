@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="SNF 27 Basketball — 87th Annual Serb National Federation tournament guide, Chicago 2027: brackets, live scores, gyms, directions, shuttles and rules.">
+<meta name="description" content="Guide to the 87th Annual Serb National Federation (SNF) Basketball Tournament, Chicago 2027: brackets, live scores, gyms and rules, in English and Serbian.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#19254a">
 
@@ -25,7 +25,7 @@
 <!-- ===== Link previews (texting / WhatsApp / Viber / Facebook) ===== -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SNF 27 Basketball">
-<meta property="og:title" content="SNF Chicago 2027 — Tournament Guide">
+<meta property="og:title" content="SNF Chicago 2027 — Basketball Tournament Guide">
 <meta property="og:description" content="87th Annual SNF Basketball Tournament, June 10–13, 2027, Chicago — brackets, live scores, gyms and directions.">
 <meta property="og:url" content="https://snf2027.netlify.app/">
 <link rel="canonical" href="https://snf2027.netlify.app/">
@@ -34,8 +34,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SNF Chicago 2027 — June 10–13, 2027, Chicago, Illinois">
 <meta name="twitter:image" content="https://snf2027.netlify.app/social-card.jpg">
+<meta name="twitter:title" content="SNF Chicago 2027 — Basketball Tournament Guide">
 <meta name="twitter:card" content="summary_large_image">
-<title>SNF Chicago 2027 — Tournament Guide</title>
+<title>SNF Chicago 2027 — Basketball Tournament Guide</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SNF Chicago 2027","alternateName":["SNF 27","SNF 27 Basketball"],"url":"https://snf2027.netlify.app/"}</script>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -628,6 +630,7 @@ html.standalone .moreinst{display:none}
 body.inner .hero,body.inner .ticker{display:none}
 .title .n{white-space:nowrap}
 .navbtn .ni,.altbtn .ni{width:17px;height:17px}
+.chip .ni{width:13px;height:13px;vertical-align:-2px;stroke-width:2.2}
 @media(hover:hover){.icobtn:hover{border-color:var(--navy)}.morelist button:hover{color:var(--red-t)}}
 /* phones: the tabs sit at the bottom, under the thumb, all in view */
 @media(max-width:719px){
@@ -695,7 +698,7 @@ body.inner .hero,body.inner .ticker{display:none}
 <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m20.500 20.500-5.300-5.300"/></symbol>
 </defs></svg>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-<noscript><div style="background:#C8102E;color:#fff;padding:12px 16px;font-weight:700">This guide needs JavaScript for brackets and live scores. / Za rasporede i rezultate potreban je JavaScript.</div></noscript>
+<noscript><div data-nosnippet style="background:#C8102E;color:#fff;padding:12px 16px;font-weight:700">This guide needs JavaScript for brackets and live scores. / Za rasporede i rezultate potreban je JavaScript.</div></noscript>
 <div class="topstrip"><div class="wrap">
   <span data-i18n="top_dates">June 10–13, 2027</span><span class="sep" aria-hidden="true">/</span><span data-i18n="top_city">Chicago, Illinois</span>
   <span class="host" data-i18n="top_host">Hosted by Holy Resurrection Serbian Orthodox Cathedral</span>
@@ -719,7 +722,7 @@ body.inner .hero,body.inner .ticker{display:none}
     <h1 class="title" data-i18n="hero_title">SNF Chicago<br><span class="n">2027.</span></h1>
     <div class="hdate" data-i18n="top_dates">June 10–13, 2027</div>
     <div class="sub" data-i18n="hdr_sub">87th Annual Tournament Guide · Holy Resurrection Serbian Orthodox Cathedral, Chicago</div>
-    <div class="practice" id="practiceTag" data-i18n="practice_tag" hidden>🧪 Practice mode — 2026 games loaded for testing</div>
+    <div class="practice" id="practiceTag" data-nosnippet data-i18n="practice_tag" hidden>🧪 Practice mode — 2026 games loaded for testing</div>
     <div class="herobtns">
       <button class="cta" type="button" onclick="goTab('sched')"><span data-i18n="hero_cta">Brackets &amp; live scores</span><span aria-hidden="true">→</span></button>
       <button class="vidbtn" id="vidBtn" type="button" aria-pressed="false" onclick="toggleVid()"><span aria-hidden="true" id="vidIcon">Ⅱ</span><span id="vidLabel">Pause video</span></button>
@@ -741,7 +744,7 @@ body.inner .hero,body.inner .ticker{display:none}
 <button type="button" class="morebtn" id="moreBtn" onclick="openMore()" aria-haspopup="dialog"><svg class="ni" aria-hidden="true"><use href="#i-more"/></svg><span data-i18n="nav_more">More</span></button>
 
 <main class="wrap" id="main" tabindex="-1">
-<div class="netwarn" id="netWarn" role="status" hidden></div>
+<div class="netwarn" id="netWarn" data-nosnippet role="status" hidden></div>
 
 <!-- ============ GYMS ============ -->
 <section id="tab-gyms" class="tab">
@@ -750,13 +753,13 @@ body.inner .hero,body.inner .ticker{display:none}
     <b class="qhead" data-i18n="dir_summary">Tournament Directions</b>
     <div class="qrow">
       <select id="qsel" onchange="qHint()" aria-label="Choose a gym"></select>
-      <button onclick="qGo()">GO</button>
+      <button onclick="qGo()" data-i18n="dir_go">Go</button>
     </div>
-    <div class="qhint" id="qhint" data-i18n="dir_hint">Pick a gym and tap GO for turn-by-turn directions.</div>
+    <div class="qhint" id="qhint" data-i18n="dir_hint">Pick a gym and tap Go for turn-by-turn directions.</div>
     <div class="qhint" id="qpref" style="margin-top:2px"></div>
   </div>
   <div id="locList"></div>
-  <div class="card note" data-i18n="gym_free">ℹ️ Admission to all gyms and the grounds is <b>free</b>. Donations are accepted each night at the picnic grounds near the t-shirt stand.</div>
+  <div class="card note" data-i18n="gym_free">Admission to all gyms and the grounds is <b>free</b>. Donations are accepted each night at the picnic grounds near the t-shirt stand.</div>
 </section>
 
 <!-- ============ HRSOC ============ -->
@@ -812,7 +815,7 @@ body.inner .hero,body.inner .ticker{display:none}
 <!-- ============ BRACKETS ============ -->
 <section id="tab-sched" class="tab">
   <h2 class="sec" data-i18n="br_title">Brackets &amp; Schedule</h2>
-  <div class="pstrip" data-i18n="practice_strip" hidden></div>
+  <div class="pstrip" data-nosnippet data-i18n="practice_strip" hidden></div>
   <div class="chips" id="divChips"></div>
   <div class="chips viewrow" id="viewChips">
     <button onclick="setView('sched',this)" data-i18n="br_sched_view">Schedule view</button>
@@ -832,7 +835,7 @@ body.inner .hero,body.inner .ticker{display:none}
 <!-- ============ FINALS ============ -->
 <section id="tab-finals" class="tab">
   <h2 class="sec" data-i18n="fin_title">Finals &amp; Champions</h2>
-  <div class="pstrip" data-i18n="practice_strip" hidden></div>
+  <div class="pstrip" data-nosnippet data-i18n="practice_strip" hidden></div>
   <div class="hintline" style="margin:-4px 0 10px" data-i18n="fin_hint">Champion and finalist fill in live as results are posted.<span class="gymhint"> Tap a gym for directions.</span></div>
   <div id="finalsList"></div>
   <div id="consoChamps" class="conso-wrap"></div>
@@ -862,7 +865,7 @@ body.inner .hero,body.inner .ticker{display:none}
 <!-- ============ SHUTTLES ============ -->
 <section id="tab-shuttle" class="tab">
   <h2 class="sec" data-i18n="shut_title">Hotel Shuttles</h2>
-  <div class="card"><div class="note" data-i18n="lodge_note">🏨 Hotel and lodging details will be posted on snfchicago.com. Shuttle routes will appear here once they are set.</div>
+  <div class="card"><div class="note" data-i18n="lodge_note">Hotel and lodging details will be posted on snfchicago.com. Shuttle routes will appear here once they are set.</div>
     <div class="btnrow"><a class="altbtn" href="https://snfchicago.com/lodging/" target="_blank" rel="noopener" data-pop><span data-i18n="lodge_btn">Lodging on snfchicago.com</span><span aria-hidden="true">↗</span></a></div></div>
   <div id="routes"></div>
 </section>
@@ -871,34 +874,34 @@ body.inner .hero,body.inner .ticker{display:none}
 <section id="tab-rules" class="tab rules">
   <h2 class="sec" data-i18n="rules_title">Official Rules — Quick Reference</h2>
   <div class="hintline" style="margin:-4px 0 10px" data-i18n="rules_note">From the 2026 official rules. This page will be updated when the 2027 rules are published.</div>
-  <details class="card" open><summary data-i18n="r_clocks">⏱️ Game clocks &amp; times</summary><ul>
+  <details class="card" open><summary data-i18n="r_clocks">Game clocks &amp; times</summary><ul>
     <li data-i18n="r_clk_pw"><b>Pee Wee:</b> 8-minute quarters, running clock. Clock stops for everything in the last 1 min of Q2 and the last 2 min of Q4. 2-min warm-up and halftime (championship: 5 and 5).</li>
     <li data-i18n="r_clk_jr"><b>Junior:</b> 20-minute halves, running clock; stops the last 2 min of each half (last 4 min in semis and finals). 2-min warm-up and halftime (championship: 5 and 5).</li>
     <li data-i18n="r_clk_int"><b>Intermediate / Women / Sr Men:</b> 20-minute running halves; stops the last 2 min of each half (Int &amp; Women semis/finals: last 4 min). <b>Men's championship:</b> 4 × 10-minute quarters, full stoppage in the last 2 min. 5-min warm-up, 3-min halftime (championship: 5 and 5).</li>
     <li data-i18n="r_clk_40"><b>40 &amp; Over:</b> 20-minute running halves, stops the last 2 min of each half. 5-min warm-up, 3-min halftime.</li>
     <li data-i18n="r_clk_all"><b>All divisions:</b> 3 timeouts per game. Overtime is 3 minutes, 1 timeout each (none carry over), clock stops the final minute of OT.</li>
   </ul></details>
-  <details class="card"><summary data-i18n="r_balls">🏀 Game balls &amp; rims</summary><ul>
+  <details class="card"><summary data-i18n="r_balls">Game balls &amp; rims</summary><ul>
     <li data-i18n="r_balls_1">Wee Wee uses a small rubber ball. Pee Wee B, Pee Wee A, Junior Girls, and Women use a women's ball. Everyone else uses a regulation ball.</li>
     <li data-i18n="r_balls_2">Regulation 10-ft rims everywhere except <b>Pee Wee B Girls</b>, who play on 9-ft rims — their championship goes back to 10 ft.</li>
   </ul></details>
-  <details class="card"><summary data-i18n="r_fouls">🟨 Fouls, scoring &amp; possession</summary><ul>
+  <details class="card"><summary data-i18n="r_fouls">Fouls, scoring &amp; possession</summary><ul>
     <li data-i18n="r_foul_1">Disqualified on the 5th personal foul or 2nd technical.</li>
     <li data-i18n="r_foul_2">Bonus 1-and-1 on the 7th team foul; two shots on the 10th foul of the half. No entering the lane until the ball hits the rim.</li>
     <li data-i18n="r_foul_3">Technicals (player or bench): 2 shots plus possession. A player technical also counts as a personal foul.</li>
     <li data-i18n="r_foul_4">Player-control foul: the basket never counts.</li>
     <li data-i18n="r_foul_5">Alternating possession on all jump balls after the opening tip. 3-pointers count only on courts with a marked arc. Dunking allowed only on breakaway rims.</li>
   </ul></details>
-  <details class="card"><summary data-i18n="r_pw">🧒 Pee Wee special rules</summary><ul>
+  <details class="card"><summary data-i18n="r_pw">Pee Wee special rules</summary><ul>
     <li data-i18n="r_pw_1">Every rostered player present at a game <b>must play</b> (Pee Wee A and B).</li>
     <li data-i18n="r_pw_2">No pressure on the ball in the backcourt — except the trailing team may full-court press in the final minute.</li>
     <li data-i18n="r_pw_3">Pee Wee B only: free throws are shot from the bottom of the circle.</li>
   </ul></details>
-  <details class="card"><summary data-i18n="r_pass">🪪 Player passes &amp; ID</summary><ul>
+  <details class="card"><summary data-i18n="r_pass">Player passes &amp; ID</summary><ul>
     <li data-i18n="r_pass_1">Junior divisions and up: carry ID at all times for random checks — no ID, no playing.</li>
     <li data-i18n="r_pass_2">Social events: player pass <b>plus</b> valid ID at the door. No exceptions.</li>
   </ul></details>
-  <details class="card"><summary data-i18n="r_unsport">🚫 Unsportsmanlike conduct</summary><ul>
+  <details class="card"><summary data-i18n="r_unsport">Unsportsmanlike conduct</summary><ul>
     <li data-i18n="r_uns_1">Ejected for unsportsmanlike conduct (profanity, fighting, etc.) = suspended for the next SNF tournament game. If it was your last game, it carries to next year's opener.</li>
     <li data-i18n="r_uns_2">Further discipline up to a one-year ban after review by the basketball director, president, and SNF board.</li>
   </ul></details>
@@ -926,7 +929,7 @@ body.inner .hero,body.inner .ticker{display:none}
     <div class="fconnect"><div class="ft" data-i18n="foot_connect">Let’s stay connected</div><a class="mail" href="mailto:snfchicago@hrsoc.org">snfchicago@hrsoc.org ↗</a><div class="fhost" data-i18n="top_host">Hosted by Holy Resurrection Serbian Orthodox Cathedral</div></div>
   </div>
   <div class="fbottom"><div class="wrap"><span><span data-i18n="foot_official">Official tournament site:</span> <a href="https://snfchicago.com/" target="_blank" rel="noopener" data-pop>snfchicago.com</a></span><span class="cstars" aria-hidden="true">✶ ✶ ✶ ✶</span></div></div>
-  <div class="fsync"><div class="wrap syncrow" id="syncRow"><span class="syncline" data-i18n="live_connect">Live scores: connecting…</span><button class="syncbtn" type="button" onclick="syncNow()" data-i18n="refresh_scores">↻ Refresh scores</button></div></div>
+  <div class="fsync" data-nosnippet><div class="wrap syncrow" id="syncRow"><span class="syncline" data-i18n="live_connect">Live scores: connecting…</span><button class="syncbtn" type="button" onclick="syncNow()" data-i18n="refresh_scores">↻ Refresh scores</button></div></div>
 </footer>
 <div class="sharetoast" id="shareToast" role="status" aria-live="polite"></div>
 <div class="scrim" id="scrim" onclick="closeSheet()"></div>
@@ -1066,7 +1069,7 @@ var I18N={
  sp_body:{en:"As we prepare for this exciting tournament, we are seeking generous donations and sponsorships to help us bring this vision to life. Your support would go a long way in ensuring that we can offer an unforgettable experience to all teams and spectators.",sr:"Dok se pripremamo za ovaj uzbudljivi turnir, tražimo velikodušne donacije i sponzorstva koja će nam pomoći da ovu viziju ostvarimo. Vaša podrška će nam mnogo pomoći da svim ekipama i gledaocima pružimo nezaboravno iskustvo."},
  sp_btn:{en:"Become a sponsor",sr:"Postanite sponzor"},
  soc_sched_btn:{en:"Weekend schedule on snfchicago.com",sr:"Raspored vikenda na snfchicago.com"},
- lodge_note:{en:"🏨 Hotel and lodging details will be posted on snfchicago.com. Shuttle routes will appear here once they are set.",sr:"🏨 Hoteli i smeštaj biće objavljeni na snfchicago.com. Linije prevoza pojaviće se ovde kada budu određene."},
+ lodge_note:{en:"Hotel and lodging details will be posted on snfchicago.com. Shuttle routes will appear here once they are set.",sr:"Hoteli i smeštaj biće objavljeni na snfchicago.com. Linije prevoza pojaviće se ovde kada budu određene."},
  lodge_btn:{en:"Lodging on snfchicago.com",sr:"Smeštaj na snfchicago.com"},
  foot_tag:{en:"Basketball. Heritage. Community.<br>See you in Chicago for SNF 2027!",sr:"Košarka. Nasleđe. Zajedništvo.<br>Vidimo se u Čikagu na SNF 2027!"},
  foot_connect:{en:"Let’s stay connected",sr:"Ostanimo u kontaktu"},foot_official:{en:"Official tournament site:",sr:"Zvanični sajt turnira:"},
@@ -1074,7 +1077,7 @@ var I18N={
  fl_history:{en:"History",sr:"Istorija"},fl_sponsorships:{en:"Sponsorships",sr:"Sponzorstva"},fl_sponsors:{en:"Sponsors",sr:"Sponzori"},fl_contact:{en:"Contact Us",sr:"Kontakt"},
  practice_tag:{en:"🧪 Practice mode — 2026 games loaded for testing",sr:"🧪 Probni režim — učitane utakmice iz 2026. za testiranje"},
  dir_summary:{en:"Tournament Directions",sr:"Uputstva do sala"},dir_tap:{en:"tap to open/close",sr:"otvori/zatvori"},
- dir_hint:{en:"Pick a gym and tap GO for turn-by-turn directions.",sr:"Izaberite salu i dodirnite GO za navigaciju."},
+ dir_hint:{en:"Pick a gym and tap Go for turn-by-turn directions.",sr:"Izaberite salu i dodirnite Kreni za navigaciju."},
  dlg_open:{en:"Open directions in…",sr:"Otvori navigaciju u…"},dlg_remember:{en:"Remember my choice on this phone",sr:"Zapamti izbor na ovom telefonu"},dlg_cancel:{en:"Cancel",sr:"Otkaži"},
  follow:{en:"Follow a team",sr:"Prati ekipu"},live_connect:{en:"Live scores: connecting…",sr:"Rezultati uživo: povezivanje…"},
  refresh:{en:"↻ Refresh",sr:"↻ Osveži"},refresh_scores:{en:"↻ Refresh scores",sr:"↻ Osveži rezultate"},
@@ -1098,7 +1101,8 @@ var I18N={
  aw4:{en:'A few trophies are still unsponsored — $100 each, email <a href="mailto:snflodge223@gmail.com">snflodge223@gmail.com</a>.',sr:'Nekoliko trofeja još nema sponzora — 100 dolara po trofeju, pišite na <a href="mailto:snflodge223@gmail.com">snflodge223@gmail.com</a>.'},
  aw5:{en:"Tailgating: parking-lot drinks are fine, but <b>no alcohol inside any school</b>. Bring garbage bags — extra trash bins are out in the lots. Please leave it clean. 🙏",sr:"Druženje na parkingu: piće na parkingu je dozvoljeno, ali <b>alkohol nije dozvoljen ni u jednoj školi</b>. Ponesite kese za smeće — dodatne kante su na parkinzima. Molimo vas da za sobom ostavite čisto. 🙏"},
  gym_title:{en:"Gym Locations",sr:"Lokacije sala"},
- gym_free:{en:"ℹ️ The 2027 gyms will be listed here, with entrances and directions, once they are set.",sr:"ℹ️ Sale za 2027. godinu, sa ulazima i uputstvima, biće navedene ovde kada budu određene."},soc_soon:{en:"The 2027 picnic schedule and menus will be posted here.",sr:"Raspored piknika i meniji za 2027. biće objavljeni ovde."},rules_note:{en:"From the 2026 official rules. This page will be updated when the 2027 rules are published.",sr:"Iz zvaničnih pravila za 2026. Stranica će biti ažurirana kada budu objavljena pravila za 2027."},
+ dir_go:{en:"Go",sr:"Kreni"},
+ gym_free:{en:"The 2027 gyms will be listed here, with entrances and directions, once they are set.",sr:"Sale za 2027. godinu, sa ulazima i uputstvima, biće navedene ovde kada budu određene."},soc_soon:{en:"The 2027 picnic schedule and menus will be posted here.",sr:"Raspored piknika i meniji za 2027. biće objavljeni ovde."},rules_note:{en:"From the 2026 official rules. This page will be updated when the 2027 rules are published.",sr:"Iz zvaničnih pravila za 2026. Stranica će biti ažurirana kada budu objavljena pravila za 2027."},
  soc_title:{en:"Picnic Grounds &amp; Hall",sr:"Prostor za piknik i sala"},
  soc_grounds_name:{en:"Holy Resurrection Serbian Orthodox Cathedral &amp; Grounds",sr:"Saborni hram Vaskrsenja Hristovog i crkvena porta"},
  soc_navigate:{en:"Navigate to the grounds",sr:"Navigacija do crkvene porte"},
@@ -1124,31 +1128,31 @@ var I18N={
  it_beer:{en:"Beer",sr:"Pivo"},it_seltzer:{en:"Hard seltzer",sr:"Hard seltzer"},it_shots:{en:"Shots",sr:"Šotovi"},
  it_mixed:{en:"Mixed drinks",sr:"Mešana pića"},it_wine:{en:"Wine",sr:"Vino"},it_soda:{en:"Soda",sr:"Gazirani sok"},it_water:{en:"Water",sr:"Voda"},
  shut_title:{en:"Hotel Shuttles",sr:"Hotelski prevoz"},
- shut_note:{en:"🚌 Tap a hotel for directions to it.",sr:"🚌 Dodirnite hotel za uputstva do njega."},
+ shut_note:{en:"Tap a hotel for directions to it.",sr:"Dodirnite hotel za uputstva do njega."},
  rules_title:{en:"Official Rules — Quick Reference",sr:"Zvanična pravila — kratki pregled"},
- r_clocks:{en:"⏱️ Game clocks &amp; times",sr:"⏱️ Trajanje utakmica i merenje vremena"},
+ r_clocks:{en:"Game clocks &amp; times",sr:"Trajanje utakmica i merenje vremena"},
  r_clk_pw:{en:"<b>Pee Wee:</b> 8-minute quarters, running clock. Clock stops for everything in the last 1 min of Q2 and the last 2 min of Q4. 2-min warm-up and halftime (championship: 5 and 5).",sr:"<b>Pee Wee:</b> četiri četvrtine po 8 minuta, igra se na prljavo vreme. Poslednji minut druge četvrtine i poslednja 2 minuta četvrte četvrtine igraju se na čisto vreme. Zagrevanje i poluvreme po 2 minuta (u finalu po 5 minuta)."},
  r_clk_jr:{en:"<b>Junior:</b> 20-minute halves, running clock; stops the last 2 min of each half (last 4 min in semis and finals). 2-min warm-up and halftime (championship: 5 and 5).",sr:"<b>Junior:</b> dva poluvremena po 20 minuta, igra se na prljavo vreme; poslednja 2 minuta svakog poluvremena igraju se na čisto vreme (u polufinalu i finalu poslednja 4 minuta). Zagrevanje i poluvreme po 2 minuta (u finalu po 5 minuta)."},
  r_clk_int:{en:"<b>Intermediate / Women / Sr Men:</b> 20-minute running halves; stops the last 2 min of each half (Int &amp; Women semis/finals: last 4 min). <b>Men's championship:</b> 4 × 10-minute quarters, full stoppage in the last 2 min. 5-min warm-up, 3-min halftime (championship: 5 and 5).",sr:"<b>Intermediate / Women / Sr Men:</b> dva poluvremena po 20 minuta, igra se na prljavo vreme; poslednja 2 minuta svakog poluvremena igraju se na čisto vreme (polufinala i finala u kategorijama Int i Women: poslednja 4 minuta). <b>Finale muškaraca:</b> četiri četvrtine po 10 minuta, poslednja 2 minuta na čisto vreme. Zagrevanje 5 minuta, poluvreme 3 minuta (u finalu po 5 minuta)."},
  r_clk_40:{en:"<b>40 &amp; Over:</b> 20-minute running halves, stops the last 2 min of each half. 5-min warm-up, 3-min halftime.",sr:"<b>40 &amp; Over:</b> dva poluvremena po 20 minuta, igra se na prljavo vreme; poslednja 2 minuta svakog poluvremena igraju se na čisto vreme. Zagrevanje 5 minuta, poluvreme 3 minuta."},
  r_clk_all:{en:"<b>All divisions:</b> 3 timeouts per game. Overtime is 3 minutes, 1 timeout each (none carry over), clock stops the final minute of OT.",sr:"<b>Sve kategorije:</b> 3 tajm-auta po utakmici. Produžetak traje 3 minuta, svaka ekipa ima po 1 tajm-aut (neiskorišćeni se ne prenose), a poslednji minut produžetka igra se na čisto vreme."},
- r_balls:{en:"🏀 Game balls &amp; rims",sr:"🏀 Lopte i obruči"},
+ r_balls:{en:"Game balls &amp; rims",sr:"Lopte i obruči"},
  r_balls_1:{en:"Wee Wee uses a small rubber ball. Pee Wee B, Pee Wee A, Junior Girls, and Women use a women's ball. Everyone else uses a regulation ball.",sr:"Wee Wee igra malom gumenom loptom. Pee Wee B, Pee Wee A, Junior Girls i Women igraju ženskom loptom. Svi ostali igraju standardnom loptom."},
  r_balls_2:{en:"Regulation 10-ft rims everywhere except <b>Pee Wee B Girls</b>, who play on 9-ft rims — their championship goes back to 10 ft.",sr:"Obruči su svuda na standardnoj visini od 10 stopa (3,05 m), osim za <b>Pee Wee B Girls</b>, koje igraju na obručima od 9 stopa (2,74 m) — njihovo finale igra se na 10 stopa."},
- r_fouls:{en:"🟨 Fouls, scoring &amp; possession",sr:"🟨 Lične greške, poeni i posed lopte"},
+ r_fouls:{en:"Fouls, scoring &amp; possession",sr:"Lične greške, poeni i posed lopte"},
  r_foul_1:{en:"Disqualified on the 5th personal foul or 2nd technical.",sr:"Igrač se isključuje posle 5. lične ili 2. tehničke greške."},
  r_foul_2:{en:"Bonus 1-and-1 on the 7th team foul; two shots on the 10th foul of the half. No entering the lane until the ball hits the rim.",sr:"Od 7. ekipne greške u poluvremenu izvodi se 1+1 (drugo bacanje samo ako je prvo pogođeno); od 10. greške — dva slobodna bacanja. Igrači ne smeju da uđu u reket dok lopta ne dodirne obruč."},
  r_foul_3:{en:"Technicals (player or bench): 2 shots plus possession. A player technical also counts as a personal foul.",sr:"Tehnička greška (igraču ili klupi): 2 slobodna bacanja i posed lopte. Tehnička greška igrača računa se i kao lična greška."},
  r_foul_4:{en:"Player-control foul: the basket never counts.",sr:"Lična greška u napadu: koš se nikad ne priznaje."},
  r_foul_5:{en:"Alternating possession on all jump balls after the opening tip. 3-pointers count only on courts with a marked arc. Dunking allowed only on breakaway rims.",sr:"Posle početne skok-lopte sve sporne lopte rešavaju se po pravilu naizmeničnog poseda. Trojke važe samo na terenima sa ucrtanom linijom za tri poena. Zakucavanje je dozvoljeno samo na obručima sa oprugom."},
- r_pw:{en:"🧒 Pee Wee special rules",sr:"🧒 Posebna pravila za Pee Wee"},
+ r_pw:{en:"Pee Wee special rules",sr:"Posebna pravila za Pee Wee"},
  r_pw_1:{en:"Every rostered player present at a game <b>must play</b> (Pee Wee A and B).",sr:"Svaki igrač sa spiska koji je prisutan na utakmici <b>mora da igra</b> (Pee Wee A i Pee Wee B)."},
  r_pw_2:{en:"No pressure on the ball in the backcourt — except the trailing team may full-court press in the final minute.",sr:"Zabranjen je presing na polovini terena ekipe u napadu — osim što ekipa koja gubi sme da igra presing po celom terenu u poslednjem minutu."},
  r_pw_3:{en:"Pee Wee B only: free throws are shot from the bottom of the circle.",sr:"Samo Pee Wee B: slobodna bacanja izvode se sa donje ivice polukruga, bliže košu."},
- r_pass:{en:"🪪 Player passes &amp; ID",sr:"🪪 Akreditacije i lična karta"},
+ r_pass:{en:"Player passes &amp; ID",sr:"Akreditacije i lična karta"},
  r_pass_1:{en:"Junior divisions and up: carry ID at all times for random checks — no ID, no playing.",sr:"Juniorske i starije kategorije: lična karta mora uvek biti kod vas zbog nasumičnih provera — bez lične karte nema igranja."},
  r_pass_2:{en:"Social events: player pass <b>plus</b> valid ID at the door. No exceptions.",sr:"Večernja druženja: na ulazu se pokazuju akreditacija igrača <b>i</b> važeća lična karta. Bez izuzetaka."},
- r_unsport:{en:"🚫 Unsportsmanlike conduct",sr:"🚫 Nesportsko ponašanje"},
+ r_unsport:{en:"Unsportsmanlike conduct",sr:"Nesportsko ponašanje"},
  r_uns_1:{en:"Ejected for unsportsmanlike conduct (profanity, fighting, etc.) = suspended for the next SNF tournament game. If it was your last game, it carries to next year's opener.",sr:"Igrač isključen zbog nesportskog ponašanja (psovanje, tuča i sl.) suspendovan je za sledeću utakmicu na SNF turniru. Ako mu je to bila poslednja utakmica, kazna se prenosi na prvu utakmicu sledeće godine."},
  r_uns_2:{en:"Further discipline up to a one-year ban after review by the basketball director, president, and SNF board.",sr:"Moguće su i strože kazne, do zabrane igranja od godinu dana, nakon što slučaj razmotre košarkaški direktor, predsednik i Upravni odbor SNF-a."},
  footer_msg:{en:"Good luck to all! 🏀 See you in Chicago.",sr:"Srećno svima! 🏀 Vidimo se u Čikagu."},
@@ -1461,7 +1465,7 @@ function renderInstall(){
  var later=document.getElementById("instLater");
  if(INST.done||isStandalone()){
   b.innerHTML='<div class="instok"><b aria-hidden="true">✓</b><span>'+L("Installed! Open SNF 27 from your home screen anytime.","Instalirano! Otvorite SNF 27 sa početnog ekrana kad god želite.")+'</span></div>'+
-   '<button type="button" class="navbtn instbig" style="margin-top:12px" onclick="installToAlerts()"><span aria-hidden="true">🔔</span> '+L("Turn on score alerts","Uključi obaveštenja o rezultatima")+'</button>';
+   '<button type="button" class="navbtn instbig" style="margin-top:12px" onclick="installToAlerts()">'+ic("bell")+' '+L("Turn on score alerts","Uključi obaveštenja o rezultatima")+'</button>';
   if(later)later.textContent=L("Done","Gotovo");
   return;
  }
@@ -1706,7 +1710,7 @@ function renderAlertState(){
    '<div class="alrrow"><button type="button" class="altbtn" onclick="sendTestAlert(this)"'+(PUSH.busy?" disabled":"")+'>'+L("Send a test","Pošalji probno obaveštenje")+'</button>'+
    '<button type="button" class="altbtn" onclick="turnOffAlerts()"'+(PUSH.busy?" disabled":"")+'>'+L("Turn off","Isključi")+'</button></div>';
  }else{
-  h='<button type="button" class="navbtn instbig" id="alrGo" onclick="turnOnAlerts()"'+(PUSH.busy?" disabled":"")+'><span aria-hidden="true">🔔</span> '+L("Turn on alerts","Uključi obaveštenja")+'</button>'+
+  h='<button type="button" class="navbtn instbig" id="alrGo" onclick="turnOnAlerts()"'+(PUSH.busy?" disabled":"")+'>'+ic("bell")+' '+L("Turn on alerts","Uključi obaveštenja")+'</button>'+
    '<p class="instnote">'+L("Your phone asks once to allow notifications. Tick your teams below first, or anytime later.","Telefon će jednom tražiti dozvolu za obaveštenja. Ekipe ispod možete izabrati sada ili bilo kada kasnije.")+'</p>';
  }
  h+='<p class="alrmsg'+(PUSH.tone?" "+PUSH.tone:"")+'" id="alrMsg" role="status" aria-live="polite">'+esc(PUSH.msg)+'</p>';
@@ -1924,7 +1928,7 @@ function chip(c){
  const k=baseLoc(c);
  if(!k)return '<span class="chip plain">'+c+'</span>';
  const L=LOCS[k];
- return '<button class="chip" title="'+L.name+' — '+L.door+'" onclick="nav(\''+k+'\')">📍 '+c+'</button>';
+ return '<button class="chip" title="'+L.name+' — '+L.door+'" onclick="nav(\''+k+'\')">'+ic("pin")+' '+c+'</button>';
 }
 
 /* ================= DIVISIONS ================= */
@@ -2079,12 +2083,16 @@ function loadSnapshot(){
   applyData(x[0],x[1],true);return true;
  }).catch(function(){return false;});
 }
-function syncNow(){
+var TEAMSCSV={text:"",at:0};
+function syncNow(auto){
  if(SYNCSTATE.busy||!window.fetch)return;
  SYNCSTATE.busy=true;SYNCSTATE.savedAt=null;
  document.querySelectorAll(".syncline").forEach(function(e){e.textContent=L("Checking the live SNF sheet…","Proveravamo zvaničnu SNF evidenciju rezultata…");e.className="syncline";});
- Promise.all([fetchTab("Games"),fetchTab("Teams")]).then(function(x){
+ /* the team list hardly changes: the once-a-minute refresh reads it every 10 minutes, everything else reads it fresh */
+ var keep=auto===true&&TEAMSCSV.text&&Date.now()-TEAMSCSV.at<600000;
+ Promise.all([fetchTab("Games"),keep?TEAMSCSV.text:fetchTab("Teams")]).then(function(x){
   SYNCSTATE.busy=false;
+  if(!keep&&!SYNCSTATE.savedAt){TEAMSCSV.text=x[1];TEAMSCSV.at=Date.now();}
   /* a missing header (renamed or deleted column) would blank every score:
      keep what is on screen and list it on ?check instead */
   var probe=SNFEngine.build(x[0],x[1]);
@@ -2096,6 +2104,13 @@ function syncNow(){
   SYNCSTATE.busy=false;SYNCSTATE.fail=true;
   [renderSyncStatus,renderGames,renderCheck].forEach(function(f){try{f();}catch(e){}});
  });
+}
+/* the once-a-minute refresh. Only while someone is looking: a phone in a pocket or a tab left
+   open costs nothing, and coming back to it reads the scores at once. */
+var lastAuto=0;
+function autoSync(){
+ if(document.hidden||Date.now()-lastAuto<SYNC_EVERY-2000)return;
+ lastAuto=Date.now();syncNow(true);
 }
 function clockText(d){return d.toLocaleTimeString([],isSr()?{hour:"2-digit",minute:"2-digit",hour12:false}:{hour:"numeric",minute:"2-digit"});}
 /* top-of-page notice, only when the scores on screen may be old */
@@ -2355,7 +2370,7 @@ function renderLocs(){
  document.getElementById("locList").innerHTML=LOC_ORDER.map(function(k){
   const Lc=LOCS[k];
   return '<div class="card loc"><div class="top"><span class="lcode">'+Lc.code+'</span>'+
-   '<div><b>'+Lc.name+'</b><div class="addr">'+Lc.addr+'</div><span class="door">🚪 '+Lc.door+'</span></div></div>'+
+   '<div><b>'+Lc.name+'</b><div class="addr">'+Lc.addr+'</div><span class="door">'+L("Entrance: ","Ulaz: ")+Lc.door+'</span></div></div>'+
    (Lc.note?'<div class="lnote">⚠️ '+prose(Lc.note)+'</div>':"")+
    '<div class="btnrow"><button class="navbtn" onclick="nav(\''+k+'\')">'+L("Navigate","Navigacija")+'</button>'+
    (Lc.alt?'<button class="altbtn" onclick="nav(\''+Lc.alt+'\')">'+L("GPS backup → ","GPS rezerva → ")+Lc.alt+'</button>':"")+'</div></div>';
@@ -2589,7 +2604,7 @@ function syncSideTog(){
  var st=document.getElementById("sideTog");if(st)st.style.display=show?"":"none";
  if(!show){curSide="champ";document.querySelectorAll("#sideTog button").forEach(function(b,i){b.classList.toggle("on",i===0);});}
 }
-function navBtn(court){var k=LOCS[court]?court:baseLoc(court);return k?'<button class="chip" onclick="nav(\''+k+'\')">📍 '+L("Navigate","Navigacija")+'</button>':'';}
+function navBtn(court){var k=LOCS[court]?court:baseLoc(court);return k?'<button class="chip" onclick="nav(\''+k+'\')">'+ic("pin")+' '+L("Navigate","Navigacija")+'</button>':'';}
 function renderFinals(){
  var fl=document.getElementById("finalsList");if(!fl)return;
  /* championship games grouped by court, each court in time order */
@@ -2756,7 +2771,7 @@ I18N.skip={en:"Skip to content",sr:"Preskoči na sadržaj"};
  var LANGNAME={"en":["English","en"],"sr-Latn":["Srpski (latinica)","sr-Latn"],"sr-Cyrl":["Српски (ћирилица)","sr-Cyrl"]};
  function once(){
   var nav=document.querySelector(".tabs .wrap");
-  if(nav){nav.setAttribute("role","tablist");nav.setAttribute("aria-label","Sections");}
+  if(nav){nav.setAttribute("role","tablist");nav.setAttribute("aria-label",L("Sections","Odeljci"));}
   document.querySelectorAll(".tabs button").forEach(function(b){
    var m=(b.getAttribute("onclick")||"").match(/showTab\('([^']+)'/);if(!m)return;
    b.setAttribute("role","tab");b.id="tabbtn-"+m[1];b.setAttribute("aria-controls","tab-"+m[1]);
@@ -3039,7 +3054,10 @@ if(window.fetch){
  /* refresh every minute only while the tournament is on; outside those dates
     one sync per page load (plus the Refresh button) is enough */
  var now=Date.now();
- if(now>=Date.parse(TOURNEY_START)&&now<Date.parse(TOURNEY_END))setInterval(syncNow,SYNC_EVERY);
+ if(now>=Date.parse(TOURNEY_START)&&now<Date.parse(TOURNEY_END)){
+  lastAuto=now;setInterval(autoSync,SYNC_EVERY);
+  document.addEventListener("visibilitychange",autoSync);
+ }
 }
 
 /* ================= OFFLINE SUPPORT =================
