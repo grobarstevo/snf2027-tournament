@@ -540,15 +540,18 @@ html.standalone .appinst{display:none}
    icons, next-game card, team list, all-games list, phone tab bar */
 .ni{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabs button .ni{width:17px;height:17px}
+main.wrap{padding-top:18px;padding-bottom:8px}
+/* picker + team card read as one card */
+.teampick{border-left:5px solid var(--red);border-bottom:0;border-radius:6px 6px 0 0;margin:0;padding:13px 14px 4px}
 .pickhint{flex:1 0 100%;margin:0;font-size:12.5px;color:var(--mut)}
 .pstrip{background:#fdf0c4;border:1px solid #ecd58a;color:#5c4708;border-radius:4px;font-size:12.5px;font-weight:700;padding:7px 10px;margin:0 0 10px}
 .netwarn{background:var(--loss-bg);border:1px solid #efc3c6;color:#8d1f26;border-radius:4px;font-size:13px;font-weight:700;padding:9px 11px;margin:0 0 12px}
 .netwarn[hidden],.pstrip[hidden]{display:none}
 /* team header + next game */
-.thead{border-left:5px solid var(--red);padding:14px}
+.thead{border-left:5px solid var(--red);border-top:0;border-radius:0 0 6px 6px;padding:8px 14px 14px}
 .thtop{display:flex;align-items:center;gap:8px}
-.thead h3{font-family:var(--disp);font-size:24px;font-weight:600;line-height:1.1;margin:0;text-transform:uppercase;letter-spacing:.01em;flex:1;min-width:0}
-.thead .coach{font-size:13px;color:var(--mut);font-weight:600;margin:4px 0 0}
+.thead .coach{flex:1;min-width:0;font-size:13px;line-height:1.4;color:var(--mut);font-weight:600;margin:0}
+.thead .coach b{display:block;color:var(--ink);font-size:14.5px;font-weight:800}
 .icobtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;min-width:40px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:4px;padding:0 10px;font:700 12.5px/1 Inter,sans-serif;cursor:pointer;flex:0 0 auto}
 .icobtn.on{background:var(--win-bg);border-color:#b9dcc6;color:var(--win)}
 .thead .chips{margin:10px 0 0;padding-bottom:2px}
@@ -636,8 +639,14 @@ body.inner .hero,body.inner .ticker{display:none}
  .morebtn{position:fixed;right:0;bottom:env(safe-area-inset-bottom,0px);z-index:61;width:20%}
  .tabs button:focus-visible,.morebtn:focus-visible{outline-offset:-4px}
  .sharetoast{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
- .hero{padding:16px 0 14px}
- .title{font-size:clamp(34px,11.6vw,64px);margin-top:9px}
+ .brandbar .wrap{min-height:58px}
+ .brandbar img{width:44px;height:44px}
+ .bname{font-size:16px;white-space:nowrap}
+ .hero{padding:15px 0 14px}
+ .hero .eyebrow{display:none}
+ .title{font-size:clamp(30px,10.7vw,64px);margin-top:0;white-space:nowrap}
+ .practice{font-size:11.5px;padding:4px 8px}
+ .herobtns{gap:12px}
  .title br{display:none}
  .title .n{margin-left:.22em}
  .hdate{margin-top:8px;font-size:18px}
@@ -649,6 +658,7 @@ body.inner .hero,body.inner .ticker{display:none}
  .cdlab{font-size:10px;letter-spacing:.06em;margin-top:5px}
  .ticker .wrap{min-height:34px}
 }
+@media(max-width:480px){.brandbar .bdate{display:none}.cta{padding:12px 14px;gap:10px}}
 @media(max-width:350px){.tabs button,.tabs button.on,.morebtn{font-size:10.5px}.nxt{font-size:21px;min-width:76px}.icobtn .lbl{display:none}}
 @media print{.hero video,.ticker,.tabs,.topstrip,.flag{display:none}.hero{background:none;color:#000}}
 </style>
@@ -2420,10 +2430,9 @@ function renderTeamView(club){
  var rows=TDIV?every.filter(function(r){return r.id===TDIV;}):every,w=0,l=0;
  rows.forEach(function(r){if(r.win===true)w++;else if(r.win===false)l++;});
  var nd=TDIV?1:divs.length,on=clubAlertsOn();
- var sig='<div class="card thead"><div class="thtop"><h3>'+esc(club)+'</h3>'+
+ var sig='<div class="card thead"><h3 class="sr-only">'+esc(club)+'</h3><div class="thtop"><div class="coach"><b>'+w+'–'+l+' '+L("record","skor")+'</b>'+rows.length+' '+plural(rows.length,"game","games","utakmica","utakmice","utakmica")+(TDIV?'':' · '+nd+' '+plural(nd,"division","divisions","kategorija","kategorije","kategorija"))+'</div>'+
   '<button type="button" class="icobtn'+(on?' on':'')+'" onclick="alertsForTeam()">'+ic("bell")+'<span class="lbl">'+(on?L("Alerts on","Uključeno"):L("Get alerts","Obaveštenja"))+'</span></button>'+
   '<button type="button" class="icobtn" onclick="shareTeam()" aria-label="'+esc(L("Share this team's schedule","Podelite raspored ove ekipe"))+'">'+ic("share")+'</button></div>'+
-  '<div class="coach">'+rows.length+' '+plural(rows.length,"game","games","utakmica","utakmice","utakmica")+' · '+w+'–'+l+' '+L("record","skor")+(TDIV?'':' · '+nd+' '+plural(nd,"division","divisions","kategorija","kategorije","kategorija"))+'</div>'+
   (divs.length>1?'<div class="chips" id="tdivChips" role="group" aria-label="'+esc(L("Division","Kategorija"))+'"><button class="'+(TDIV?"":"on")+'" onclick="setTDiv(\'\')">'+L("All","Sve")+'</button>'+divs.map(function(x){return '<button class="'+(x[0]===TDIV?"on":"")+'" onclick="setTDiv(\''+x[0]+'\')">'+x[1]+'</button>';}).join("")+'</div>':'')+
   nextHtml(rows)+
   (gymHint()?'<div class="hintline" style="margin:8px 0 0">'+gymHint().trim()+'</div>':'')+'</div>';

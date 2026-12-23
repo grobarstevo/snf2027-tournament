@@ -39,7 +39,7 @@ const settle = () => new Promise(r => setTimeout(r, 30));
   /* before the first game */
   {
     const { $ } = boot({ at: "?rehearse=2027-06-10T20:00" });
-    ok(/First games/.test(txt($("teamHead"))) && /8:00 AM/.test(txt($("teamHead"))) && /\d+ games · 0–0/.test(txt($("teamHead"))), "the night before: the first games, no results: " + txt($("teamHead")).slice(0, 160));
+    ok(/First games/.test(txt($("teamHead"))) && /8:00 AM/.test(txt($("teamHead"))) && /0–0 record\s?\d+ games/.test(txt($("teamHead"))), "the night before: the first games, no results: " + txt($("teamHead")).slice(0, 160));
     ok(!/Results/.test(txt($("teamView"))), "no Results fold before anything is played");
   }
   /* Friday 9:35 AM: next at 10:00 */
