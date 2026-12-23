@@ -1,11 +1,12 @@
 <!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Phone preview</title>
-<style>body{margin:0;background:#8b93a0;display:flex;gap:16px;padding:12px}iframe{width:390px;height:844px;border:0;border-radius:14px;background:#fff;flex:0 0 auto}</style>
+<style>body{margin:0;background:#8b93a0;display:flex;gap:16px;padding:10px 12px;font:700 17px/1 Inter,system-ui,sans-serif;color:#fff;align-items:flex-start}p{margin:4px 2px 11px}iframe{width:390px;height:844px;border:0;border-radius:14px;background:#fff;flex:0 0 auto}</style>
 <body><script>
 /* test copy only: the guide at real phone width, side by side. Removed before release.
    ?f=l:en,tab:sched,y:300&f=... one f per phone */
 setTimeout(function(){new URLSearchParams(location.search).getAll("f").forEach(function(d){
  var q={};d.split(",").forEach(function(p){var i=p.indexOf(":");q[p.slice(0,i)]=p.slice(i+1);});
  var f=document.createElement("iframe");if(+q.w)f.style.width=+q.w+"px";if(+q.h)f.style.height=+q.h+"px";
+ if(q.b){f.src="https://deploy-preview-11--snf2027.netlify.app/";add();return;}
  f.src="/"+(q.r&&/^2027-06-\d\dT\d\d:\d\d$/.test(q.r)?"?rehearse="+q.r:"");
  f.onload=function(){var w=f.contentWindow,D=w.document;f.onload=null;setTimeout(function(){
   var st=D.createElement("style");st.textContent="html{scrollbar-width:none}";D.head.appendChild(st);
@@ -19,6 +20,7 @@ setTimeout(function(){new URLSearchParams(location.search).getAll("f").forEach(f
   if(q.open==="more")w.openMore();if(q.open==="alerts")w.openAlerts();if(q.open==="install")w.openInstall();
   setTimeout(function(){w.scrollTo(0,+q.y||0);var b=D.querySelector(".bwrap");if(b)b.scrollLeft=+q.x||0;},300);
  },2500);};
- document.body.appendChild(f);
+ add();
+ function add(){var d=document.createElement("div");if(q.t){var c=document.createElement("p");c.textContent=q.t.replace(/_/g," ");d.appendChild(c);}d.appendChild(f);document.body.appendChild(d);}
 });},4000);
 </script>

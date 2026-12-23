@@ -2020,7 +2020,7 @@ function stageLabel(g){
 const DAYNAME={THU:["Thursday","Četvrtak"],FRI:["Friday","Petak"],SAT:["Saturday","Subota"],SUN:["Sunday","Nedelja"]};
 function dayName(d){var n=DAYNAME[d];return n?L(n[0],n[1]):d;}
 function divNote(d){
- var n=d.pool&&!finalGame(d,"championship")?L("This division has no bracket: every team plays its scheduled games.","Ova kategorija nema šemu: svaka ekipa igra svoje zakazane utakmice."):d.pool?L("Round robin: the standings decide who plays in the championship game.","Svako sa svakim: tabela odlučuje ko igra utakmicu za titulu.")
+ var n=d.pool&&!finalGame(d,"championship")?L("This division has no bracket: every team plays its scheduled games.","Ova kategorija nema šemu: svaka ekipa igra svoje zakazane utakmice."):d.pool?L("Pool play: the standings decide who plays in the championship game.","Igra se u grupi: tabela odlučuje ko igra utakmicu za titulu.")
             :L("Win and you advance. Lose your opening game and you move to the consolation side, which has its own final.","Pobednik ide dalje. Ekipa koja izgubi prvu utakmicu prelazi u utešnu granu, koja ima svoje finale.");
  return '<div class="divnote"><b>'+d.teams+' '+plural(d.teams,"team","teams","ekipa","ekipe","ekipa")+' · '+d.games.length+' '+plural(d.games.length,"game","games","utakmica","utakmice","utakmica")+'.</b> '+n+'</div>';
 }
@@ -2101,6 +2101,7 @@ function clockText(d){return d.toLocaleTimeString([],isSr()?{hour:"2-digit",minu
 /* top-of-page notice, only when the scores on screen may be old */
 function renderNetWarn(){
  var el=document.getElementById("netWarn");if(!el)return;
+ if(REHEARSE&&!PRACTICE){el.hidden=false;el.textContent=L("Rehearsal view, not live: ","Proba, nije uživo: ")+new Date(nowMs()).toLocaleString(isSr()?"sr-Latn":"en-US",{timeZone:"America/Chicago",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"});return;}
  var off=typeof navigator!=="undefined"&&navigator.onLine===false,bad=off||SYNCSTATE.fail||SYNCSTATE.stale,at=SYNCSTATE.when;
  var sameDay=at&&at.toDateString()===new Date().toDateString();
  el.hidden=!bad;
@@ -2241,7 +2242,7 @@ function renderBracket(d){
   :byRound(pick(function(g){return g.stage==="consolation"||g.stage==="consolation-final";}),L("Consolation final","Utešno finale"));
  if(tree)cols=tree;
  else if(d.pool){
-  if(side==="consol"){document.getElementById("games").innerHTML=html+'<div class="card note">'+L("This is a round-robin division — there’s no consolation bracket. The standings and the championship game live under <b>Championship</b>.","Ova kategorija igra po sistemu svako sa svakim — nema utešne grane. Tabela i utakmica za titulu nalaze se pod <b>Za titulu</b>.")+'</div>';return;}
+  if(side==="consol"){document.getElementById("games").innerHTML=html+'<div class="card note">'+L("This division plays in a pool, so there’s no consolation bracket. The standings and the championship game live under <b>Championship</b>.","Ova kategorija igra u grupi, pa nema utešne grane. Tabela i utakmica za titulu nalaze se pod <b>Za titulu</b>.")+'</div>';return;}
   html+=standings(d);
   byDay(pick(function(g){return g.stage==="pool";}),"");
   const fin=pick(function(g){return g.stage==="championship";});
@@ -2455,7 +2456,7 @@ function nextHtml(rows){
 function renderTeamView(club){
  var el=document.getElementById("teamView"),hd=document.getElementById("teamHead"),ph=document.getElementById("pickHint");if(!el||!hd)return;
  if(!DIVS.length){hd.innerHTML="";el.innerHTML=noData();return;}
- if(ph){ph.hidden=hasFollow()||club!=="HRSOC Chicago";ph.textContent=L("Showing the host team. Pick yours and this phone remembers it.","Prikazana je ekipa domaćina. Izaberite svoju i telefon će je zapamtiti.");}
+ if(ph){ph.hidden=hasFollow()||club!=="HRSOC Chicago";ph.textContent=L("Showing the host team. Pick yours and the app remembers it.","Prikazana je ekipa domaćina. Izaberite svoju i aplikacija će je zapamtiti.");}
  var every=clubGames(club),divs=[];
  every.forEach(function(r){if(!divs.some(function(x){return x[0]===r.id;}))divs.push([r.id,r.dv]);});
  var order={};DIVS.forEach(function(d,i){order[d.id]=i;});divs.sort(function(a,b){return order[a[0]]-order[b[0]];});

@@ -95,7 +95,7 @@ const settle = () => new Promise(r => setTimeout(r, 30));
     const heads = [...document.querySelectorAll("#games .bcol")].map(c => c.querySelector(".bh").textContent + " " + c.querySelectorAll(".bx").length);
     ok(heads.join() === "Round of 16 1,Quarterfinals 4,Semifinals 2,Championship 1", "rounds counted back from the final: " + heads.join());
     run('setDiv(slug("Women"))');
-    ok(/Round robin/.test(txt(document.getElementById("games"))) && /Standings/.test(txt(document.getElementById("games"))) && !/consolation side/.test(txt(document.getElementById("games"))), "round-robin divisions show standings, not the knockout note");
+    ok(/Pool play/.test(txt(document.getElementById("games"))) && /Standings/.test(txt(document.getElementById("games"))) && !/consolation side/.test(txt(document.getElementById("games"))), "round-robin divisions show standings, not the knockout note");
     run('setDiv(slug("Wee Wee"))');
     ok(/no bracket/.test(txt(document.getElementById("games"))) && !/championship game/.test(txt(document.getElementById("games"))), "Wee Wee: no standings or final promised");
     run('setDiv(slug("40 & Over"))');

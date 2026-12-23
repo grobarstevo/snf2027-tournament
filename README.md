@@ -14,8 +14,8 @@ The site for the 87th SNF basketball tournament, hosted by HRSOC at Holy Resurre
 | `sw.js` | Offline support (service worker). |
 | `site.webmanifest`, icons, `social-card.jpg` | Home-screen install and link previews. The icons are the SNF Chicago 2027 logo from snfchicago.com, as a full circle with navy (not white) around it on iPhone and Android home screens. |
 | `media/` | From snfchicago.com: the hero video (`hero.mp4`, re-encoded to 1.5 MB, no sound), its still photo, and the logo. |
-| `fonts/` | Oswald, the heading font (works in Cyrillic and offline). |
-| `tests/` | Seven test files (below). |
+| `fonts/` | Oswald for headings and Inter for text, both in Latin and Cyrillic, served from here so they work offline and never hold up the page. |
+| `tests/` | Eight test files (below). |
 | `netlify/functions/`, `netlify/push-lib/` | Score alerts: the sheet watcher, the push API and the background sender (below). |
 | `announce.html` | Organizer page for sending announcements (not linked from the site). |
 | `package.json` | The two libraries the score-alert functions use, and `npm test`. |
@@ -27,12 +27,21 @@ The site follows the official tournament site, [snfchicago.com](https://snfchica
 - **Countdown:** to `COUNTDOWN_AT` (midnight June 10, 2027, Chicago time, the same moment snfchicago.com counts to). June 10–13 it turns into "SNF 2027 is on · Day N of 4" with a button to live scores; after `EVENT_END` it says thank you.
 - **Hero video:** muted and looping, it plays as soon as the page opens and keeps playing until someone taps Pause. If a phone blocks autoplay (iPhone Low Power Mode), it starts on the first tap. It rests while scrolled out of view, and the offline copy skips it (the still photo shows instead).
 
+## Getting around
+
+- **Phones** have a tab bar at the bottom: Home, Brackets, Finals, Gyms, More. More holds Picnic & Food, Shuttles, Rules, SNF Lodge History, Score alerts, Get the app and Share. Wider screens show all seven tabs in a row under the poster. Only Home shows the poster.
+- **Home** opens on the picked team: what's on now, the next start time with a countdown, one chip per division (for one child's games out of a big club), then the games by day. Times are worked out in Chicago time from `COUNTDOWN_AT` (day 1) and the sheet's Day and Time columns, so a date change needs only that one line.
+- **Brackets:** All games lists every division by start time, with days and a search for a team or court. While the tournament is on it is the first thing Brackets shows, on today's date. A single division shows its bracket by round, with lines from game to game (red follows the picked team's wins), or its schedule. Divisions where no game leads to another are pools and show standings.
+- **Addresses:** every tab has its own (`/#brackets`, `/#finals`, `/#gyms`, `/#picnic`, `/#shuttles`, `/#rules`), and the phone's Back button goes back to Home. `/?team=Hamilton%20Eagles` opens on a team; the share button on the team card makes that link.
+- **Language:** a phone set to Serbian opens in Serbian the first time. After that the person's choice wins.
+- **Dress rehearsal:** `/?rehearse=2027-06-11T13:00` shows the guide as it would look at that Chicago time, with later results hidden. Nothing is changed in the sheet.
+
 ## How the site gets its data
 
 1. The page shows the saved copy in `data/` straight away.
 2. It then reads the Games and Teams tabs through `/gs/` and swaps in the live data. The status line at the very bottom of the page says which one you're looking at, with a Refresh scores button next to it.
 3. Between `TOURNEY_START` and `TOURNEY_END` it checks again every minute. Outside those dates it checks once when the page opens; the Refresh button checks on demand.
-4. If the sheet can't be reached, the page keeps what it has and says so.
+4. If the sheet can't be reached, the page keeps what it has and says so at the top, with the time the scores were saved. On Wi-Fi that hangs, `sw.js` waits 6 seconds for the scores (4 for the page) and then uses the saved copy, marked so it is never called live.
 
 For step 2 to work, the sheet must be shared as **Anyone with the link: Viewer**.
 
@@ -63,14 +72,14 @@ Everything below is marked `TEMPLATE` in `index.html`.
 
 | What | Where | Now |
 |---|---|---|
-| Practice tag | `PRACTICE` in `index.html` | `true`: shows "Practice mode — 2026 games loaded for testing". Set to `false` when the real 2027 games are in. |
-| Dates | `TOURNEY_START`, `TOURNEY_END`, `COUNTDOWN_AT`, `EVENT_END` | June 10–13, 2027 (from snfchicago.com). |
+| Practice tag | `PRACTICE` in `index.html` | `true`: shows "Practice mode — 2026 games loaded for testing" on Home and a 2026 label on Brackets and Finals. Set to `false` when the real 2027 games are in. |
+| Dates | `TOURNEY_START`, `TOURNEY_END`, `COUNTDOWN_AT`, `EVENT_END` | June 10–13, 2027 (from snfchicago.com). The Friday and Saturday chip labels are `fri_full` and `sat_full` in `I18N`. |
 | The sheet | `SHEET_ID` in `index.html`, the ID in `_redirects`, and `SHEET_ID` in `netlify/push-lib/notify.mjs` | The test copy with 2026 games. All three must match. |
 | Gyms | `LOCS` and `LOC_ALIAS` | Only the Cathedral grounds. Each gym added turns its court chips into direction buttons, and the "tap a gym" hints appear by themselves. |
 | Hotels and shuttles | `ROUTES`, `HOTEL_CITY` | Empty; the tab links to snfchicago.com/lodging until routes are set. |
 | Picnic and food, rules | `I18N` keys `soc_soon`, `rules_note` | Placeholders; the Picnic tab links to snfchicago.com/weekend-schedule. |
 | Saved copy | `data/games.csv`, `data/teams.csv` | 2026 games. Replace with a CSV download of the 2027 Games and Teams tabs. |
-| Offline cache | `VER` in `sw.js` | `snf27-v17`. Bump it on every deploy so phones pick up the new version. |
+| Offline cache | `VER` in `sw.js` | `snf27-v18`. Bump it on every deploy so phones pick up the new version. |
 
 ## Tests
 
@@ -79,11 +88,12 @@ Run from the repo folder after `npm install`, all at once with `npm test`, or on
 ```
 node tests/test-engine.js     # 39 checks: the sheet engine against all 167 games of 2026
 node tests/test-site.js       # 199 checks: the 2027 page in all three languages, countdown, video (including reopening the app), look
-node tests/test-offline.js    # 30 checks: offline and the service worker
+node tests/test-offline.js    # 33 checks: offline and the service worker
 node tests/test-swipe.js      # 27 checks: swiping and arrow keys between tabs
 node tests/test-a11y.js       # 58 checks: accessibility and the 2026 audit fixes
 node tests/test-push.js       # 46 checks: score alerts on the server: what changed, who gets it, the wording in 3 languages
-node tests/test-alerts.js     # 53 checks: the Install button and the Score alerts sheet on Android, iPhone and other browsers
+node tests/test-alerts.js     # 54 checks: the Install button and the Score alerts sheet on Android, iPhone and other browsers
+node tests/test-gameday.js    # 61 checks: next game, on now, all games, search, rounds, tab addresses, team links, saved scores never called live
 ```
 
 Each prints `✅ N passed, 0 failed` and exits 0 when everything is right.
@@ -97,7 +107,7 @@ Each prints `✅ N passed, 0 failed` and exits 0 when everything is right.
 - **Teams:** an exact name from the Teams tab, or a nickname that points to exactly one team in that game's division.
 - **Winners:** the higher score, or A/B in Winner (no score) when there is no score.
 - **Advancing:** a blank team cell is filled from the game named in another row's Winner goes to / Loser goes to. A typed team that disagrees with the bracket is kept and reported.
-- **Bracket side:** win and you advance; lose your opening game and you go to the consolation side, which has its own final. A division with no links at all is a pool, shown with standings.
+- **Bracket side:** win and you advance; lose your opening game and you go to the consolation side, which has its own final. A division where no game leads to another is a pool, shown with standings.
 
 ## Weekly check of snfchicago.com
 
