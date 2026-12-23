@@ -180,6 +180,14 @@ const settle = () => new Promise(r => setTimeout(r, 30));
     ok(await tick("lastAuto=0;TEAMSCSV.at=Date.now()-700000;autoSync()") === "GT", "the team list is read again after 10 minutes");
     ok(await tick("syncNow()") === "GT", "the Refresh button always reads both");
   }
+  /* places in the reader's language, maps in English */
+  {
+    const a = boot({ lang: "sr-Cyrl" });
+    ok(/Саборни храм Васкрсења Христовог/.test(txt(a.$("locList"))) && /Улаз: Простор за пикник и сала/.test(txt(a.$("locList"))) && /Саборни храм/.test(txt(a.$("qsel"))) && !/Picnic|Enter/.test(txt(a.$("tab-gyms"))), "[sr-Cyrl] the grounds are named in Serbian on Gyms");
+    a.run("window.__GO=[];go=function(q){window.__GO.push(q);};qGo();");
+    ok(/Holy Resurrection.*5701 N Redwood/.test(a.run("window.__GO[0]")), "directions still go to the English address");
+    ok(txt(a.$("qsel").nextElementSibling) === "Крени", "the Go button is in Serbian");
+  }
   /* search engines */
   {
     const { document: d } = boot();

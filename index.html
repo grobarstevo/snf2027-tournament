@@ -168,6 +168,7 @@ h2.sec::before{content:"";display:block;width:28px;height:3px;background:var(--r
 /* ---------- chips / filters ---------- */
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+@media(min-width:720px){.chips{flex-wrap:wrap;overflow:visible}}   /* a mouse can't swipe: show every choice on a computer */
 .chips button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
 .chips button.on{background:var(--red);border-color:var(--red);color:#fff}
 .dayrow button.on{background:var(--navy);border-color:var(--navy)}
@@ -1869,9 +1870,14 @@ function shareToast(msg){
    court names in LOC_ALIAS ({"BOY":"BOYS"}). Courts with no entry show without directions. */
 const LOCS={
  GROUNDS:{code:"GROUNDS",name:"Holy Resurrection Serbian Orthodox Cathedral",addr:"5701 N Redwood Dr, Chicago, IL 60631",door:"Picnic Grounds & Hall",
+   nameSr:"Saborni hram Vaskrsenja Hristovog",doorSr:"Prostor za piknik i sala",
    maps:"Holy Resurrection Serbian Orthodox Cathedral, 5701 N Redwood Dr, Chicago, IL 60631"}
 };
 const LOC_ORDER=Object.keys(LOCS);
+/* a place's name and entrance in the reader's language; maps always get the English ones.
+   nameSr / doorSr are optional: a school gym keeps the name that is on its door. */
+function locName(l){return l.nameSr?L(l.name,l.nameSr):l.name;}
+function locDoor(l){return l.doorSr?L(l.door,l.doorSr):l.door;}
 const LOC_ALIAS={};
 
 function urlFor(app,q){
@@ -2275,7 +2281,7 @@ function renderBracket(d){
   if(!cols.length){document.getElementById("games").innerHTML=html+'<div class="card note">'+L("No consolation bracket is listed for this division.","Za ovu kategoriju nije navedena utešna grana.")+'</div>';return;}
  }
  cols=cols.filter(function(c){return c.items.length;});
- html+='<div class="hintline">'+L("Swipe sideways to follow the rounds. Open boxes fill in as results come in.","Prevucite bočno da pratite kola. Prazna polja se popunjavaju kako stižu rezultati.")+gymHint()+'</div>';
+ html+='<div class="hintline">'+L('<span class="swipehint">Swipe sideways to follow the rounds. </span>Open boxes fill in as results come in.','<span class="swipehint">Prevucite bočno da pratite kola. </span>Prazna polja se popunjavaju kako stižu rezultati.')+gymHint()+'</div>';
  const pos=bracketOrder(cols);
  html+='<div class="bwrap"><div class="bboard"><svg class="blines" aria-hidden="true"></svg>'+cols.map(function(c){
   return '<div class="bcol"><h3 class="bh">'+c.h+'</h3><div class="bcells">'+c.items.slice().sort(function(a,b){return pos?pos[a.id]-pos[b.id]:cmp(a,b);}).map(function(g){return bbox(d.id,g);}).join("")+'</div></div>';
@@ -2303,6 +2309,7 @@ function bracketOrder(cols){
 /* The lines between rounds, drawn from where the boxes really are. Red follows the picked team's wins. */
 function drawBracket(){
  var b=document.querySelector("#games .bboard"),sv=b&&b.querySelector(".blines");if(!sv||!b.offsetWidth)return;
+ var bw=b.parentNode,sh=document.querySelector("#games .swipehint");if(sh)sh.hidden=bw.scrollWidth<=bw.clientWidth+1;   /* the whole bracket fits, as on a computer */
  var o=b.getBoundingClientRect(),h="",hot="";
  b.querySelectorAll(".bx[data-next]").forEach(function(x){
   var y=document.getElementById("bx-"+x.getAttribute("data-next"));if(!y||!b.contains(y))return;
@@ -2370,15 +2377,15 @@ function renderLocs(){
  document.getElementById("locList").innerHTML=LOC_ORDER.map(function(k){
   const Lc=LOCS[k];
   return '<div class="card loc"><div class="top"><span class="lcode">'+Lc.code+'</span>'+
-   '<div><b>'+Lc.name+'</b><div class="addr">'+Lc.addr+'</div><span class="door">'+L("Entrance: ","Ulaz: ")+Lc.door+'</span></div></div>'+
+   '<div><b>'+locName(Lc)+'</b><div class="addr">'+Lc.addr+'</div><span class="door">'+L("Entrance: ","Ulaz: ")+locDoor(Lc)+'</span></div></div>'+
    (Lc.note?'<div class="lnote">⚠️ '+prose(Lc.note)+'</div>':"")+
    '<div class="btnrow"><button class="navbtn" onclick="nav(\''+k+'\')">'+L("Navigate","Navigacija")+'</button>'+
    (Lc.alt?'<button class="altbtn" onclick="nav(\''+Lc.alt+'\')">'+L("GPS backup → ","GPS rezerva → ")+Lc.alt+'</button>':"")+'</div></div>';
  }).join("");
  const sel=document.getElementById("qsel");
- sel.innerHTML=LOC_ORDER.map(function(k){return '<option value="'+k+'">'+LOCS[k].code+' — '+LOCS[k].name+'</option>';}).join("");
+ sel.innerHTML=LOC_ORDER.map(function(k){return '<option value="'+k+'">'+LOCS[k].code+' — '+locName(LOCS[k])+'</option>';}).join("");
 }
-function qHint(){const Lc=LOCS[document.getElementById("qsel").value];if(!Lc)return;document.getElementById("qhint").textContent=L("Enter at: ","Ulaz na: ")+Lc.door+" • "+Lc.addr;}
+function qHint(){const Lc=LOCS[document.getElementById("qsel").value];if(!Lc)return;document.getElementById("qhint").textContent=L("Enter at: ","Ulaz: ")+locDoor(Lc)+" • "+Lc.addr;}
 function qGo(){nav(document.getElementById("qsel").value);}
 
 /* ===== Home: follow a team ===== */
