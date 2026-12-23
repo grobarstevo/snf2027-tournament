@@ -404,7 +404,7 @@ html.noscroll,html.noscroll body{overflow:hidden}
 .instlater{display:block;width:calc(100% - 36px);margin:14px 18px 0;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:12px;font:700 14px/1 Inter,sans-serif;cursor:pointer}
 .getapp{margin-top:14px;color:#fff;border-color:rgba(255,255,255,.6)}
 html.standalone .getapp{display:none}
-.appcard{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-left:5px solid var(--red)}
+.appcard{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .apptxt{flex:1 1 230px;min-width:0}
 .apptxt b{display:block;font-size:15px;color:var(--ink);line-height:1.3}
 .apptxt span{display:block;font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.45}
@@ -566,8 +566,7 @@ main.wrap{padding-top:18px;padding-bottom:8px}
 .nxm small{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;font-weight:600;color:#cbd6e2;margin-top:4px}
 .nx .chip{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.38);color:#fff}
 .nx .chip.plain{background:transparent}
-.nxrec{font-family:var(--disp);font-weight:500;font-size:40px;line-height:1}
-.nxwins{margin:0;padding:0;list-style:none;font-size:13.5px;line-height:1.5}
+.nxwins{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.7}
 .nxwins b{font-weight:800}
 /* team list, grouped by day */
 .dayh{font-family:var(--disp);font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.02em;margin:0;padding:12px 0 6px;color:var(--ink)}
@@ -2170,7 +2169,7 @@ function renderDivChips(){
  el.innerHTML=(DIVS.length?'<button class="'+(curDiv==="all"?"on":"")+'" onclick="setDiv(\'all\')">'+L("All games","Sve utakmice")+'</button>':'')+DIVS.map(function(d){
   return '<button class="'+(d.id===curDiv?"on":"")+'" onclick="setDiv(\''+d.id+'\')">'+d.name+'</button>';
  }).join("");
- try{var on=el.querySelector(".on");if(on&&el.scrollWidth>el.clientWidth)el.scrollLeft=Math.max(0,on.offsetLeft-el.offsetLeft-60);}catch(e){}
+ try{var on=el.querySelector(".on");if(on&&el.scrollWidth>el.clientWidth){var a=on.getBoundingClientRect(),b=el.getBoundingClientRect(),sl=el.scrollLeft+a.left-b.left;el.scrollLeft=sl+a.width>b.width?sl-60:0;}}catch(e){}
 }
 function setDiv(id){curDiv=id;renderDivChips();syncSideTog();renderDayChips();renderGames();}
 /* one chip for each day that has games */
@@ -2423,13 +2422,14 @@ function nextHtml(rows){
   h+=block(same,first?(same.length>1?L("First games","Prve utakmice"):L("First game","Prva utakmica")):(same.length>1?L("Next games","Sledeće utakmice"):L("Next game","Sledeća utakmica")),untilText(s0));
  }
  if(h||!rows.length||rows.some(function(r){return r.st!=="done";}))return h;
- var won=[],fin=[],con=[],w=0,l=0;
- rows.forEach(function(r){if(r.win===true)w++;else if(r.win===false)l++;
+ var won=[],fin=[],con=[];
+ rows.forEach(function(r){
   if(r.g.stage==="championship")(r.win?won:fin).push(r.dv);
   else if(r.g.stage==="consolation-final"&&r.win)con.push(r.dv);});
  function line(em,lab,a){return a.length?'<li>'+em+' <b>'+lab+':</b> '+a.join(", ")+'</li>':'';}
- return '<div class="nx"><div class="nxk"><span>'+(PRACTICE&&!REHEARSE?L("How 2026 ended","Kako se završila 2026."):L("The weekend","Učinak na turniru"))+'</span></div><div class="nxg"><span class="nxrec">'+w+'–'+l+'</span><ul class="nxwins">'+
-  (line("🥇",L("Champions","Prvaci"),won)+line("🥈",L("Runners-up","Drugoplasirani"),fin)+line("🥉",L("Consolation winners","Pobednici utešnog turnira"),con)||'<li>'+L("wins and losses","pobede i porazi")+'</li>')+'</ul></div></div>';
+ if(!won.length&&!fin.length&&!con.length)return "";
+ return '<div class="nx"><div class="nxk"><span>'+(PRACTICE&&!REHEARSE?L("How 2026 ended","Kako se završila 2026."):L("The weekend","Učinak na turniru"))+'</span></div><ul class="nxwins">'+
+  (line("🥇",L("Champions","Prvaci"),won)+line("🥈",L("Runners-up","Drugoplasirani"),fin)+line("🥉",L("Consolation winners","Pobednici utešnog turnira"),con))+'</ul></div>';
 }
 function renderTeamView(club){
  var el=document.getElementById("teamView"),hd=document.getElementById("teamHead"),ph=document.getElementById("pickHint");if(!el||!hd)return;
