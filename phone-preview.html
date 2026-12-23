@@ -3,7 +3,7 @@
 <body><script>
 /* test copy only: the guide at real phone width, side by side. Removed before release. */
 var q=new URLSearchParams(location.search),W=+q.get("w")||390,H=+q.get("h")||844;
-(q.get("langs")||"en").split(",").forEach(function(l){
+setTimeout(function(){(q.get("langs")||"en").split(",").forEach(function(l){
  var f=document.createElement("iframe");f.style.width=W+"px";f.style.height=H+"px";
  var r=q.get("r");f.src="/"+(r&&/^2027-06-\d\dT\d\d:\d\d$/.test(r)?"?rehearse="+r:"");
  f.onload=function(){var w=f.contentWindow;f.onload=null;setTimeout(function(){
@@ -18,5 +18,5 @@ var q=new URLSearchParams(location.search),W=+q.get("w")||390,H=+q.get("h")||844
   setTimeout(function(){w.scrollTo(0,+q.get("y")||0);},300);
  },2500);};
  document.body.appendChild(f);
-});
+});},4000);
 </script>
