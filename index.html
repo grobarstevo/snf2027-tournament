@@ -448,7 +448,7 @@ html.standalone .appinst{display:none}
 .tag.moved{background:#fff3d6;border:1px solid #f0d28a;color:var(--gold-t)}
 /* ---------- bracket view ---------- */
 .viewrow button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.bwrap{overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.bwrap{overflow-x:auto;overflow-y:hidden;padding-bottom:8px;-webkit-overflow-scrolling:touch}
 .bboard{position:relative;display:flex;gap:30px;align-items:stretch;min-width:max-content;padding:2px 2px 4px}
 .bcol{display:flex;flex-direction:column;gap:8px;width:182px}
 .bcells{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
@@ -581,6 +581,10 @@ main.wrap{padding-top:18px;padding-bottom:8px}
 .res.l{background:var(--loss-bg);color:var(--loss)}
 .res.now{background:var(--red);color:#fff;font-family:Inter,sans-serif;font-size:11.5px;font-weight:800}
 .fintag{color:var(--gold-t);font-weight:800}
+.nx .fintag{color:#f3d98b}
+.game .agt{font-size:15px;padding-top:2px}
+.game .agt b{font-size:17px}
+.game .agt.w b{color:var(--win)}
 .tlist details summary,.older summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:12px 0;color:#2a3b52}
 /* all games, every division, by time */
 .findrow{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:0 11px;margin:2px 0 10px;color:var(--mut)}
@@ -607,7 +611,7 @@ main.wrap{padding-top:18px;padding-bottom:8px}
 .frow{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;align-items:center}
 .frow b.t{min-width:92px}
 .frow .flabel{font-weight:800;font-size:14px}
-.frow .fchamp{grid-column:2;align-items:center}
+.frow .fchamp{grid-column:2;align-items:center;font-size:14.5px}
 .nosc{font-size:12px;color:var(--mut)}
 /* more sheet */
 .morebox{background:#fff}
@@ -1996,7 +2000,8 @@ function rebuild(t){
  TOURN=t;DIVS.length=0;
  t.divisions.forEach(function(dv){
   var teams={};dv.games.forEach(function(g){if(g.a)teams[g.a]=1;if(g.b)teams[g.b]=1;});
-  DIVS.push({id:slug(dv.name),div:dv.name,name:dv.name,teams:Object.keys(teams).length,pool:!dv.hasBracket,games:dv.games.map(viewGame)});
+  DIVS.push({id:slug(dv.name),div:dv.name,name:dv.name,teams:Object.keys(teams).length,/* round robin: no game sends its winner or loser on to another game */
+   pool:!dv.hasBracket||!dv.games.some(function(g){return (g.wto&&g.wto.kind==="game")||(g.lto&&g.lto.kind==="game");}),games:dv.games.map(viewGame)});
  });
  /* Brackets opens on the followed club's division; while the tournament is on, on today's games in every division */
  if(curDiv!=="all"&&!DIVS.some(function(d){return d.id===curDiv;})){
@@ -2015,7 +2020,7 @@ function stageLabel(g){
 const DAYNAME={THU:["Thursday","Četvrtak"],FRI:["Friday","Petak"],SAT:["Saturday","Subota"],SUN:["Sunday","Nedelja"]};
 function dayName(d){var n=DAYNAME[d];return n?L(n[0],n[1]):d;}
 function divNote(d){
- var n=d.pool?L("Round robin: the standings decide who plays in the championship game.","Svako sa svakim: tabela odlučuje ko igra utakmicu za titulu.")
+ var n=d.pool&&!finalGame(d,"championship")?L("This division has no bracket: every team plays its scheduled games.","Ova kategorija nema šemu: svaka ekipa igra svoje zakazane utakmice."):d.pool?L("Round robin: the standings decide who plays in the championship game.","Svako sa svakim: tabela odlučuje ko igra utakmicu za titulu.")
             :L("Win and you advance. Lose your opening game and you move to the consolation side, which has its own final.","Pobednik ide dalje. Ekipa koja izgubi prvu utakmicu prelazi u utešnu granu, koja ima svoje finale.");
  return '<div class="divnote"><b>'+d.teams+' '+plural(d.teams,"team","teams","ekipa","ekipe","ekipa")+' · '+d.games.length+' '+plural(d.games.length,"game","games","utakmica","utakmice","utakmica")+'.</b> '+n+'</div>';
 }
@@ -2145,7 +2150,8 @@ function gameCard(divId,g0){
  }
  else{
   const wa=g.sa!=null?g.sa>g.sb:g.win==="a", wb=g.sb!=null?g.sb>g.sa:g.win==="b";
-  mid='<div class="match">'+sideHtml(g.a,g.sa,wa)+' <span class="vs">'+L("vs","protiv")+'</span> '+sideHtml(g.b,g.sb,wb)+'</div>';
+  const side=function(n,s,w){return '<div class="agt'+(w?' w':'')+'"><span>'+milTimes(n)+'</span>'+(s!=null?'<b>'+s+'</b>':'')+'</div>';};
+  mid='<div style="margin-top:7px">'+side(g.a,g.sa,wa)+side(g.b,g.sb,wb)+'</div>';
  }
  let meta="";
  if(g.moved)meta+='<span class="tag moved">⚠ '+L("UPDATED","AŽURIRANO")+'</span>';
@@ -2219,7 +2225,22 @@ function renderBracket(d){
    cols.push({h:(lead?lead+" · ":"")+dayName(dd),items:list.filter(function(g){return g.d===dd;})});
   });
  };
- if(d.pool){
+ /* one column per round, counted back from the final (null if a game doesn't lead there) */
+ const byRound=function(list,finalName){
+  const by={},depth={};list.forEach(function(g){by[g.id]=g;});
+  const dep=function(g,n){if(depth[g.id]!=null)return depth[g.id];if(n>12)return null;
+   if(!g.wto)return depth[g.id]=(g.stage==="championship"||g.stage==="consolation-final")?0:null;
+   const x=by[g.wto]?dep(by[g.wto],n+1):null;return depth[g.id]=x==null?null:x+1;};
+  if(!list.length||list.some(function(g){return dep(g,0)==null;}))return null;
+  const max=Math.max.apply(null,list.map(function(g){return depth[g.id];})),out=[];
+  const names=[finalName,L("Semifinals","Polufinale"),L("Quarterfinals","Četvrtfinale"),L("Round of 16","Osmina finala"),L("Round of 32","Šesnaestina finala")];
+  for(let i=max;i>=0;i--)out.push({h:names[i]||L("Opening round","Prvo kolo"),items:list.filter(function(g){return depth[g.id]===i;})});
+  return out;
+ };
+ const tree=d.pool?null:side==="champ"?byRound(pick(function(g){return ["opening","pool","winners","championship"].indexOf(g.stage)>=0;}),L("Championship","Finale"))
+  :byRound(pick(function(g){return g.stage==="consolation"||g.stage==="consolation-final";}),L("Consolation final","Utešno finale"));
+ if(tree)cols=tree;
+ else if(d.pool){
   if(side==="consol"){document.getElementById("games").innerHTML=html+'<div class="card note">'+L("This is a round-robin division — there’s no consolation bracket. The standings and the championship game live under <b>Championship</b>.","Ova kategorija igra po sistemu svako sa svakim — nema utešne grane. Tabela i utakmica za titulu nalaze se pod <b>Za titulu</b>.")+'</div>';return;}
   html+=standings(d);
   byDay(pick(function(g){return g.stage==="pool";}),"");
@@ -2274,7 +2295,7 @@ function drawBracket(){
   var m=x2-15,d="M"+x1.toFixed(1)+" "+y1.toFixed(1)+"H"+m.toFixed(1)+"V"+y2.toFixed(1)+"H"+x2.toFixed(1);
   if(x.getAttribute("data-hot"))hot+='<path class="hot" d="'+d+'"/>';else h+='<path d="'+d+'"/>';
  });
- sv.setAttribute("width",b.scrollWidth);sv.setAttribute("height",b.scrollHeight);sv.innerHTML=h+hot;
+ sv.setAttribute("width",b.offsetWidth);sv.setAttribute("height",b.offsetHeight);sv.innerHTML=h+hot;
 }
 window.addEventListener("resize",function(){try{drawBracket();}catch(e){}});
 try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){drawBracket();});}catch(e){}

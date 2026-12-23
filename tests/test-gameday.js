@@ -91,6 +91,14 @@ const settle = () => new Promise(r => setTimeout(r, 30));
       var by={};g.forEach(x=>by[x.id]=x);var kids={};g.forEach(x=>{if(by[x.wto])(kids[x.wto]=kids[x.wto]||[]).push(p[x.id]);});
       return g.some(x=>p[x.id]==null)||Object.keys(kids).some(k=>p[k]<Math.min.apply(null,kids[k])||p[k]>Math.max.apply(null,kids[k]));}).length`);
     ok(bad === 0, "every winner's game sits between the games that lead to it");
+    run('setDiv(slug("40 & Over"))');
+    const heads = [...document.querySelectorAll("#games .bcol")].map(c => c.querySelector(".bh").textContent + " " + c.querySelectorAll(".bx").length);
+    ok(heads.join() === "Round of 16 1,Quarterfinals 4,Semifinals 2,Championship 1", "rounds counted back from the final: " + heads.join());
+    run('setDiv(slug("Women"))');
+    ok(/Round robin/.test(txt(document.getElementById("games"))) && /Standings/.test(txt(document.getElementById("games"))) && !/consolation side/.test(txt(document.getElementById("games"))), "round-robin divisions show standings, not the knockout note");
+    run('setDiv(slug("Wee Wee"))');
+    ok(/no bracket/.test(txt(document.getElementById("games"))) && !/championship game/.test(txt(document.getElementById("games"))), "Wee Wee: no standings or final promised");
+    run('setDiv(slug("40 & Over"))');
     ok(document.querySelectorAll("#games .bx[data-next]").length > 0 && document.querySelector("#games .blines"), "boxes know where the winner goes, for the lines");
   }
   /* tab addresses and Back */
