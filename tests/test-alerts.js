@@ -72,7 +72,7 @@ const posts = (calls, a) => calls.filter(c => c[0] === "/api/push/" + a);
   ok(/addEventListener\('push'/.test(sw) && /showNotification/.test(sw), "service worker shows push alerts");
   ok(/addEventListener\('notificationclick'/.test(sw) && /openWindow/.test(sw), "tapping an alert opens the guide");
   ok(/url\.pathname\.indexOf\('\/api\/'\) === 0\) return/.test(sw), "service worker leaves /api/ alone");
-  ok(/const VER\s*=\s*'snf27-v17'/.test(sw), "service worker version bumped");
+  ok(/const VER\s*=\s*'snf27-v18'/.test(sw), "service worker version bumped");
   ok(/small bell in the address bar/.test(rd("index.html")) && /if\(!asked\)return;/.test(rd("index.html")), "a permission question that never comes doesn't leave the button stuck");
 
   /* 2. Home card: Install button + Score alerts */
@@ -80,7 +80,7 @@ const posts = (calls, a) => calls.filter(c => c[0] === "/api/push/" + a);
     const { document, run } = boot();
     const card = document.getElementById("appCard");
     ok(card && /Install the app/.test(txt(card)) && /Score alerts/.test(txt(card)), "Home shows Install the app and Score alerts");
-    ok(card.previousElementSibling && card.previousElementSibling.classList.contains("teampick"), "the card sits right under Follow a team");
+    ok(card.previousElementSibling && card.previousElementSibling.id === "teamHead" && card.nextElementSibling.id === "teamView", "the card sits between the team's next game and its list");
     /* Android/desktop: the browser's own prompt, in one tap */
     let prompted = 0;
     run("INST.evt={prompt:function(){window.__p=1;},userChoice:Promise.resolve({outcome:'accepted'})};");

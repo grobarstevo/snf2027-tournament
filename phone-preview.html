@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Phone preview</title>
+<style>body{margin:0;background:#8b93a0;display:flex;gap:16px;padding:12px}iframe{width:390px;height:844px;border:0;border-radius:14px;background:#fff;flex:0 0 auto}</style>
+<body><script>
+/* test copy only: the guide at real phone width, side by side. Removed before release. */
+var q=new URLSearchParams(location.search),W=+q.get("w")||390,H=+q.get("h")||844;
+(q.get("langs")||"en").split(",").forEach(function(l){
+ var f=document.createElement("iframe");f.style.width=W+"px";f.style.height=H+"px";
+ var r=q.get("r");f.src="/"+(r&&/^2027-06-\d\dT\d\d:\d\d$/.test(r)?"?rehearse="+r:"");
+ f.onload=function(){var w=f.contentWindow;f.onload=null;setTimeout(function(){
+  if(["en","sr-Latn","sr-Cyrl"].indexOf(l)>=0)w.setLang(l);
+  var t=q.get("team");if(t){w.document.getElementById("teamPick").value=t;w.onTeamPick();}
+  if(q.get("tdiv"))w.setTDiv(w.slug(q.get("tdiv")));
+  if(q.get("tab"))w.goTab(q.get("tab"));
+  if(q.get("div"))w.setDiv(q.get("div")==="all"?"all":w.slug(q.get("div")));
+  if(q.get("view"))w.setView(q.get("view"),w.document.querySelectorAll("#viewChips button")[q.get("view")==="sched"?0:1]);
+  if(q.get("side"))w.setSide(q.get("side"),w.document.querySelectorAll("#sideTog button")[1]);
+  if(q.get("open")==="more")w.openMore();if(q.get("open")==="alerts")w.openAlerts();if(q.get("open")==="install")w.openInstall();
+  setTimeout(function(){w.scrollTo(0,+q.get("y")||0);},300);
+ },2500);};
+ document.body.appendChild(f);
+});
+</script>

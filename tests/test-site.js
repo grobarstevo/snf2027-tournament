@@ -97,7 +97,7 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
 
     /* home: follow a team */
     ok(document.body.classList.contains("nogyms"), "gym-chip hints hidden on Brackets/Finals while no gyms are listed");
-    const tv = txt(document.getElementById("teamView"));
+    const tv = txt(document.getElementById("hrsocView"));
     ok(/HRSOC Chicago/.test(tv) && /35 /.test(tv) && /20–13/.test(tv), "[" + lang + "] HRSOC Chicago: 35 games, 20–13, as on the 2026 site");
   }
 
@@ -180,7 +180,7 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     const tv = txt(document.getElementById("teamView"));
     ok(!/saved schedule|official sheet/.test(tv) && !/gym chip/.test(tv), "team card: no source line, no gym-chip hint while no gyms are listed");
     run('LOCS.REC={name:"Test Rec Center",addr:"1 Test St, Chicago, IL",door:"Main door"};renderOurs();curView="bracket";curSide="champ";renderGames();');
-    ok(/Tap a gym chip/.test(txt(document.getElementById("teamView"))), "gym-chip hint appears once a gym is listed");
+    ok(/Tap a gym chip/.test(txt(document.getElementById("hrsocView"))), "gym-chip hint appears once a gym is listed");
     run("rerender()"); ok(!document.body.classList.contains("nogyms"), "gym-chip hints return once a gym is listed");
     ok(document.querySelectorAll('#teamView .chip[onclick*="REC"]').length > 0, "listed gym turns its court chips into direction buttons");
     ok(document.getElementById("practiceTag").hidden === false && /Practice mode/.test(txt(document.getElementById("practiceTag"))), "practice-mode tag shows while PRACTICE is on");
@@ -193,7 +193,7 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     ok(opts.includes("St. Elijah Merrillville") && opts.includes("HRSOC Chicago"), "picker uses the Club column");
     ok(document.getElementById("teamPick").value === "HRSOC Chicago", "HRSOC Chicago followed by default");
     run('document.getElementById("teamPick").value="Plum Serbs";onTeamPick();');
-    ok(run('localStorage.getItem("snfFollow")') === "Plum Serbs" && /Plum Serbs/.test(txt(document.getElementById("teamView"))), "switching team persists and redraws");
+    ok(run('localStorage.getItem("snfFollow")') === "Plum Serbs" && /Plum Serbs/.test(txt(document.getElementById("teamHead"))), "switching team persists and redraws");
   }
 
   /* 10. SNF Chicago look: countdown, hero video, footer, icons (from snfchicago.com) */
