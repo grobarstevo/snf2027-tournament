@@ -1,21 +1,23 @@
 <!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Phone preview</title>
 <style>body{margin:0;background:#8b93a0;display:flex;gap:16px;padding:12px}iframe{width:390px;height:844px;border:0;border-radius:14px;background:#fff;flex:0 0 auto}</style>
 <body><script>
-/* test copy only: the guide at real phone width, side by side. Removed before release. */
-var q=new URLSearchParams(location.search),W=+q.get("w")||390,H=+q.get("h")||844;
-setTimeout(function(){(q.get("langs")||"en").split(",").forEach(function(l){
- var f=document.createElement("iframe");f.style.width=W+"px";f.style.height=H+"px";
- var r=q.get("r");f.src="/"+(r&&/^2027-06-\d\dT\d\d:\d\d$/.test(r)?"?rehearse="+r:"");
- f.onload=function(){var w=f.contentWindow;f.onload=null;setTimeout(function(){
-  if(["en","sr-Latn","sr-Cyrl"].indexOf(l)>=0)w.setLang(l);
-  var t=q.get("team");if(t){w.document.getElementById("teamPick").value=t;w.onTeamPick();}
-  if(q.get("tdiv"))w.setTDiv(w.slug(q.get("tdiv")));
-  if(q.get("tab"))w.goTab(q.get("tab"));
-  if(q.get("div"))w.setDiv(q.get("div")==="all"?"all":w.slug(q.get("div")));
-  if(q.get("view"))w.setView(q.get("view"),w.document.querySelectorAll("#viewChips button")[q.get("view")==="sched"?0:1]);
-  if(q.get("side"))w.setSide(q.get("side"),w.document.querySelectorAll("#sideTog button")[1]);
-  if(q.get("open")==="more")w.openMore();if(q.get("open")==="alerts")w.openAlerts();if(q.get("open")==="install")w.openInstall();
-  setTimeout(function(){w.scrollTo(0,+q.get("y")||0);},300);
+/* test copy only: the guide at real phone width, side by side. Removed before release.
+   ?f=l:en,tab:sched,y:300&f=... one f per phone */
+setTimeout(function(){new URLSearchParams(location.search).getAll("f").forEach(function(d){
+ var q={};d.split(",").forEach(function(p){var i=p.indexOf(":");q[p.slice(0,i)]=p.slice(i+1);});
+ var f=document.createElement("iframe");if(+q.w)f.style.width=+q.w+"px";if(+q.h)f.style.height=+q.h+"px";
+ f.src="/"+(q.r&&/^2027-06-\d\dT\d\d:\d\d$/.test(q.r)?"?rehearse="+q.r:"");
+ f.onload=function(){var w=f.contentWindow,D=w.document;f.onload=null;setTimeout(function(){
+  var st=D.createElement("style");st.textContent="html{scrollbar-width:none}";D.head.appendChild(st);
+  if(["en","sr-Latn","sr-Cyrl"].indexOf(q.l)>=0)w.setLang(q.l);
+  if(q.team){D.getElementById("teamPick").value=q.team;w.onTeamPick();}
+  if(q.tdiv)w.setTDiv(w.slug(q.tdiv));
+  if(q.tab)w.goTab(q.tab);
+  if(q.div)w.setDiv(q.div==="all"?"all":w.slug(q.div));
+  if(q.view)w.setView(q.view,D.querySelectorAll("#viewChips button")[q.view==="sched"?0:1]);
+  if(q.side)w.setSide(q.side,D.querySelectorAll("#sideTog button")[1]);
+  if(q.open==="more")w.openMore();if(q.open==="alerts")w.openAlerts();if(q.open==="install")w.openInstall();
+  setTimeout(function(){w.scrollTo(0,+q.y||0);var b=D.querySelector(".bwrap");if(b)b.scrollLeft=+q.x||0;},300);
  },2500);};
  document.body.appendChild(f);
 });},4000);

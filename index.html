@@ -658,8 +658,20 @@ body.inner .hero,body.inner .ticker{display:none}
  .cdlab{font-size:10px;letter-spacing:.06em;margin-top:5px}
  .ticker .wrap{min-height:34px}
 }
-@media(max-width:480px){.brandbar .bdate{display:none}.cta{padding:12px 14px;gap:10px}}
-@media(max-width:350px){.tabs button,.tabs button.on,.morebtn{font-size:10.5px}.nxt{font-size:21px;min-width:76px}.icobtn .lbl{display:none}}
+@media(max-width:480px){
+ .brandbar .bdate{display:none}
+ .brandbar .wrap{gap:8px}
+ .brandbar img{width:40px;height:40px}
+ .bname{font-size:14.5px;letter-spacing:-.02em}
+ .langpick button{padding:4px 5px;gap:3px}
+ .sharebtn{margin-left:0}
+ .cta{padding:12px;gap:8px;font-size:13px}
+ .vidbtn{font-size:12.5px;gap:6px}
+ .herobtns{gap:10px}
+ .cdown.live .cta{display:none}
+ .ticker .wrap{letter-spacing:.09em;gap:9px}
+}
+@media(max-width:350px){.bname{display:none}.tabs button,.tabs button.on,.morebtn{font-size:10.5px}.nxt{font-size:21px;min-width:76px}.icobtn .lbl{display:none}}
 @media print{.hero video,.ticker,.tabs,.topstrip,.flag{display:none}.hero{background:none;color:#000}}
 </style>
 </head>
