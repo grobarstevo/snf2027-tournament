@@ -50,13 +50,25 @@ For step 2 to work, the sheet must be shared as **Anyone with the link: Viewer**
 
 **Install:** the Home tab has a card right under "Follow a team" with **Install the app** and **Score alerts**. On Android and desktop Chrome or Edge, Install opens the browser's own install prompt in one tap. On iPhone and iPad it opens the 3-tap guide (Share, Add to Home Screen, Add). Inside Instagram, Facebook and similar apps it explains how to open the real browser first. The button disappears once the app is installed. The footer's Get the app button and the `/install` QR code still work.
 
-**Score alerts:** people tick any teams in any division, plus what to get: final scores for their teams, schedule changes and next games, and organizer announcements. No account: choices stay on the phone and go to the server with the phone's push address. Android works in the browser. iPhone and iPad need the installed app (iOS 16.4 or newer), and the sheet sends people to install first.
+**Score alerts:** people tick any teams in any division, plus what to get (all on by default): a reminder 1 hour before each of their teams' games with the gym, address and court (tap it for directions), the final score, a moved game, every championship and consolation final in every division (for anyone who follows at least one team; finals that start at the same time come in one alert), ceremonies and gatherings with shuttle times, and organizer announcements. A followed team's game makes two alerts: the reminder and the final score. Nothing for scores in progress. No account: choices stay on the phone and go to the server with the phone's push address. Android works in the browser. iPhone and iPad need the installed app (iOS 16.4 or newer), and the sheet sends people to install first.
 
 How it works:
 - `push-watch` (scheduled, every minute) reads the Games and Teams tabs straight from Google, every minute between `TOURNEY_START` and `TOURNEY_END` and every 10 minutes the rest of the year. It compares the sheet with the last check (kept in Netlify Blobs) and finds new results, corrected scores, schedule changes and newly set games.
 - `push-send-background` sends each update only to phones that follow one of its teams, in the phone's language (English, Serbian Latin or Cyrillic). It removes phones that uninstalled.
 - A first check, a replaced schedule, or a huge batch of changes (for example pasting the real 2027 games) is taken as the new starting point without sending anything, so nobody gets 100 alerts at once.
-- `push-api` handles subscribing, the test alert, and the organizer actions.
+- Reminders come from the time, not from a change: each check looks for games and gatherings that start in 30 to 60 minutes and haven't been reminded yet. A moved game gets a new reminder that replaces the old one on the phone. They need three extra tabs (below). A game or gathering without a real date, time and place with its address gets no reminder; nothing is guessed. The organizer page lists what is missing.
+- Signing up stays honest (the same fix as the HRSOC app): when a phone's push service says an address is gone, the server forgets it and remembers that it's gone. Each time the app opens it asks the server about its address, makes a new one if it's gone, signs up again if the server forgot it, and shows "Alerts stopped reaching this phone" with a button when that fails, instead of a bell that says on. The service worker also moves a phone's teams when the browser changes the address by itself. The organizer page lists the signed-up devices (kind, language, number of teams, last check-in; no names).
+- `push-api` handles subscribing, the test alert, the sign-up check, and the organizer actions. `/api/push/dryrun` takes made-up games and a made-up time and returns the alerts that would go out, in every language, without sending or saving anything (for testing a preview).
+
+**Sheet tabs for reminders.** Add these tabs to the results sheet, with the header row exactly as shown. They can be filled in any time; the server reads them every 10 minutes, and no new deploy is needed.
+
+| Tab | Columns | Example row |
+|---|---|---|
+| Days | Day, Date | Fri, 6/11/2027 (one row for each Day used on the Games tab, plus Thu for gatherings) |
+| Places | Code, Name, Address, Entrance, Name (Serbian), Entrance (Serbian) | WHS, Washington High School, 1 Main St, Chicago, IL 60631, Door 8 |
+| Events | Date, Start, End, Event (English), Event (Serbian), Place, Details (English), Details (Serbian), Shuttle (English), Shuttle (Serbian) | 6/10/2027, 7:00 PM, 11:00 PM, Welcome party, Večer dobrodošlice, GROUNDS, … |
+
+The Places Code is the first word of the Games tab's Court column ("WHS 1" → WHS). The Cathedral grounds are built in as GROUNDS. The Places tab also adds the gyms to the Gyms page and turns their court chips into direction buttons. Serbian columns are optional; when one is blank, Serbian readers see the English text.
 - The push keys (VAPID) are made on first use and kept in Netlify Blobs; nothing to set up.
 
 **Organizer key (one-time):** announcements, the subscriber count and the manual sheet check need an environment variable `ANNOUNCE_KEY` in Netlify (Site configuration > Environment variables, scope Functions), then a redeploy. Pick a long passphrase and share it only with organizers. Then open `https://snf2027.netlify.app/announce.html`, enter the key, and send. Without the key, everything else (score alerts, test alerts) works.
@@ -76,11 +88,12 @@ Everything below is marked `TEMPLATE` in `index.html`.
 | Practice tag | `PRACTICE` in `index.html` | `true`: shows "Practice mode — 2026 games loaded for testing" on Home and a 2026 label on Brackets and Finals. Set to `false` when the real 2027 games are in. |
 | Dates | `TOURNEY_START`, `TOURNEY_END`, `COUNTDOWN_AT`, `EVENT_END` | June 10–13, 2027 (from snfchicago.com). The Friday and Saturday chip labels are `fri_full` and `sat_full` in `I18N`. |
 | The sheet | `SHEET_ID` in `index.html`, the ID in `_redirects`, and `SHEET_ID` in `netlify/push-lib/notify.mjs` | The test copy with 2026 games. All three must match. |
-| Gyms | `LOCS` and `LOC_ALIAS` | Only the Cathedral grounds. Each gym added turns its court chips into direction buttons, and the "tap a gym" hints appear by themselves. |
+| Gyms | The sheet's Places tab (or `LOCS` and `LOC_ALIAS`) | Only the Cathedral grounds. Each gym added turns its court chips into direction buttons, the "tap a gym" hints appear by themselves, and game reminders can name the gym. |
+| Reminders | The sheet's Days and Events tabs | Not there yet: no reminders until Days has the 2027 dates. |
 | Hotels and shuttles | `ROUTES`, `HOTEL_CITY` | Empty; the tab links to snfchicago.com/lodging until routes are set. |
 | Picnic and food, rules | `I18N` keys `soc_soon`, `rules_note` | Placeholders; the Picnic tab links to snfchicago.com/weekend-schedule. |
 | Saved copy | `data/games.csv`, `data/teams.csv` | 2026 games. Replace with a CSV download of the 2027 Games and Teams tabs. |
-| Offline cache | `VER` in `sw.js` | `snf27-v18`. Bump it on every deploy so phones pick up the new version. |
+| Offline cache | `VER` in `sw.js` | `snf27-v19`. Bump it on every deploy so phones pick up the new version. |
 
 ## Tests
 

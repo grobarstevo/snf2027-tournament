@@ -2,7 +2,11 @@
    SNF 2027 push notifications: storage and sending (Netlify Blobs + Web Push).
    ----------------------------------------------------------------------------
    Store "snf-push" (site-wide, persists across deploys):
-     subs/<sha256 of endpoint>  {sub, follows, topics, lang, created, updated}
+     subs/<sha256 of endpoint>  {sub, follows, topics, lang, dev, created, updated}
+     dead/<sha256 of endpoint>  a push address the phone's push service said is gone (404/410):
+                                never signed up again, so the app makes a fresh one
+     state/info                 the Days, Places and Events tabs (read every 10 minutes)
+     state/reminded             reminders already sent, so none goes out twice
      state/vapid                the VAPID key pair, made once on first use
      state/secret               a random secret the functions use to call each other
      state/last                 the last snapshot of the sheet (for diffs)
@@ -15,7 +19,7 @@
 import { getStore } from "@netlify/blobs";
 import * as webpush from "web-push";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
-import { SHEET_ID, buildTournament, snapshot, diff, messagesFor, testMessage } from "./notify.mjs";
+import { SHEET_ID, buildTournament, snapshot, diff, messagesFor, testMessage, parseInfo, dueReminders } from "./notify.mjs";
 
 export const SUBJECT = "https://snf2027.netlify.app";
 const STORE = "snf-push";
@@ -74,6 +78,15 @@ export async function allSubIds() {
   return blobs.map(b => b.key);
 }
 
+/* The push service says this address is gone: forget it, and remember that it is gone,
+   so a phone that sends it again is told to make a new one instead of looking signed up. */
+export async function markDead(id) {
+  const s = store();
+  await s.delete("subs/" + id);
+  await s.setJSON("dead/" + id, { at: Date.now() });
+}
+export async function isDead(id) { return !!(await store().get("dead/" + id)); }
+
 /* Send one batch of events to everyone who asked for them. */
 export async function fanOut(events) {
   const s = store(), keys = await vapidKeys(), ids = await allSubIds();
@@ -87,7 +100,7 @@ export async function fanOut(events) {
     for (const m of msgs) {
       const r = await sendOne(rec, m, keys);
       tally[r]++;
-      if (r === "gone") { await s.delete(key); break; }
+      if (r === "gone") { await markDead(key.slice(5)); break; }
     }
   });
   return tally;
@@ -131,6 +144,18 @@ async function fetchTab(tab) {
   return t;
 }
 
+/* The Days, Places and Events tabs change rarely: read them every 10 minutes and keep a copy.
+   A tab that isn't there yet just means no reminders for what it would describe. */
+async function readInfo(force) {
+  const s = store(), old = await s.get("state/info", { type: "json" });
+  if (!force && old && old.at && Date.now() - old.at < 10 * 60000) return old;
+  const get = tab => fetchTab(tab).catch(() => "");
+  const [d, p, e] = await Promise.all([get("Days"), get("Places"), get("Events")]);
+  const info = Object.assign(parseInfo(d, p, e), { at: Date.now() });
+  await s.setJSON("state/info", info);
+  return info;
+}
+
 /* Read the sheet, compare with the last check, queue notifications.
    opts.reset: take the sheet as it is now as the new starting point, send nothing. */
 export async function checkSheet(origin, opts) {
@@ -146,9 +171,21 @@ export async function checkSheet(origin, opts) {
     const prev = opts.reset ? null : await s.get("state/last", { type: "json" });
     const d = diff(prev, cur);
     await s.setJSON("state/last", cur);
-    result = { ok: true, games: tour.games.length, events: d.events.length, bulk: d.bulk || "", found: d.found || 0 };
-    if (d.events.length) {
-      const job = await queueJob(d.events, origin, "sheet");
+    /* reminders: games and gatherings starting in about an hour */
+    const info = await readInfo(!!opts.reset);
+    const sent = (await s.get("state/reminded", { type: "json" })) || {};
+    const r = dueReminders(cur, info, Date.now(), sent);
+    const events = d.events.concat(opts.reset ? [] : r.events);
+    if (r.events.length && !opts.reset) {
+      const keep = {}; Object.keys(sent).forEach(k => { if (Date.now() - sent[k] < 3 * 864e5) keep[k] = sent[k]; });
+      r.events.forEach(e => { keep[e.key] = Date.now(); });   /* marked before sending, so a retry can't send twice */
+      await s.setJSON("state/reminded", keep);
+    }
+    result = { ok: true, games: tour.games.length, events: events.length, reminders: opts.reset ? 0 : r.events.length,
+      bulk: d.bulk || "", found: d.found || 0, held: r.held.length, heldSample: r.held.slice(0, 5),
+      infoProblems: (info.problems || []).slice(0, 10), tabs: info.tabs };
+    if (events.length) {
+      const job = await queueJob(events, origin, "sheet");
       result.job = job;
     }
   } catch (e) {

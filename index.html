@@ -427,6 +427,7 @@ html.standalone .appinst{display:none}
 .alrrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .alrrow:empty{display:none}
 .alrmsg{font-size:13px;color:var(--mut);margin:10px 0 0;min-height:1.2em;line-height:1.4}
+.apptxt .appstop{color:var(--red-t);font-weight:600}
 .alrmsg.ok{color:var(--win)}
 .alrmsg.bad{color:var(--red-t)}
 .alr .navbtn[disabled],.alr .altbtn[disabled]{opacity:.55;cursor:default}
@@ -1565,14 +1566,24 @@ document.addEventListener("click",function(e){if(e.target&&e.target.id==="instPo
    only in the installed app (iOS 16.4+), so the sheet sends them to install first.
    A follow is "Division|Official team name", because one club can have teams
    in several divisions and the same name can appear in more than one. */
-var PUSH={busy:false,q:"",msg:"",tone:"",timer:null,ret:null,checked:false};
+/* pfail: the server doesn't have this phone (or its push address went dead) and signing up again failed.
+   stopped: alerts were on, and this phone no longer allows them. Either way the bell doesn't say "on". */
+var PUSH={busy:false,q:"",msg:"",tone:"",timer:null,ret:null,checked:false,pfail:false,stopped:false,retry:null};
+var PUSH_TOPICS=["remind","results","sched","finals","events","news"];
 function loadPushPrefs(){
- var d={follows:[],topics:{results:true,sched:true,news:true},on:false,ep:null,lang:null};
+ var d={follows:[],topics:{},on:false,ep:null,lang:null,sync:0};
+ PUSH_TOPICS.forEach(function(k){d.topics[k]=true;});
  try{var s=JSON.parse(localStorage.getItem("snfPush")||"null");
   if(s){if(Array.isArray(s.follows))d.follows=s.follows.filter(function(x){return typeof x==="string"&&x.indexOf("|")>0;}).slice(0,80);
-   if(s.topics)["results","sched","news"].forEach(function(k){d.topics[k]=s.topics[k]!==false;});
-   d.on=!!s.on;d.ep=typeof s.ep==="string"?s.ep:null;d.lang=s.lang||null;}}catch(e){}
+   if(s.topics)PUSH_TOPICS.forEach(function(k){d.topics[k]=s.topics[k]!==false;});
+   d.on=!!s.on;d.ep=typeof s.ep==="string"?s.ep:null;d.lang=s.lang||null;d.sync=+s.sync||0;}}catch(e){}
  return d;
+}
+/* a plain label for the organizers' list of signed-up devices */
+function pushDev(){
+ var p=instPlatform(),u=navigator.userAgent||"";
+ var base=/iphone|ipod/i.test(u)?"iPhone":p.indexOf("ios")===0?"iPad":p.indexOf("android")===0?"Android":/windows/i.test(u)?"Windows":/mac os/i.test(u)?"Mac":/linux/i.test(u)?"Linux":"Other";
+ return base+(isStandalone()?" app":"");
 }
 var PP=loadPushPrefs();
 function savePushLocal(){try{localStorage.setItem("snfPush",JSON.stringify(PP));}catch(e){}}
@@ -1598,11 +1609,21 @@ function pushSubscribe(reg){
   }).then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.publicKey)});});
  }).then(function(sub){return pushSend(sub);});
 }
-function pushSend(sub){
+function pushSend(sub,again){
  var j=sub.toJSON?sub.toJSON():sub;
- return pushPost("subscribe",{subscription:j,follows:PP.follows,topics:PP.topics,lang:LANG,oldEndpoint:(PP.ep&&PP.ep!==sub.endpoint)?PP.ep:undefined}).then(function(r){
+ return pushPost("subscribe",{subscription:j,follows:PP.follows,topics:PP.topics,lang:LANG,dev:pushDev(),oldEndpoint:(PP.ep&&PP.ep!==sub.endpoint)?PP.ep:undefined}).then(function(r){
+  /* the push service already said this address is gone: signing it up again would look fine and never ring.
+     Drop it and make a fresh one (once). */
+  if(r.status===410&&!again&&sub.unsubscribe)return sub.unsubscribe().catch(function(){}).then(swReady).then(function(reg){return freshSub(reg);}).then(function(s2){return pushSend(s2,true);});
   if(!r.ok)throw {net:1};
-  PP.on=true;PP.ep=sub.endpoint;PP.lang=LANG;savePushLocal();return sub;
+  PP.on=true;PP.ep=sub.endpoint;PP.lang=LANG;PP.sync=Date.now();savePushLocal();
+  PUSH.pfail=false;PUSH.stopped=false;return sub;
+ });
+}
+function freshSub(reg){
+ return fetch("/api/push/key",{cache:"no-store"}).then(function(r){return r.json();}).then(function(k){
+  if(!k||!k.publicKey)throw {net:1};
+  return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.publicKey)});
  });
 }
 function setAlertMsg(m,tone){PUSH.msg=m||"";PUSH.tone=tone||"";var el=document.getElementById("alrMsg");if(el){el.textContent=PUSH.msg;el.className="alrmsg"+(PUSH.tone?" "+PUSH.tone:"");}}
@@ -1633,11 +1654,26 @@ function turnOnAlerts(){
   else setAlertMsg(L("Couldn't turn on alerts. Check your connection and try again.","Uključivanje obaveštenja nije uspelo. Proverite vezu i pokušajte ponovo."),"bad");
  }).then(function(){asked=false;clearTimeout(wait);PUSH.busy=false;renderAlertState();renderAppCard();});
 }
+/* signing up failed or the address went dead: start over with a brand-new push address */
+function retryAlerts(){
+ if(PUSH.busy||!pushSupported())return;
+ PUSH.busy=true;setAlertMsg(L("Signing this phone up again…","Ponovna prijava telefona…"));renderAlertState();
+ swReady().then(function(reg){
+  return reg.pushManager.getSubscription().then(function(s){return s?s.unsubscribe().catch(function(){}):null;})
+   .then(function(){return freshSub(reg);}).then(function(s){return pushSend(s);});
+ }).then(function(sub){
+  setAlertMsg(L("Alerts are on again. A test alert is on its way.","Obaveštenja su ponovo uključena. Probno obaveštenje stiže za koji trenutak."),"ok");
+  return pushPost("test",{endpoint:sub.endpoint}).catch(function(){});
+ }).catch(function(){
+  PUSH.pfail=true;
+  setAlertMsg(L("That didn't work. Check your connection and try again.","Nije uspelo. Proverite vezu i pokušajte ponovo."),"bad");
+ }).then(function(){PUSH.busy=false;renderAlertState();renderAppCard();});
+}
 function turnOffAlerts(){
  if(PUSH.busy)return;
  PUSH.busy=true;renderAlertState();
  var ep=PP.ep;
- var done=function(){PP.on=false;PP.ep=null;savePushLocal();PUSH.busy=false;setAlertMsg(L("Alerts are off. Your teams stay ticked for next time.","Obaveštenja su isključena. Izabrane ekipe ostaju zapamćene."));renderAlertState();renderAppCard();};
+ var done=function(){PP.on=false;PP.ep=null;PUSH.pfail=false;PUSH.stopped=false;savePushLocal();PUSH.busy=false;setAlertMsg(L("Alerts are off. Your teams stay ticked for next time.","Obaveštenja su isključena. Izabrane ekipe ostaju zapamćene."));renderAlertState();renderAppCard();};
  swReady().then(function(reg){return reg.pushManager.getSubscription();}).then(function(s){
   if(s){ep=s.endpoint;return s.unsubscribe();}
  }).catch(function(){}).then(function(){
@@ -1669,18 +1705,34 @@ function queueAlertSave(){
   }).then(function(){setAlertMsg(L("Saved ✓","Sačuvano ✓"),"ok");},function(){setAlertMsg(L("Couldn't save. Check your connection and try again.","Čuvanje nije uspelo. Proverite vezu i pokušajte ponovo."),"bad");});
  },700);
 }
-/* once per visit: make sure the server still has this phone, with today's language */
-function checkAlertSub(){
- if(PUSH.checked||!PP.on||!pushSupported())return;
- PUSH.checked=true;
- if(pushPerm()!=="granted"){PP.on=false;savePushLocal();renderAppCard();return;}
+/* Once per visit (and again when the app comes back after an hour): is this phone really signed up?
+   The browser can drop its push address, or the push service can call it gone and the server drop it.
+   Then the bell would still say on and nothing would ring. So: ask the server about this address,
+   make a new one if it's gone, sign up again if the server forgot it, and say so plainly if that fails. */
+function checkAlertSub(force){
+ if(!PP.on||!pushSupported())return;
+ if(PUSH.checked&&!force)return;
+ PUSH.checked=Date.now();
+ if(pushPerm()!=="granted"){PP.on=false;PUSH.stopped=true;savePushLocal();renderAppCard();if(alrOpen())renderAlertState();return;}
  swReady().then(function(reg){
   return reg.pushManager.getSubscription().then(function(s){
    if(!s)return pushSubscribe(reg);
-   if(s.endpoint!==PP.ep||PP.lang!==LANG)return pushSend(s);
+   return pushPost("status",{endpoint:s.endpoint}).then(function(st){
+    if(st.status>=500||st.status===0)throw {net:1};
+    if(st.dead)return s.unsubscribe().catch(function(){}).then(function(){return freshSub(reg);}).then(function(s2){return pushSend(s2);});
+    if(!st.known||s.endpoint!==PP.ep||PP.lang!==LANG||Date.now()-PP.sync>864e5)return pushSend(s);
+    PUSH.pfail=false;
+   });
   });
- }).catch(function(){});
+ }).then(function(){clearTimeout(PUSH.retry);renderAppCard();if(alrOpen())renderAlertState();},function(){
+  /* offline is not a failure: try again next time the app opens */
+  if(navigator.onLine===false){PUSH.checked=0;return;}
+  PUSH.pfail=true;renderAppCard();if(alrOpen())renderAlertState();
+  /* one more try a minute later; after that, the next time the app opens */
+  if(!PUSH.retried){PUSH.retried=1;clearTimeout(PUSH.retry);PUSH.retry=setTimeout(function(){checkAlertSub(true);},60000);}
+ });
 }
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&PUSH.checked&&Date.now()-PUSH.checked>36e5)checkAlertSub(true);});
 function teamsByDiv(){
  return DIVS.map(function(dv){
   var seen={},list=[];
@@ -1702,8 +1754,11 @@ function alertState(){
  if(p==="ios-inapp"||p==="android-inapp")return "inapp";
  if(!pushSupported())return "unsupported";
  if(pushPerm()==="denied")return "denied";
+ if(alertsOn()&&PUSH.pfail)return "failed";
  return alertsOn()?"on":"off";
 }
+/* the bell is "on" only when this phone allows alerts and the server really has it */
+function alertsReally(){return alertsOn()&&!PUSH.pfail;}
 function renderAlertState(){
  var el=document.getElementById("alrState");if(!el)return;
  var s=alertState(),h="";
@@ -1720,12 +1775,16 @@ function renderAlertState(){
   h='<div class="instwarn">'+L("This browser can't show alerts. Use Chrome on Android, or the installed app on iPhone.","Ovaj pregledač ne može da prikazuje obaveštenja. Koristite Chrome na Android-u ili instaliranu aplikaciju na iPhone-u.")+'</div>';
  }else if(s==="denied"){
   h='<div class="instwarn">'+L("Alerts are blocked for SNF 27 on this phone. Allow notifications in the browser's site settings (on iPhone: Settings › Notifications › SNF 27), then come back here.","Obaveštenja za SNF 27 su blokirana na ovom telefonu. Dozvolite ih u podešavanjima sajta u pregledaču (na iPhone-u: Podešavanja › Obaveštenja › SNF 27), pa se vratite ovde.")+'</div>';
+ }else if(s==="failed"){
+  h='<div class="instwarn">'+L("Alerts stopped reaching this phone. Tap below to sign it up again.","Obaveštenja više ne stižu na ovaj telefon. Dodirnite ispod da ga ponovo prijavite.")+'</div>'+
+   '<button type="button" class="navbtn instbig" id="alrGo" onclick="retryAlerts()"'+(PUSH.busy?" disabled":"")+'>'+ic("bell")+' '+L("Turn alerts on again","Ponovo uključi obaveštenja")+'</button>';
  }else if(s==="on"){
   h='<div class="instok"><b aria-hidden="true">🔔</b><span>'+L("Alerts are on for this phone.","Obaveštenja su uključena na ovom telefonu.")+'</span></div>'+
    '<div class="alrrow"><button type="button" class="altbtn" onclick="sendTestAlert(this)"'+(PUSH.busy?" disabled":"")+'>'+L("Send a test","Pošalji probno obaveštenje")+'</button>'+
    '<button type="button" class="altbtn" onclick="turnOffAlerts()"'+(PUSH.busy?" disabled":"")+'>'+L("Turn off","Isključi")+'</button></div>';
  }else{
-  h='<button type="button" class="navbtn instbig" id="alrGo" onclick="turnOnAlerts()"'+(PUSH.busy?" disabled":"")+'>'+ic("bell")+' '+L("Turn on alerts","Uključi obaveštenja")+'</button>'+
+  if(PUSH.stopped)h='<div class="instwarn">'+L("Alerts stopped because this phone no longer allows notifications for SNF 27. Turn them on again below.","Obaveštenja su prestala jer ovaj telefon više ne dozvoljava obaveštenja za SNF 27. Ponovo ih uključite ispod.")+'</div>';
+  h+='<button type="button" class="navbtn instbig" id="alrGo" onclick="turnOnAlerts()"'+(PUSH.busy?" disabled":"")+'>'+ic("bell")+' '+L("Turn on alerts","Uključi obaveštenja")+'</button>'+
    '<p class="instnote">'+L("Your phone asks once to allow notifications. Tick your teams below first, or anytime later.","Telefon će jednom tražiti dozvolu za obaveštenja. Ekipe ispod možete izabrati sada ili bilo kada kasnije.")+'</p>';
  }
  h+='<p class="alrmsg'+(PUSH.tone?" "+PUSH.tone:"")+'" id="alrMsg" role="status" aria-live="polite">'+esc(PUSH.msg)+'</p>';
@@ -1744,8 +1803,11 @@ function renderAlerts(){
  var focusSearch=document.activeElement&&document.activeElement.id==="alrQ";
  b.innerHTML='<div id="alrState"></div><div id="alrPick">'+
   '<p class="instkick alrsec">'+L("What to send","Šta da vam šaljemo")+'</p>'+
+  topicRow("remind",L("1 hour before my teams play: gym, address and court","Sat vremena pre utakmica mojih ekipa: sala, adresa i teren"))+
   topicRow("results",L("Final scores for my teams","Konačni rezultati mojih ekipa"))+
-  topicRow("sched",L("Schedule changes and next games for my teams","Izmene rasporeda i sledeće utakmice mojih ekipa"))+
+  topicRow("sched",L("If my teams' games are moved","Ako se utakmice mojih ekipa pomere"))+
+  topicRow("finals",L("Every championship and consolation final, in every division","Sva finala i finala utešnog turnira, u svim kategorijama")+' <small>'+L("(once you follow a team)","(kada pratite bar jednu ekipu)")+'</small>')+
+  topicRow("events",L("Ceremonies, parties and gatherings, with shuttle times","Svečanosti, zabave i okupljanja, sa redom vožnje prevoza"))+
   topicRow("news",L("Important announcements from the organizers","Važna obaveštenja organizatora"))+
   '<p class="instkick alrsec" id="alrCount"></p>'+
   '<input type="search" class="alrsearch" id="alrQ" autocomplete="off" placeholder="'+esc(L("Search teams","Pretražite ekipe"))+'" aria-label="'+esc(L("Search teams","Pretražite ekipe"))+'" value="'+esc(PUSH.q)+'">'+
@@ -1827,11 +1889,11 @@ function installToAlerts(){closeInstall();openAlerts();}
 function installTap(){if(INST.evt){doInstall();return;}openInstall();}
 function renderAppCard(){
  var el=document.getElementById("appCard");if(!el)return;
- var sa=isStandalone()||INST.done,on=alertsOn();
+ var sa=isStandalone()||INST.done,on=alertsReally(),stop=(PP.on&&PUSH.pfail)||PUSH.stopped;
  var h='<div class="apptxt"><b>'+(sa?L("Score alerts for your teams","Obaveštenja o rezultatima vaših ekipa"):L("Install the app & get score alerts","Instalirajte aplikaciju i uključite obaveštenja"))+'</b>'+
-  '<span>'+(on?L("Alerts are on. Tap to change your teams.","Obaveštenja su uključena. Dodirnite da biste promenili ekipe."):L("Pick any teams, in any division. Your phone alerts you to every final score, schedule change and announcement.","Izaberite bilo koje ekipe, iz bilo koje kategorije. Telefon vas obaveštava o svakom konačnom rezultatu, izmeni rasporeda i obaveštenju organizatora."))+'</span></div><div class="appbtns">';
+  '<span'+(stop?' class="appstop"':'')+'>'+(stop?L("Alerts stopped reaching this phone. Tap Score alerts to turn them on again.","Obaveštenja više ne stižu na ovaj telefon. Dodirnite Obaveštenja da ih ponovo uključite."):on?L("Alerts are on. Tap to change your teams.","Obaveštenja su uključena. Dodirnite da biste promenili ekipe."):L("Pick any teams, in any division. Your phone tells you an hour before they play, with the gym and court, and gives every final score, plus the finals and the weekend's gatherings.","Izaberite bilo koje ekipe, iz bilo koje kategorije. Telefon vam javlja sat vremena pre utakmice, sa salom i terenom, i šalje svaki konačni rezultat, kao i finala i okupljanja tokom vikenda."))+'</span></div><div class="appbtns">';
  if(!sa)h+='<button type="button" class="navbtn appinst" onclick="installTap()">'+ic("phone")+L("Install the app","Instaliraj aplikaciju")+'</button>';
- h+='<button type="button" class="'+(sa&&!on?"navbtn":"altbtn")+'" onclick="openAlerts()">'+ic("bell")+(on?L("My alerts","Moja obaveštenja"):L("Score alerts","Obaveštenja"))+'</button></div>';
+ h+='<button type="button" class="'+((sa&&!on)||stop?"navbtn":"altbtn")+'" onclick="openAlerts()">'+ic("bell")+(on?L("My alerts","Moja obaveštenja"):L("Score alerts","Obaveštenja"))+'</button></div>';
  if(el.innerHTML!==h)el.innerHTML=h;
 }
 document.addEventListener("change",function(e){
@@ -1844,7 +1906,8 @@ document.addEventListener("input",function(e){if(e.target&&e.target.id==="alrQ")
 document.addEventListener("click",function(e){if(e.target&&e.target.id==="alertPop")closeAlerts();});
 window.addEventListener("appinstalled",function(){try{renderAppCard();}catch(e){}});
 /* a new score alert arrived while the app is open: pull the new scores now */
-try{if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.snf==="push"&&window.fetch){try{syncNow();}catch(_){}}});}catch(e){}
+try{if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.snf==="push"&&window.fetch){try{syncNow();}catch(_){}
+ var q=typeof e.data.dir==="string"?e.data.dir.replace(/[<>]/g,"").slice(0,240):"";if(q){try{var p=getPref();if(p)openUrl(urlFor(p,q));else go(q);}catch(_){}}}});}catch(e){}
 /* ================= SHARE (top bar, next to the language flags) ================= */
 const SHARE_URL="https://snf2027.netlify.app/";
 function shareUI(){
@@ -1887,7 +1950,7 @@ const LOCS={
    nameSr:"Saborni hram Vaskrsenja Hristovog",doorSr:"Prostor za piknik i sala",
    maps:"Holy Resurrection Serbian Orthodox Cathedral, 5701 N Redwood Dr, Chicago, IL 60631"}
 };
-const LOC_ORDER=Object.keys(LOCS);
+var LOC_ORDER=Object.keys(LOCS);
 /* a place's name and entrance in the reader's language; maps always get the English ones.
    nameSr / doorSr are optional: a school gym keeps the name that is on its door. */
 function locName(l){return l.nameSr?L(l.name,l.nameSr):l.name;}
@@ -2391,7 +2454,7 @@ function renderLocs(){
  document.getElementById("locList").innerHTML=LOC_ORDER.map(function(k){
   const Lc=LOCS[k];
   return '<div class="card loc"><div class="top"><span class="lcode">'+Lc.code+'</span>'+
-   '<div><b>'+locName(Lc)+'</b><div class="addr">'+Lc.addr+'</div><span class="door">'+L("Entrance: ","Ulaz: ")+locDoor(Lc)+'</span></div></div>'+
+   '<div><b>'+locName(Lc)+'</b><div class="addr">'+Lc.addr+'</div>'+(locDoor(Lc)?'<span class="door">'+L("Entrance: ","Ulaz: ")+locDoor(Lc)+'</span>':'')+'</div></div>'+
    (Lc.note?'<div class="lnote">⚠️ '+prose(Lc.note)+'</div>':"")+
    '<div class="btnrow"><button class="navbtn" onclick="nav(\''+k+'\')">'+L("Navigate","Navigacija")+'</button>'+
    (Lc.alt?'<button class="altbtn" onclick="nav(\''+Lc.alt+'\')">'+L("GPS backup → ","GPS rezerva → ")+Lc.alt+'</button>':"")+'</div></div>';
@@ -2399,7 +2462,32 @@ function renderLocs(){
  const sel=document.getElementById("qsel");
  sel.innerHTML=LOC_ORDER.map(function(k){return '<option value="'+k+'">'+LOCS[k].code+' — '+locName(LOCS[k])+'</option>';}).join("");
 }
-function qHint(){const Lc=LOCS[document.getElementById("qsel").value];if(!Lc)return;document.getElementById("qhint").textContent=L("Enter at: ","Ulaz: ")+locDoor(Lc)+" • "+Lc.addr;}
+function qHint(){const Lc=LOCS[document.getElementById("qsel").value];if(!Lc)return;document.getElementById("qhint").textContent=(locDoor(Lc)?L("Enter at: ","Ulaz: ")+locDoor(Lc)+" • ":"")+Lc.addr;}
+/* The sheet's Places tab (Code | Name | Address | Entrance | Name (Serbian) | Entrance (Serbian)) adds the
+   2027 gyms without a new version of the site. The same tab tells the alerts where each game is. A row with
+   no real address (blank, "TBD") is left out. Read straight from Google once per visit, so it costs the site nothing. */
+var PLACES_READ=0;
+function applyPlaces(text){
+ var rows=SNFEngine.csvRows(text||"");if(!rows.length)return 0;
+ var head=rows[0].map(function(h){return String(h||"").toLowerCase().replace(/[^a-z]/g,"");});
+ var ix=function(n){return head.indexOf(n);};
+ if(ix("code")<0||ix("name")<0||ix("address")<0)return 0;   /* not the Places tab (Google answers with the first tab) */
+ var hold=/^(tbd|tba|tbc|n\/?a|-+|\?+|x+|naknadno|kasnije)$/i,v=function(r,n){var x=ix(n)<0?"":String(r[ix(n)]||"").trim();return hold.test(x)?"":x;};
+ var order=[],n=0;
+ rows.slice(1).forEach(function(r){
+  var code=(v(r,"code").toUpperCase().split(/\s+/)[0]||"").replace(/[^A-Z0-9_-]/g,""),name=v(r,"name"),addr=v(r,"address");
+  if(!code||!name||!addr)return;
+  LOCS[code]={code:code,name:name,addr:addr,door:v(r,"entrance"),nameSr:v(r,"nameserbian"),doorSr:v(r,"entranceserbian"),maps:name+", "+addr};
+  order.push(code);n++;
+ });
+ if(n){LOC_ORDER=order.concat(LOC_ORDER.filter(function(k){return order.indexOf(k)<0;}));try{renderLocs();qHint();rerender();}catch(e){}}
+ return n;
+}
+function readPlaces(){
+ if(PLACES_READ||!window.fetch)return;PLACES_READ=1;
+ fetch("https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&headers=1&sheet=Places",{cache:"no-store"})
+  .then(function(r){if(!r.ok)throw 0;return r.text();}).then(applyPlaces).catch(function(){});
+}
 function qGo(){nav(document.getElementById("qsel").value);}
 
 /* ===== Home: follow a team ===== */
@@ -3012,8 +3100,13 @@ try{
   try{history.replaceState(null,"",location.pathname+(location.hash||""));}catch(e){}
   if(!isStandalone())openInstall();
  }
- /* a tapped alert opens /?from=push: keep the address plain */
- if(/[?&]from=push(&|$)/.test(location.search)){try{history.replaceState(null,"",location.pathname+(location.hash||""));}catch(e){}}
+ /* a tapped alert opens /?from=push: keep the address plain. A game or gathering reminder also
+    carries &dir=<place, address>: show the directions choice (Google, Waze, Apple) for it. */
+ if(/[?&]from=push(&|$)/.test(location.search)){
+  var dirQ="";try{var dm=/[?&]dir=([^&#]*)/.exec(location.search);dirQ=dm?decodeURIComponent(dm[1].replace(/\+/g," ")).replace(/[<>]/g,"").slice(0,240):"";}catch(e){}
+  try{history.replaceState(null,"",location.pathname+(location.hash||""));}catch(e){}
+  if(dirQ)setTimeout(function(){try{SHEET_RETURN=null;var p=getPref();if(p){location.href=urlFor(p,dirQ);}else go(dirQ);}catch(e){}},300);
+ }
 }catch(e){}
 try{renderAppCard();setTimeout(checkAlertSub,4000);}catch(e){}
 /* keep a shared team link's address plain, and open on the tab in the address */
@@ -3064,7 +3157,7 @@ document.addEventListener("keydown",function(e){
 });
 if(window.fetch){
  /* the saved schedule first (instant, works offline), then the live sheet */
- loadSnapshot().then(function(){syncNow();});
+ loadSnapshot().then(function(){syncNow();readPlaces();});
  /* if the live sheet doesn't answer on a cold load, retry a few times quickly */
  var tries=0;
  var kick=setInterval(function(){

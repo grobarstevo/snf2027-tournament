@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Alert test (made-up games)</title>
+<style>
+body{font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#eef1f5;color:#14202e}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:19px;margin:0 0 4px}p.s{color:#5b6775;margin:0 0 14px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.ph{background:#1b2330;border-radius:22px;padding:14px 12px;color:#fff}
+.ph h2{font-size:13px;margin:0 0 10px;color:#c9d3df;font-weight:600}
+.n{background:rgba(255,255,255,.94);color:#111;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:13.5px}
+.n b{display:block;font-size:14px;margin-bottom:2px}.n pre{white-space:pre-wrap;margin:0;font:inherit}
+.n small{display:block;color:#6a7480;margin-top:4px;word-break:break-all;font-size:11px}
+.none{color:#9aa6b4;font-size:13px}
+.held{background:#fff;border-radius:10px;padding:10px 12px;margin-top:14px;font-size:13px;white-space:pre-wrap}
+</style></head><body><main>
+<h1>Alert test with made-up games</h1>
+<p class="s">Nothing is sent to any phone and nothing is saved. The server works out which alerts would go out at a made-up time, using the 2026 practice games with Saturday's finals made unplayed, and made-up gyms and gatherings.</p>
+<div id="out">Working…</div>
+</main>
+<script>
+(function(){
+ function csvRow(a){return a.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(",");}
+ function parse(t){return t.trim().split(/\r?\n/).map(function(l){var o=[],c="",q=false;for(var i=0;i<l.length;i++){var ch=l[i];if(q){if(ch=='"'){if(l[i+1]=='"'){c+='"';i++;}else q=false;}else c+=ch;}else if(ch=='"')q=true;else if(ch==","){o.push(c);c="";}else c+=ch;}o.push(c);return o;});}
+ var FIN=["40-10","40-11","JB-19","JG-07","IB-15","PA-21","PGA-07","PB-16","PB-15","WO-07","JB-18","PA-22","IG-07","IB-16","PGB-07","SM-39","SM-40"];
+ var DAYS='"Day","Date"\n"Thu","6/10/2027"\n"Fri","6/11/2027"\n"Sat","6/12/2027"';
+ var PLACES='"Code","Name","Address","Entrance","Name (Serbian)","Entrance (Serbian)"\n"WHS","Test High School","100 Test Ave, Chicago, IL 60631","Door 8","",""\n"BOY","Test Boys Club","200 Test St, Chicago, IL 60631","","",""\n"MIDDLE","Test Middle School","300 Test Rd, Chicago, IL 60631","Gym doors","","Vrata sale"';
+ var EVENTS='"Date","Start","End","Event (English)","Event (Serbian)","Place","Details (English)","Details (Serbian)","Shuttle (English)","Shuttle (Serbian)"\n'+
+  '"6/10/2027","7:00 PM","11:00 PM","Welcome party","Večer dobrodošlice","GROUNDS","Music and food for all teams","Muzika i hrana za sve ekipe","Shuttles leave the hotels at 6:30 PM","Prevoz polazi od hotela u 18:30"\n'+
+  '"6/11/2027","6:00 PM","12:00 AM","Friday night entertainment","Petak uveče: zabava","GROUNDS","","","",""';
+ var PHONES=[{follows:["Pee Wee A|HRSOC Athletics – Blue"],lang:"en",dev:"iPhone app"},{follows:["Pee Wee A|HRSOC Athletics – Blue"],lang:"sr-Latn"},{follows:["Pee Wee A|HRSOC Athletics – Blue"],lang:"sr-Cyrl"},{follows:[],lang:"en"}];
+ var RUNS=[["Thursday 6:05 PM: welcome party starts at 7","2027-06-10T23:05:00Z",false],["Saturday 12:05 PM: four finals start at 1:00","2027-06-12T17:05:00Z",false],["Saturday 12:35 PM: one final at 1:30","2027-06-12T17:35:00Z",false],["Saturday: three finals end in the same minute","2027-06-12T19:40:00Z",true]];
+ function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});}
+ Promise.all([fetch("data/games.csv").then(function(r){return r.text();}),fetch("data/teams.csv").then(function(r){return r.text();})]).then(function(x){
+  var rows=parse(x[0]),h=rows[0],cA=h.indexOf("Score A"),cB=h.indexOf("Score B"),cW=h.indexOf("Winner (no score)");
+  function games(unplayed){return rows.map(function(r,i){r=r.slice();if(i&&unplayed.indexOf(r[0])>=0){r[cA]="";r[cB]="";r[cW]="";}return csvRow(r);}).join("\n");}
+  var before=games(FIN),after3=games(FIN.filter(function(id){return ["IB-15","PGA-07","PB-16"].indexOf(id)<0;}));
+  return Promise.all(RUNS.map(function(run){
+   var body={games:run[2]?after3:before,before:run[2]?before:"",teams:x[1],days:DAYS,places:PLACES,events:EVENTS,at:run[1],phones:PHONES};
+   return fetch("/api/push/dryrun",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(j){return [run,j];});
+  }));
+ }).then(function(res){
+  var h="";
+  res.forEach(function(rj){
+   var run=rj[0],j=rj[1];
+   h+='<h1 style="margin-top:18px">'+esc(run[0])+'</h1>';
+   if(!j.ok){h+='<p>'+esc(JSON.stringify(j))+'</p>';return;}
+   h+='<div class="grid">'+j.phones.map(function(p,i){
+    var who=(p.follows.length?"Follows "+p.follows[0].split("|")[1]:"Follows no team")+" · "+p.lang;
+    return '<div class="ph"><h2>'+esc(who)+'</h2>'+(p.alerts.length?p.alerts.map(function(a){return '<div class="n"><b>'+esc(a.title)+'</b><pre>'+esc(a.body)+'</pre><small>tap: '+esc(decodeURIComponent(a.url))+'</small></div>';}).join(""):'<div class="none">No alerts</div>')+'</div>';
+   }).join("")+'</div>';
+  });
+  var j=res[1][1];
+  h+='<div class="held"><b>Sheet tabs:</b> '+esc(JSON.stringify(j.tabs))+'\n<b>Problems found:</b> '+esc((j.infoProblems||[]).map(function(p){return p.tab+" row "+p.row+": "+p.message;}).join("; ")||"none")+'</div>';
+  document.getElementById("out").innerHTML=h;
+ }).catch(function(e){document.getElementById("out").textContent="Failed: "+e;});
+})();
+</script></body></html>

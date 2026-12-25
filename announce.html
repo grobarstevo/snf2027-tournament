@@ -68,7 +68,7 @@ button:disabled{opacity:.5;cursor:default}
     <h2>Score alerts</h2>
     <p class="hint">The site checks the scores sheet every minute during the tournament (every 10 minutes the rest of the year) and alerts followers of each new result. Use these only if something looks wrong.</p>
     <div class="row">
-      <button type="button" id="stats">Show subscribers and recent alerts</button>
+      <button type="button" id="stats">Show signed-up devices and recent alerts</button>
       <button type="button" id="check">Check the sheet now</button>
       <button type="button" id="reset">Start over without alerts</button>
     </div>
@@ -101,7 +101,12 @@ button:disabled{opacity:.5;cursor:default}
  function checkTxt(c){
   if(!c)return "";
   if(c.ok===false)return "problem: "+(c.error||"unknown");
-  return c.games+" games, "+(c.bulk?"took the sheet as the new starting point ("+c.bulk+"), no alerts":c.events+" new update(s)"+(c.events?" sent to followers":""));
+  var t=c.games+" games, "+(c.bulk?"took the sheet as the new starting point ("+c.bulk+"), no score alerts":c.events+" new update(s)"+(c.events?" sent to followers":""));
+  if(c.reminders)t+=" · "+c.reminders+" reminder(s) for games or gatherings starting in about an hour";
+  if(c.tabs)t+="\nSheet tabs for reminders: Days "+(c.tabs.days?"✓":"missing")+", Places "+(c.tabs.places?"✓":"missing")+", Events "+(c.tabs.events?"✓":"missing");
+  if(c.held)t+="\nNo reminder possible for "+c.held+" game(s) yet. For example: "+(c.heldSample||[]).map(function(h){return h.id+" (needs "+h.miss.join(", ")+")";}).join("; ");
+  if(c.infoProblems&&c.infoProblems.length)t+="\nTo fix in the sheet:\n"+c.infoProblems.map(function(p){return "  "+p.tab+" row "+p.row+": "+p.message;}).join("\n");
+  return t;
  }
  function msg(){return {titleEn:$("tEn").value,bodyEn:$("bEn").value,titleSr:$("tSr").value,bodySr:$("bSr").value};}
  function preview(){
@@ -127,9 +132,11 @@ button:disabled{opacity:.5;cursor:default}
   post("stats",{}).then(function(j){
    if(!j.ok){show("adminOut",why(j),"bad");return;}
    var lines=["Phones with alerts on: "+j.subscribers,
-    "Want results: "+j.topics.results+" · schedule changes: "+j.topics.sched+" · announcements: "+j.topics.news,
+    "Want reminders: "+j.topics.remind+" · results: "+j.topics.results+" · schedule changes: "+j.topics.sched+" · all finals: "+j.topics.finals+" · gatherings: "+j.topics.events+" · announcements: "+j.topics.news,
+    "Push addresses that went dead (those phones get a new one when the app opens): "+(j.gone||0),
     "Languages: "+Object.keys(j.langs).map(function(k){return k+" "+j.langs[k];}).join(", ")];
    if(j.top&&j.top.length)lines.push("","Most followed teams:"),j.top.slice(0,10).forEach(function(t){lines.push("  "+t.team.replace("|"," · ")+": "+t.phones);});
+   if(j.devices&&j.devices.length){lines.push("","Signed-up devices, newest first (no names are kept):");j.devices.slice(0,60).forEach(function(d){lines.push("  "+d.dev+" · "+d.lang+" · "+d.follows+" team(s) · last checked in "+(d.updated?new Date(d.updated).toLocaleString():"?"));});if(j.devices.length>60)lines.push("  … and "+(j.devices.length-60)+" more");}
    if(j.lastCheck)lines.push("","Last sheet check: "+new Date(j.lastCheck.at).toLocaleString()+" · "+checkTxt(j.lastCheck));
    if(j.recent&&j.recent.length)lines.push("","Recent alerts:"),j.recent.filter(Boolean).forEach(function(r){lines.push("  "+new Date(r.at).toLocaleString()+" · "+(r.note==="sheet"?"scores sheet":r.note||"")+" · sent "+(r.sent||0)+(r.failed?" · failed "+r.failed:""));});
    show("adminOut",lines.join("\n"));

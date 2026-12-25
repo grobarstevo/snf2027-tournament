@@ -19,7 +19,7 @@
    BUMP `VER` whenever you deploy a new index.html. That wipes the old cache
    on every visitor's phone and pulls the new files down.
    ========================================================================== */
-const VER   = 'snf27-v18';
+const VER   = 'snf27-v19';
 const CACHE = 'snf-cache-' + VER;
 
 /* Files that make up the app. Everything here is saved on first visit. */
@@ -175,11 +175,33 @@ self.addEventListener('notificationclick', function (e) {
       for (let i = 0; i < cs.length; i++) {
         const c = cs[i];
         if (c.url.indexOf(self.location.origin) === 0 && 'focus' in c) {
-          c.postMessage({ snf: 'push' });
+          /* a game reminder carries the gym's address: the open guide shows the directions choice */
+          let dir = '';
+          try { dir = new URL(url).searchParams.get('dir') || ''; } catch (_) {}
+          c.postMessage({ snf: 'push', dir: dir });
           return c.focus();
         }
       }
       return self.clients.openWindow ? self.clients.openWindow(url) : null;
     })
+  );
+});
+
+/* the browser replaced this phone's push address by itself: move the teams and topics to the new
+   one, so the alerts keep coming without anyone opening the app */
+self.addEventListener('pushsubscriptionchange', function (e) {
+  const old = e.oldSubscription && e.oldSubscription.endpoint;
+  e.waitUntil(
+    (e.newSubscription ? Promise.resolve(e.newSubscription) :
+      fetch('/api/push/key', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (k) {
+        const s = k.publicKey.replace(/-/g, '+').replace(/_/g, '/'), raw = atob(s + '==='.slice((s.length + 3) % 4));
+        const key = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) key[i] = raw.charCodeAt(i);
+        return self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+      })
+    ).then(function (sub) {
+      if (!old || !sub) return;
+      return fetch('/api/push/move', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ oldEndpoint: old, subscription: sub.toJSON() }) });
+    }).catch(function () { /* the app checks again the next time it opens */ })
   );
 });

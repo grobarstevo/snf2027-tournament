@@ -51,6 +51,9 @@ function boot(opts) {
     let res = { ok: true };
     if (/\/api\/push\/key/.test(u)) res = { publicKey: KEY };
     if (/\/api\/push\/test/.test(u) && opts.testStatus) return Promise.resolve({ status: opts.testStatus, json: () => Promise.resolve({ ok: false }) });
+    if (/\/api\/push\/status/.test(u)) res = opts.statusRes || { ok: true, known: true, dead: false };
+    if (/\/api\/push\/subscribe/.test(u) && opts.subFail) return Promise.resolve({ status: 503, ok: false, json: () => Promise.resolve({ ok: false }) });
+    if (/\/api\/push\/subscribe/.test(u) && opts.goneOnce && !opts._gone) { opts._gone = 1; return Promise.resolve({ status: 410, ok: false, json: () => Promise.resolve({ ok: false, error: "gone" }) }); }
     return Promise.resolve({ status: 200, ok: true, json: () => Promise.resolve(res) });
   };
   const sb = { window: w, document, console: { log() {}, warn() {}, error() {} }, setInterval: () => 0, clearInterval: () => {},
@@ -72,7 +75,7 @@ const posts = (calls, a) => calls.filter(c => c[0] === "/api/push/" + a);
   ok(/addEventListener\('push'/.test(sw) && /showNotification/.test(sw), "service worker shows push alerts");
   ok(/addEventListener\('notificationclick'/.test(sw) && /openWindow/.test(sw), "tapping an alert opens the guide");
   ok(/url\.pathname\.indexOf\('\/api\/'\) === 0\) return/.test(sw), "service worker leaves /api/ alone");
-  ok(/const VER\s*=\s*'snf27-v18'/.test(sw), "service worker version bumped");
+  ok(/const VER\s*=\s*'snf27-v19'/.test(sw), "service worker version bumped");
   ok(/small bell in the address bar/.test(rd("index.html")) && /if\(!asked\)return;/.test(rd("index.html")), "a permission question that never comes doesn't leave the button stuck");
 
   /* 2. Home card: Install button + Score alerts */
@@ -114,8 +117,8 @@ const posts = (calls, a) => calls.filter(c => c[0] === "/api/push/" + a);
     ok(divs === 12, "teams grouped in all 12 divisions (" + divs + ")");
     const expTeams = run("teamsByDiv().reduce((n,g)=>n+g.teams.length,0)");
     ok(boxes === expTeams && boxes > 50, "a checkbox for every team (" + boxes + ")");
-    ok(document.querySelectorAll("#alrPick input[data-topic]").length === 3, "three topics");
-    ok(document.querySelectorAll("#alrPick input[data-topic]:checked").length === 3, "all topics on by default");
+    ok(document.querySelectorAll("#alrPick input[data-topic]").length === 6, "six topics");
+    ok(document.querySelectorAll("#alrPick input[data-topic]:checked").length === 6, "all six topics on by default");
     /* tick 3 teams in 3 different divisions */
     const picks = Array.from(document.querySelectorAll("#alrList details.alrdiv")).slice(0, 3).map(d => d.querySelector("input[data-k]"));
     picks.forEach(b => { b.checked = true; b.dispatchEvent(new w.Event("change", { bubbles: true })); });
@@ -207,6 +210,67 @@ const posts = (calls, a) => calls.filter(c => c[0] === "/api/push/" + a);
     const { run } = boot({ perm: "denied", prefs: { follows: [], on: true, ep: "x" } });
     run("PUSH.checked=false;checkAlertSub()");
     ok(!run("PP.on"), "permission taken away: alerts marked off");
+  }
+
+  /* 5b. the HRSOC fix: the bell says on only when the server really has this phone */
+  const ON = { follows: ["40 & Over|X"], on: true, ep: "https://fcm.googleapis.com/fcm/send/live", lang: "en", sync: Date.now() };
+  const liveSub = (calls, subs) => ({ endpoint: ON.ep, options: { applicationServerKey: null }, toJSON() { return { endpoint: this.endpoint, keys: { p256dh: "x", auth: "y" } }; },
+    unsubscribe() { calls.push(["unsubscribe-browser"]); subs.cur = null; return Promise.resolve(true); } });
+  {
+    const b = boot({ perm: "granted", prefs: ON });
+    await settle(); b.subs.cur = liveSub(b.calls, b.subs); b.calls.length = 0;
+    b.run("PP.ep=" + JSON.stringify(ON.ep) + ";PUSH.checked=false;PUSH.retried=0;PUSH.pfail=false;checkAlertSub()"); await settle();
+    ok(posts(b.calls, "status").length === 1 && posts(b.calls, "subscribe").length === 0 && !b.run("PUSH.pfail"), "server has this phone: checked once, nothing resent");
+    ok(/My alerts/.test(txt(b.document.getElementById("appCard"))), "and the card says alerts are on");
+  }
+  {
+    const b = boot({ perm: "granted", prefs: ON, statusRes: { ok: false, known: false, dead: true } });
+    await settle(); b.subs.cur = liveSub(b.calls, b.subs); b.calls.length = 0;
+    b.run("PP.ep=" + JSON.stringify(ON.ep) + ";PUSH.checked=false;PUSH.retried=0;PUSH.pfail=false;checkAlertSub()"); await settle();
+    const s2 = posts(b.calls, "subscribe").slice(-1)[0];
+    ok(b.calls.some(c => c[0] === "unsubscribe-browser") && b.calls.some(c => c[0] === "subscribe-browser") && s2 && s2[1].subscription.endpoint !== ON.ep && s2[1].oldEndpoint === ON.ep,
+      "push address gone: a brand-new one is made and the teams move to it");
+  }
+  {
+    const b = boot({ perm: "granted", prefs: ON, statusRes: { ok: false, known: false, dead: false } });
+    await settle(); b.subs.cur = liveSub(b.calls, b.subs); b.calls.length = 0;
+    b.run("PP.ep=" + JSON.stringify(ON.ep) + ";PUSH.checked=false;PUSH.retried=0;PUSH.pfail=false;checkAlertSub()"); await settle();
+    ok(posts(b.calls, "subscribe").length === 1 && posts(b.calls, "subscribe")[0][1].subscription.endpoint === ON.ep && posts(b.calls, "subscribe")[0][1].dev === "Android", "server forgot this phone: signed up again, with its device label");
+  }
+  {
+    const o = { perm: "granted", prefs: ON, goneOnce: true, statusRes: { ok: false, known: false, dead: false } }, b = boot(o);
+    await settle(); o._gone = 0;
+    await settle(); b.subs.cur = liveSub(b.calls, b.subs); b.calls.length = 0;
+    b.run("PP.ep=" + JSON.stringify(ON.ep) + ";PUSH.checked=false;PUSH.retried=0;PUSH.pfail=false;checkAlertSub()"); await settle();
+    const ss = posts(b.calls, "subscribe");
+    ok(ss.length === 2 && ss[1][1].subscription.endpoint !== ON.ep && !b.run("PUSH.pfail"), "server answers 'gone' to a sign-up: a new address is made at once");
+  }
+  {
+    const b = boot({ perm: "granted", prefs: ON, subFail: true, statusRes: { ok: false, known: false, dead: false } });
+    await settle(); b.subs.cur = liveSub(b.calls, b.subs); b.calls.length = 0;
+    b.run("PP.ep=" + JSON.stringify(ON.ep) + ";PUSH.checked=false;PUSH.retried=0;PUSH.pfail=false;checkAlertSub()"); await settle();
+    ok(b.run("PUSH.pfail") && /stopped reaching this phone/.test(txt(b.document.getElementById("appCard"))), "sign-up fails: the card says alerts stopped, not on");
+    b.run("openAlerts()");
+    ok(/stopped reaching this phone/.test(txt(b.document.getElementById("alrState"))) && /Turn alerts on again/.test(txt(b.document.getElementById("alrGo"))), "and the sheet offers Turn alerts on again");
+  }
+  {
+    const b = boot({ perm: "default", prefs: ON });
+    b.run("PUSH.checked=false;checkAlertSub()"); b.run("openAlerts()");
+    ok(!b.run("PP.on") && /no longer allows notifications/.test(txt(b.document.getElementById("alrState"))) && /stopped/.test(txt(b.document.getElementById("appCard"))), "permission taken back: says alerts stopped and why");
+  }
+  {
+    const b = boot({ query: "?from=push&game=PA-21&dir=Test%20Boys%20Club%2C%20200%20Test%20St" });
+    ok(b.document.getElementById("sheet").classList.contains("on") && /200%20Test%20St/.test(b.document.getElementById("lnkG").href) && !/dir=/.test(b.w.location.search), "tapping a reminder opens the directions choice for that gym");
+  }
+  ok(/addEventListener\('pushsubscriptionchange'/.test(sw) && /\/api\/push\/move/.test(sw), "service worker moves the teams when the browser changes the push address");
+
+  /* 5c. the Places tab adds the 2027 gyms to the Gyms page too */
+  {
+    const b = boot();
+    const n = b.run(`applyPlaces('"Code","Name","Address","Entrance","Name (Serbian)","Entrance (Serbian)"\\n"WHS","Test High School","100 Test Ave, Chicago, IL 60631","Door 8","",""\\n"EAST","Test East","TBD","","",""\\n"X\\'Y","Bad code","1 A St","","",""')`);
+    ok(n === 2 && b.run("LOC_ORDER[0]") === "WHS" && !b.run("!!LOCS.EAST") && b.run("!!LOCS.XY"), "Places tab: gyms added, a 'TBD' address left out, odd codes cleaned");
+    ok(/Test High School/.test(txt(b.document.getElementById("locList"))) && /Door 8/.test(txt(b.document.getElementById("locList"))), "and shown on the Gyms page");
+    ok(b.run(`applyPlaces('"Game","Division"\\n"40-01","40 & Over"')`) === 0, "a missing Places tab changes nothing");
   }
 
   /* 6. all three languages show the same items, in proper Serbian */
