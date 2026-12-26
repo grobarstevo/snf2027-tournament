@@ -112,7 +112,7 @@ const CYR = [["Lj","Љ"],["LJ","Љ"],["lj","љ"],["Nj","Њ"],["NJ","Њ"],["nj","
  ["a","а"],["b","б"],["v","в"],["g","г"],["d","д"],["đ","ђ"],["e","е"],["ž","ж"],["z","з"],["i","и"],["j","ј"],
  ["k","к"],["l","л"],["m","м"],["n","н"],["o","о"],["p","п"],["r","р"],["s","с"],["t","т"],["ć","ћ"],["u","у"],
  ["f","ф"],["h","х"],["c","ц"],["č","ч"],["š","ш"]];
-const KEEP_LAT = /(https?:\/\/[^\s<]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|app)\b|\b(?:Pee Wee(?: [AB])?(?: Girls)?|Wee Wee|Junior Girls|Junior|Sr Men|Intermediate|Int|Over|WHS|AUX|Main|GO|HRSOC)\b|\b[A-Za-z]*[WwQqXxYy][A-Za-z]*\b)/;
+const KEEP_LAT = /(https?:\/\/[^\s<]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|app)\b|\b(?:Pee Wee(?: [AB])?(?: Girls)?|Wee Wee|Junior Girls|Junior|Sr Men|Intermediate|Int|Over|WHS|AUX|Main|GO|HRSOC|Taco Bell|UCLA|ACC|LSU)\b|\b[A-Za-z]*[WwQqXxYy][A-Za-z]*\b)/;
 function translitRaw(s) { let out = s; CYR.forEach(m => { out = out.split(m[0]).join(m[1]); }); return out; }
 export function toCyrillic(text) { const parts = String(text).split(KEEP_LAT); for (let i = 0; i < parts.length; i += 2) parts[i] = translitRaw(parts[i]); return parts.join(""); }
 

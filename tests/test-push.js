@@ -264,6 +264,8 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ❌ " + m); 
   fr = N.dueReminders(noSnap, two, Date.parse("2027-02-15T00:05:00Z"), {});
   ok(fr.events.length === 2 && fr.events[0].factKey !== fr.events[1].factKey, "two rows at the same time: two different facts");
 
+  ok(N.toCyrillic("reklamu za Taco Bell, igrala za UCLA, prvi tim ACC") === "рекламу за Taco Bell, играла за UCLA, први тим ACC", "Cyrillic keeps Taco Bell, UCLA and ACC in Latin letters");
+
   /* phones that are gone */
   ok(N.cleanPrefs({ dev: "iPhone app" }).dev === "iPhone app" && N.cleanPrefs({ dev: "<b>x" }).dev === "Other", "device label: only plain known names");
   ok(N.TOPICS.length === 6 && ["remind", "finals", "events"].every(t => N.cleanPrefs({}).topics[t] === true), "new topics on by default, also for phones that signed up before");
