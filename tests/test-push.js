@@ -239,7 +239,30 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ❌ " + m); 
   ok(N.messagesFor({ follows: [], topics: { news: false }, lang: "en" }, ur.events).length === 0, "announcements switched off: no updates");
   ok(N.dueReminders(noSnap, ui, Date.parse("2027-02-15T00:05:00Z"), {}).events.length === 0 && N.dueReminders(noSnap, ui, Date.parse("2027-03-15T00:05:00Z"), {}).events.length === 0, "rows with a gap, or not approved, never go out");
   ur = N.dueReminders(noSnap, ui, Date.parse("2027-04-11T15:01:00Z"), {});
-  ok(ur.events.length === 1 && N.messagesFor({ lang: "sr-Latn" }, ur.events)[0].body === "English only", "no Serbian text: Serbian phones get the English");
+  ok(ur.events.length === 1 && N.messagesFor({ lang: "sr-Latn" }, ur.events)[0].body === "English only" && N.messagesFor({ lang: "sr-Cyrl" }, ur.events)[0].body === "English only" && N.messagesFor({ lang: "sr-Cyrl" }, ur.events)[0].title === "No Serbian", "no Serbian text: Serbian phones get the English, not spelled in Cyrillic");
+
+  /* facts in place of an update that isn't ready */
+  const FX = '"Fact (English)","Fact (Serbian)","Approved","Source"\n' +
+    '"Fact one.","Činjenica jedan.","Yes","a"\n' +
+    '"Not approved.","Nije odobreno.","","b"\n' +
+    '"Has a [GAP].","Ima [PRAZNINU].","Yes","c"\n' +
+    '"Fact two.","","Yes","d"';
+  const fi = N.parseInfo("", "", "", UPD, FX);
+  ok(fi.tabs.facts && fi.facts.length === 2 && fi.problems.some(p => p.tab === "Facts" && p.row === 4), "Facts tab: two approved facts; one with a [gap] listed, unapproved left out");
+  let fr = N.dueReminders(noSnap, fi, Date.parse("2027-02-15T00:05:00Z"), {});   /* Feb 14: approved but has a gap */
+  ok(fr.events.length === 1 && fr.events[0].factKey && fr.events[0].factRow === 2, "an update with a gap: the first approved fact goes instead");
+  ms = N.messagesFor({ lang: "sr-Latn" }, fr.events);
+  ok(ms[0].title === "🏀 SNF Čikago 2027: da li ste znali?" && /Da li ste znali\? Činjenica jedan\.$/.test(ms[0].body), "in Serbian, with the friendly opening");
+  const sentF = { [fr.events[0].key]: 1, [fr.events[0].factKey]: 1 };
+  fr = N.dueReminders(noSnap, fi, Date.parse("2027-03-15T00:05:00Z"), sentF);   /* Mar 14: not approved */
+  ok(fr.events.length === 1 && fr.events[0].factRow === 5 && N.messagesFor({ lang: "sr-Cyrl" }, fr.events)[0].body === "Looking forward to hosting you in Chicago. Did you know? Fact two." && N.messagesFor({ lang: "sr-Cyrl" }, fr.events)[0].title === "🏀 SNF Chicago 2027: did you know?", "next date: the next fact, never the same one twice (no Serbian: English)");
+  sentF[fr.events[0].key] = 1; sentF[fr.events[0].factKey] = 1;
+  const fi2 = N.parseInfo("", "", "", UPD.replace('"3/14/2027"', '"3/21/2027"'), FX);
+  ok(N.dueReminders(noSnap, fi2, Date.parse("2027-03-22T00:05:00Z"), sentF).events.length === 0, "no approved fact left: nothing goes");
+  ok(N.dueReminders(noSnap, fi, Date.parse("2027-01-18T00:05:00Z"), {}).events[0].factKey === undefined, "a ready update goes as written, no fact");
+  const two = N.parseInfo("", "", "", UPD.replace('"4/11/2027","10:00 AM","No Serbian","English only","","","yes"', '"2/14/2027","","Same day","Also [GAP]","","",""'), FX);
+  fr = N.dueReminders(noSnap, two, Date.parse("2027-02-15T00:05:00Z"), {});
+  ok(fr.events.length === 2 && fr.events[0].factKey !== fr.events[1].factKey, "two rows at the same time: two different facts");
 
   /* phones that are gone */
   ok(N.cleanPrefs({ dev: "iPhone app" }).dev === "iPhone app" && N.cleanPrefs({ dev: "<b>x" }).dev === "Other", "device label: only plain known names");

@@ -31,15 +31,17 @@ h1{font-size:19px;margin:0 0 4px}p.s{color:#5b6775;margin:0 0 14px;font-size:13p
  var UPDATES='"Send date","Send time","Title (English)","Message (English)","Title (Serbian)","Message (Serbian)","Approved"\n'+
   '"1/17/2027","6:00 PM","🏀 Made-up update","Looking forward to hosting you. (made-up test row)","🏀 Probna vest","Radujemo se vašem dolasku. (probni red)","Yes"\n'+
   '"2/14/2027","6:00 PM","Gap test","Hotels: [HOTELS]","Gap","Hoteli: [HOTELI]","Yes"';
+ var FACTS='"Fact (English)","Fact (Serbian)","Approved","Source"\n'+
+  '"(made-up test fact) The first SNF tournament was a test.","(probna činjenica) Prvi SNF turnir bio je proba.","Yes","test"';
  var PHONES=[{follows:["Pee Wee A|HRSOC Athletics – Blue"],lang:"en",dev:"iPhone app"},{follows:["Pee Wee A|HRSOC Athletics – Blue"],lang:"sr-Latn"},{follows:["Pee Wee A|HRSOC Athletics – Blue"],lang:"sr-Cyrl"},{follows:[],lang:"en"}];
- var RUNS=[["Sunday Jan 17, 6:05 PM: a made-up countdown update (one with a [gap] stays back)","2027-01-18T00:05:00Z",false],["Thursday 6:05 PM: welcome party starts at 7","2027-06-10T23:05:00Z",false],["Saturday 12:05 PM: four finals start at 1:00","2027-06-12T17:05:00Z",false],["Saturday 12:35 PM: one final at 1:30","2027-06-12T17:35:00Z",false],["Saturday: three finals end in the same minute","2027-06-12T19:40:00Z",true]];
+ var RUNS=[["Sunday Feb 14, 6:05 PM: the update still has a [gap], so a made-up fact goes instead","2027-02-15T00:05:00Z",false],["Sunday Jan 17, 6:05 PM: a made-up countdown update (one with a [gap] stays back)","2027-01-18T00:05:00Z",false],["Thursday 6:05 PM: welcome party starts at 7","2027-06-10T23:05:00Z",false],["Saturday 12:05 PM: four finals start at 1:00","2027-06-12T17:05:00Z",false],["Saturday 12:35 PM: one final at 1:30","2027-06-12T17:35:00Z",false],["Saturday: three finals end in the same minute","2027-06-12T19:40:00Z",true]];
  function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});}
  Promise.all([fetch("data/games.csv").then(function(r){return r.text();}),fetch("data/teams.csv").then(function(r){return r.text();})]).then(function(x){
   var rows=parse(x[0]),h=rows[0],cA=h.indexOf("Score A"),cB=h.indexOf("Score B"),cW=h.indexOf("Winner (no score)");
   function games(unplayed){return rows.map(function(r,i){r=r.slice();if(i&&unplayed.indexOf(r[0])>=0){r[cA]="";r[cB]="";r[cW]="";}return csvRow(r);}).join("\n");}
   var before=games(FIN),after3=games(FIN.filter(function(id){return ["IB-15","PGA-07","PB-16"].indexOf(id)<0;}));
   return Promise.all(RUNS.map(function(run){
-   var body={games:run[2]?after3:before,before:run[2]?before:"",teams:x[1],days:DAYS,places:PLACES,events:EVENTS,updates:UPDATES,at:run[1],phones:PHONES};
+   var body={games:run[2]?after3:before,before:run[2]?before:"",teams:x[1],days:DAYS,places:PLACES,events:EVENTS,updates:UPDATES,facts:FACTS,at:run[1],phones:PHONES};
    return fetch("/api/push/dryrun",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(j){return [run,j];});
   }));
  }).then(function(res){

@@ -154,6 +154,8 @@ const W = {
   test_b:      ["You're following {n}. Results show up here as soon as they're entered.", "Broj praćenih ekipa: {n}. Rezultati stižu ovde čim se upišu."],
   test_none:   ["Announcements, finals and gatherings are on. Pick teams in the app to get their game reminders and scores too.", "Obaveštenja organizatora, finala i okupljanja su uključena. Izaberite ekipe u aplikaciji da biste dobijali i podsetnike za njihove utakmice i rezultate."],
   more_t:      ["🏀 {n} updates for your teams", "🏀 Novosti za vaše ekipe: {n}"],
+  fact_t:      ["🏀 SNF Chicago 2027: did you know?", "🏀 SNF Čikago 2027: da li ste znali?"],
+  fact_b:      ["Looking forward to hosting you in Chicago. Did you know?", "Radujemo se vašem dolasku u Čikago. Da li ste znali?"],
   news_t:      ["📣 SNF Chicago 2027", "📣 SNF Čikago 2027"],
   rem1_t:      ["⏰ {t} plays at {time} · {div}", "⏰ {t} igra u {time} · {div}"],
   rem2_t:      ["⏰ {a} vs {b} at {time} · {div}", "⏰ {a} – {b} u {time} · {div}"],
@@ -208,9 +210,11 @@ export function eventMessage(ev, lang, followed) {
       body: say("match_b", { a: ev.a, b: ev.b, when: when(ev, lang) || tbd }, lang), tag: "g-" + ev.id };
   }
   if (ev.kind === "news") {
-    const pick = (o) => o && (lang === "en" ? o.en : o.sr);
-    const conv = (s) => lang === "sr-Cyrl" ? toCyrillic(s) : s;
-    const title = pick(ev.title) ? conv(pick(ev.title)) : say("news_t", {}, lang);
+    /* no Serbian text: Serbian phones get the English as written (never spelled in Cyrillic) */
+    const english = lang !== "en" && ev.body && !ev.body.sr;
+    const pick = (o) => o && (lang === "en" || english ? o.en : o.sr);
+    const conv = (s) => lang === "sr-Cyrl" && !english ? toCyrillic(s) : s;
+    const title = pick(ev.title) ? conv(pick(ev.title)) : say("news_t", {}, english ? "en" : lang);
     return { title, body: conv(pick(ev.body) || ev.body.en || ""), tag: "news-" + (ev.at || "") };
   }
   return null;
@@ -230,6 +234,10 @@ export function eventMessage(ev, lang, followed) {
              Title (Serbian) | Message (Serbian) | Approved
              The countdown updates to everyone with announcements on. A row goes out
              only when Approved says Yes and nothing in it is still a gap in [brackets].
+     Facts:  Fact (English) | Fact (Serbian) | Approved | Source
+             When an update's time comes and its row isn't ready (not approved, or
+             still has a gap), the next approved fact that hasn't gone out yet is sent
+             in its place. Each fact goes out once. Source is for the organizers only.
    Nothing is guessed: a game or event without a real date, time and place
    (with its address) gets no reminder, and is listed in `held` instead.
    ========================================================================== */
@@ -291,8 +299,8 @@ const clock = (min, lang) => {
 const dayKey = d => String(d || "").trim().toUpperCase().slice(0, 3);
 const placeCode = c => (String(c || "").trim().toUpperCase().split(/\s+/)[0] || "").replace(/[^A-Z0-9_-]/g, "");
 
-export function parseInfo(daysCsv, placesCsv, eventsCsv, updatesCsv) {
-  const info = { days: {}, places: { GROUNDS }, events: [], updates: [], problems: [], tabs: { days: false, places: false, events: false, updates: false } };
+export function parseInfo(daysCsv, placesCsv, eventsCsv, updatesCsv, factsCsv) {
+  const info = { days: {}, places: { GROUNDS }, events: [], updates: [], facts: [], problems: [], tabs: { days: false, places: false, events: false, updates: false, facts: false } };
   const prob = (tabName, row, msg) => info.problems.push({ tab: tabName, row, message: msg });
   const days = tab(daysCsv, ["day", "date"]);
   if (days) {
@@ -341,16 +349,35 @@ export function parseInfo(daysCsv, placesCsv, eventsCsv, updatesCsv) {
       const date = parseDate(r.senddate), t = val(r.sendtime) ? parseTime(r.sendtime) : 18 * 60;
       const gap = /\[[^\]]*\]/.test([ten, men, tsr, msr].join(" "));
       const label = (ten || men).slice(0, 40);
-      if (!ok) { info.updates.push({ row: r._row, date, start: t, approved: false, gap }); return; }
+      /* a row that isn't ready still holds its date: a fact goes out then instead */
+      const slot = { row: r._row, date, start: t < 0 ? 18 * 60 : t, approved: false, gap };
+      if (!ok) { if (date) info.updates.push(slot); return; }
       const miss = [];
       if (!date) miss.push("Send date"); if (t < 0) miss.push("Send time"); if (!men) miss.push("Message (English)");
-      if (miss.length) { prob("Updates", r._row, label + ": approved, but missing " + miss.join(", ") + ", so it won't go out"); return; }
-      if (gap) { prob("Updates", r._row, label + ": approved, but still has a gap in [brackets], so it won't go out"); return; }
+      if (miss.length) { prob("Updates", r._row, label + ": approved, but missing " + miss.join(", ") + ", so it won't go out"); if (date) info.updates.push(slot); return; }
+      if (gap) { prob("Updates", r._row, label + ": approved, but still has a gap in [brackets], so it won't go out"); info.updates.push(slot); return; }
       info.updates.push({ row: r._row, date, start: t, approved: true,
-        title: { en: ten, sr: tsr || ten }, body: { en: men, sr: msr || men }, srMissing: !msr });
+        title: { en: ten, sr: msr ? tsr || ten : "" }, body: { en: men, sr: msr }, srMissing: !msr });
+    });
+  }
+  const fx = tab(factsCsv, ["factenglish", "approved"]);
+  if (fx) {
+    info.tabs.facts = true;
+    fx.forEach(r => {
+      const en = String(r.factenglish == null ? "" : r.factenglish).trim(), sr = String(r.factserbian == null ? "" : r.factserbian).trim();
+      if (!en) return;
+      if (!/^(yes|y|da|x|✓|✔|true|approved|odobreno)$/i.test(String(r.approved || "").trim())) return;
+      if (/\[[^\]]*\]/.test(en + " " + sr)) { prob("Facts", r._row, en.slice(0, 40) + ": approved, but still has a gap in [brackets], so it won't go out"); return; }
+      info.facts.push({ row: r._row, key: "f|" + hashText(en), en, sr });
     });
   }
   return info;
+}
+
+/* a short, steady id for a fact's English text, so moving rows doesn't resend it */
+function hashText(t) {
+  let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+  return h.toString(36);
 }
 
 export const REMIND_BEFORE = 60, REMIND_LATEST = 30;   /* minutes: send from 60 down to 30 before the start */
@@ -389,14 +416,21 @@ export function dueReminders(cur, info, now, sent) {
       stage: g.stage, final: !!FINAL_STAGES[g.stage], place: w.place,
       keys: [g.a, g.b].filter(Boolean).map(t => followKey(g.div, t)) });
   });
-  /* countdown updates: approved rows go out at their send time (or within 6 hours after, if a check was missed) */
+  /* countdown updates: approved rows go out at their send time (or within 6 hours after, if a check was missed).
+     A row that isn't ready sends the next unused approved fact instead; with none left, nothing goes. */
+  const usedFacts = {};
   (info.updates || []).forEach(u => {
-    if (!u.approved) return;
     const at = chicagoMs(u.date, u.start);
     if (at == null || now < at || now >= at + 6 * 3600000) return;
     const key = "u|" + u.date + "|" + u.start + "|" + u.row;
     if (sent[key]) return;
-    events.push({ kind: "news", key, at, title: u.title, body: u.body, row: u.row });
+    if (u.approved) { events.push({ kind: "news", key, at, title: u.title, body: u.body, row: u.row }); return; }
+    const f = (info.facts || []).find(x => !sent[x.key] && !usedFacts[x.key]);
+    if (!f) return;
+    usedFacts[f.key] = 1;
+    events.push({ kind: "news", key, factKey: f.key, at, row: u.row, factRow: f.row,
+      title: { en: W.fact_t[0], sr: W.fact_t[1] },
+      body: { en: W.fact_b[0] + " " + f.en, sr: f.sr ? W.fact_b[1] + " " + f.sr : "" } });
   });
   info.events.forEach(e => {
     const at = chicagoMs(e.date, e.start);

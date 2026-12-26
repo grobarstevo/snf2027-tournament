@@ -5,8 +5,8 @@
      subs/<sha256 of endpoint>  {sub, follows, topics, lang, dev, created, updated}
      dead/<sha256 of endpoint>  a push address the phone's push service said is gone (404/410):
                                 never signed up again, so the app makes a fresh one
-     state/info                 the Days, Places, Events and Updates tabs (read every 10 minutes)
-     state/reminded             reminders and countdown updates already sent, so none goes out twice
+     state/info                 the Days, Places, Events, Updates and Facts tabs (read every 10 minutes)
+     state/reminded             reminders, countdown updates and facts already sent, so none goes out twice
      state/vapid                the VAPID key pair, made once on first use
      state/secret               a random secret the functions use to call each other
      state/last                 the last snapshot of the sheet (for diffs)
@@ -150,8 +150,8 @@ async function readInfo(force) {
   const s = store(), old = await s.get("state/info", { type: "json" });
   if (!force && old && old.at && Date.now() - old.at < 10 * 60000) return old;
   const get = tab => fetchTab(tab).catch(() => "");
-  const [d, p, e, u] = await Promise.all([get("Days"), get("Places"), get("Events"), get("Updates")]);
-  const info = Object.assign(parseInfo(d, p, e, u), { at: Date.now() });
+  const [d, p, e, u, f] = await Promise.all([get("Days"), get("Places"), get("Events"), get("Updates"), get("Facts")]);
+  const info = Object.assign(parseInfo(d, p, e, u, f), { at: Date.now() });
   await s.setJSON("state/info", info);
   return info;
 }
@@ -177,13 +177,15 @@ export async function checkSheet(origin, opts) {
     const r = dueReminders(cur, info, Date.now(), sent);
     const events = d.events.concat(opts.reset ? [] : r.events);
     if (r.events.length && !opts.reset) {
-      const keep = {}; Object.keys(sent).forEach(k => { if (Date.now() - sent[k] < 3 * 864e5) keep[k] = sent[k]; });
-      r.events.forEach(e => { keep[e.key] = Date.now(); });   /* marked before sending, so a retry can't send twice */
+      /* facts that went out are kept for good, so none is sent twice; the rest is kept 3 days */
+      const keep = {}; Object.keys(sent).forEach(k => { if (k.startsWith("f|") || Date.now() - sent[k] < 3 * 864e5) keep[k] = sent[k]; });
+      r.events.forEach(e => { keep[e.key] = Date.now(); if (e.factKey) keep[e.factKey] = Date.now(); });   /* marked before sending, so a retry can't send twice */
       await s.setJSON("state/reminded", keep);
     }
     result = { ok: true, games: tour.games.length, events: events.length, reminders: opts.reset ? 0 : r.events.length,
       bulk: d.bulk || "", found: d.found || 0, held: r.held.length, heldSample: r.held.slice(0, 5),
-      infoProblems: (info.problems || []).slice(0, 10), tabs: info.tabs };
+      infoProblems: (info.problems || []).slice(0, 10), tabs: info.tabs,
+      factsLeft: (info.facts || []).filter(f => !sent[f.key]).length };
     if (events.length) {
       const job = await queueJob(events, origin, "sheet");
       result.job = job;

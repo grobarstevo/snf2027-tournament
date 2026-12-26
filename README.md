@@ -71,6 +71,10 @@ How it works:
 
 **Countdown updates** (Updates tab): each row goes to every phone with announcements on, at its send date and time (Chicago; 6:00 PM when the time is blank), once. A row goes out only when Approved says Yes and nothing in it is still a gap in [square brackets]; an approved row with a gap is listed on the organizer page instead. If a check is missed, a row still goes out up to 6 hours late, never later, so rows added for past dates stay quiet. Serbian columns blank: Serbian phones get the English text.
 
+| Facts | Fact (English), Fact (Serbian), Approved, Source | The 2023 champions…, …, Yes, nba.com/… |
+
+**Facts** (Facts tab): when an update's date comes and its row isn't ready (not marked Yes, or still has a [gap]), the next approved fact that hasn't gone out yet is sent instead, as "Did you know?". Each fact goes out once, ever. With no approved fact left, nothing goes that week. Source is never sent.
+
 The Places Code is the first word of the Games tab's Court column ("WHS 1" → WHS). The Cathedral grounds are built in as GROUNDS. The Places tab also adds the gyms to the Gyms page and turns their court chips into direction buttons. Serbian columns are optional; when one is blank, Serbian readers see the English text.
 - The push keys (VAPID) are made on first use and kept in Netlify Blobs; nothing to set up.
 

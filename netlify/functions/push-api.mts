@@ -91,7 +91,7 @@ export default async (req: Request, context: Context) => {
     if (!txt(body.games) || !txt(body.teams) || isNaN(at)) return json({ ok: false, error: "needs games, teams and at" }, 400);
     const cur = snapshot(buildTournament(txt(body.games), txt(body.teams)));
     const prev = txt(body.before) ? snapshot(buildTournament(txt(body.before), txt(body.teams))) : null;
-    const info = parseInfo(txt(body.days), txt(body.places), txt(body.events), txt(body.updates));
+    const info = parseInfo(txt(body.days), txt(body.places), txt(body.events), txt(body.updates), txt(body.facts));
     const d = prev ? diff(prev, cur) : { events: [] as any[], bulk: "" };
     const r = dueReminders(cur, info, at, {});
     const events = d.events.concat(r.events);
