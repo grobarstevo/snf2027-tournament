@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="SNF 27 Basketball — 87th Annual Serb National Federation tournament guide, Chicago 2027: brackets, live scores, gyms, directions, shuttles and rules.">
+<meta name="description" content="Guide to the 87th Annual Serb National Federation (SNF) Basketball Tournament, Chicago 2027: brackets, live scores, gyms and rules, in English and Serbian.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#19254a">
 
@@ -25,7 +25,7 @@
 <!-- ===== Link previews (texting / WhatsApp / Viber / Facebook) ===== -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SNF 27 Basketball">
-<meta property="og:title" content="SNF Chicago 2027 — Tournament Guide">
+<meta property="og:title" content="SNF Chicago 2027 — Basketball Tournament Guide">
 <meta property="og:description" content="87th Annual SNF Basketball Tournament, June 10–13, 2027, Chicago — brackets, live scores, gyms and directions.">
 <meta property="og:url" content="https://snf2027.netlify.app/">
 <link rel="canonical" href="https://snf2027.netlify.app/">
@@ -34,17 +34,21 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SNF Chicago 2027 — June 10–13, 2027, Chicago, Illinois">
 <meta name="twitter:image" content="https://snf2027.netlify.app/social-card.jpg">
+<meta name="twitter:title" content="SNF Chicago 2027 — Basketball Tournament Guide">
 <meta name="twitter:card" content="summary_large_image">
-<title>SNF Chicago 2027 — Tournament Guide</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>SNF Chicago 2027 — Basketball Tournament Guide</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SNF Chicago 2027","alternateName":["SNF 27","SNF 27 Basketball"],"url":"https://snf2027.netlify.app/"}</script>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* ===== Oswald (self-hosted so headings work offline and in Cyrillic). SIL OFL 1.1, see fonts/README.txt ===== */
 @font-face{font-family:Oswald;font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/oswald-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Oswald;font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/oswald-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Oswald;font-style:normal;font-weight:200 700;font-display:swap;src:url(fonts/oswald-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* ===== Inter (self-hosted too: no outside request can hold up the page on slow gym Wi-Fi). SIL OFL 1.1 ===== */
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* ===== SNF Chicago 2027 palette (from snfchicago.com) ===== */
 :root{
  --navy:#19254a; --navy-d:#14283f; --deep:#071421; --navy-2:#19254a;
@@ -119,10 +123,8 @@ a{color:var(--red-d)}
 .ticker{background:var(--red);color:#fff}
 .ticker .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;text-align:center}
 .ticker i{font-style:normal;opacity:.9}
-/* directions card (inside hero) */
-.qcard{margin-top:14px;background:#fff;border-radius:4px;padding:10px;box-shadow:0 10px 26px rgba(5,16,34,.35);position:relative;z-index:2;color:var(--ink)}
-.qcard summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--ink);list-style:none;display:flex;align-items:center;gap:6px}
-.qcard summary::-webkit-details-marker{display:none}
+/* directions card (top of Gyms) */
+.qhead{display:block;font-size:15px;margin-bottom:9px}
 .qrow{display:flex;gap:8px}
 .qrow select{flex:1;min-width:0;border:1.5px solid #D6DEEA;border-radius:4px;padding:11px 10px;font-size:15px;font-weight:600;color:var(--ink);background:#F7F9FC;font-family:inherit}
 .qrow button{background:var(--red);color:#fff;border:0;border-radius:4px;padding:11px 18px;font-weight:800;font-size:14px;letter-spacing:.05em;cursor:pointer;font-family:inherit}
@@ -133,7 +135,7 @@ a{color:var(--red-d)}
 .tabs{position:sticky;top:0;z-index:40;background:rgba(245,242,235,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0}
 .tabs .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .tabs .wrap::-webkit-scrollbar{display:none}
-.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}
+.tabs button{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}
 .tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 main{padding:16px 0 8px}
 section.tab{display:none}
@@ -166,6 +168,7 @@ h2.sec::before{content:"";display:block;width:28px;height:3px;background:var(--r
 /* ---------- chips / filters ---------- */
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+@media(min-width:720px){.chips{flex-wrap:wrap;overflow:visible}}   /* a mouse can't swipe: show every choice on a computer */
 .chips button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
 .chips button.on{background:var(--red);border-color:var(--red);color:#fff}
 .dayrow button.on{background:var(--navy);border-color:var(--navy)}
@@ -404,7 +407,7 @@ html.noscroll,html.noscroll body{overflow:hidden}
 .instlater{display:block;width:calc(100% - 36px);margin:14px 18px 0;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:12px;font:700 14px/1 Inter,sans-serif;cursor:pointer}
 .getapp{margin-top:14px;color:#fff;border-color:rgba(255,255,255,.6)}
 html.standalone .getapp{display:none}
-.appcard{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-left:5px solid var(--red)}
+.appcard{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .apptxt{flex:1 1 230px;min-width:0}
 .apptxt b{display:block;font-size:15px;color:var(--ink);line-height:1.3}
 .apptxt span{display:block;font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.45}
@@ -424,6 +427,7 @@ html.standalone .appinst{display:none}
 .alrrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .alrrow:empty{display:none}
 .alrmsg{font-size:13px;color:var(--mut);margin:10px 0 0;min-height:1.2em;line-height:1.4}
+.apptxt .appstop{color:var(--red-t);font-weight:600}
 .alrmsg.ok{color:var(--win)}
 .alrmsg.bad{color:var(--red-t)}
 .alr .navbtn[disabled],.alr .altbtn[disabled]{opacity:.55;cursor:default}
@@ -448,11 +452,15 @@ html.standalone .appinst{display:none}
 .tag.moved{background:#fff3d6;border:1px solid #f0d28a;color:var(--gold-t)}
 /* ---------- bracket view ---------- */
 .viewrow button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.bwrap{overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}
-.bboard{display:flex;gap:10px;align-items:stretch;min-width:max-content;padding:2px 2px 4px}
-.bcol{display:flex;flex-direction:column;justify-content:space-around;gap:7px;min-width:150px;max-width:178px}
-.bcol h5{font-family:var(--disp);font-size:11.5px;font-weight:600;letter-spacing:.1em;color:var(--mut);margin:0;text-transform:uppercase;text-align:center}
-.bx{background:var(--card);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.bwrap{overflow-x:auto;overflow-y:hidden;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.bboard{position:relative;display:flex;gap:30px;align-items:stretch;min-width:max-content;padding:2px 2px 4px}
+.bcol{display:flex;flex-direction:column;gap:8px;width:182px}
+.bcells{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.blines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.blines path{fill:none;stroke:#b4bdca;stroke-width:1.5}
+.blines path.hot{stroke:var(--red);stroke-width:2.5}
+.bcol .bh{font-family:var(--disp);font-size:11.5px;font-weight:600;letter-spacing:.1em;color:var(--mut);margin:0;text-transform:uppercase;text-align:center}
+.bx{position:relative;background:var(--card);border:1px solid var(--line);border-radius:5px;overflow:hidden}
 .bx .tr{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 8px;font-size:11.5px;font-weight:600;line-height:1.2}
 .bx .tr+.tr{border-top:1px dashed var(--dash)}
 .bx .tr.w{background:var(--win-bg);color:#17643a}
@@ -469,7 +477,6 @@ html.standalone .appinst{display:none}
 .syncbtn{margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;flex:0 0 auto}
 :focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:3px}
 .hero :focus-visible,.topstrip :focus-visible,.foot :focus-visible,.fbottom :focus-visible,.ticker :focus-visible{outline-color:#ffd166}
-.qcard :focus-visible{outline-color:var(--navy)}
 .insthead :focus-visible,.webpop-bar :focus-visible{outline-color:#ffd166}
 
 /* ================= A11Y / RESPONSIVE / POLISH ================= */
@@ -533,12 +540,167 @@ html.standalone .appinst{display:none}
  .ticker span{white-space:nowrap}
  .ticker .t3,.ticker .i2{display:none}
 }
+/* ================= APP POLISH =================
+   icons, next-game card, team list, all-games list, phone tab bar */
+.ni{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabs button .ni{width:17px;height:17px}
+main.wrap{padding-top:18px;padding-bottom:8px}
+/* picker + team card read as one card */
+.teampick{border-left:5px solid var(--red);border-bottom:0;border-radius:6px 6px 0 0;margin:0;padding:13px 14px 4px}
+.pickhint{flex:1 0 100%;margin:0;font-size:12.5px;color:var(--mut)}
+.pstrip{background:#fdf0c4;border:1px solid #ecd58a;color:#5c4708;border-radius:4px;font-size:12.5px;font-weight:700;padding:7px 10px;margin:0 0 10px}
+.netwarn{background:var(--loss-bg);border:1px solid #efc3c6;color:#8d1f26;border-radius:4px;font-size:13px;font-weight:700;padding:9px 11px;margin:0 0 12px}
+.netwarn[hidden],.pstrip[hidden]{display:none}
+/* team header + next game */
+.thead{border-left:5px solid var(--red);border-top:0;border-radius:0 0 6px 6px;padding:8px 14px 14px}
+.thtop{display:flex;align-items:center;gap:8px}
+.thead .coach{flex:1;min-width:0;font-size:13px;line-height:1.4;color:var(--mut);font-weight:600;margin:0}
+.thead .coach b{display:block;color:var(--ink);font-size:14.5px;font-weight:800}
+.icobtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;min-width:40px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:4px;padding:0 10px;font:700 12.5px/1 Inter,sans-serif;cursor:pointer;flex:0 0 auto}
+.icobtn.on{background:var(--win-bg);border-color:#b9dcc6;color:var(--win)}
+.thead .chips{margin:10px 0 0;padding-bottom:2px}
+.nx{margin-top:12px;background:var(--navy);color:#fff;border-radius:5px;padding:12px 14px;border-top:3px solid var(--red)}
+.nxk{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#cbd6e2;margin-bottom:6px}
+.nxk b{color:#fff;font-weight:800;margin-left:auto}
+.nxg{display:flex;gap:14px;align-items:center;padding:8px 0}
+.nxg+.nxg{border-top:1px solid rgba(255,255,255,.16)}
+.nxt{font-family:var(--disp);font-weight:500;font-size:25px;line-height:1;white-space:nowrap;min-width:92px}
+.nxt small{display:block;font:600 12px/1 Inter,sans-serif;color:#cbd6e2;margin-top:6px}
+.nxm{min-width:0;flex:1;font-size:15.5px;font-weight:700;line-height:1.3}
+.nxm small{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;font-weight:600;color:#cbd6e2;margin-top:4px}
+.nx .chip{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.38);color:#fff}
+.nx .chip.plain{background:transparent}
+.nxwins{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.7}
+.nxwins b{font-weight:800}
+/* team list, grouped by day */
+.dayh{font-family:var(--disp);font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.02em;margin:0;padding:12px 0 6px;color:var(--ink)}
+.tlist{padding:2px 14px 8px}
+.tg{display:grid;grid-template-columns:74px 1fr auto;gap:2px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tg .tgt{font-family:var(--disp);font-weight:600;font-size:16px;white-space:nowrap;color:var(--ink)}
+.tg .tgm{min-width:0;font-size:14.5px;font-weight:700;line-height:1.3}
+.tg .tgs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:12.5px;font-weight:600;color:var(--mut);margin-top:3px}
+.tg .chip{padding:3px 8px;font-size:11.5px}
+.res{display:inline-block;font-family:var(--disp);font-weight:600;font-size:15px;white-space:nowrap;border-radius:3px;padding:3px 8px;background:#f0f2f5;color:#4c5866}
+.res.w{background:var(--win-bg);color:var(--win)}
+.res.l{background:var(--loss-bg);color:var(--loss)}
+.res.now{background:var(--red);color:#fff;font-family:Inter,sans-serif;font-size:11.5px;font-weight:800}
+.fintag{color:var(--gold-t);font-weight:800}
+.nx .fintag{color:#f3d98b}
+.game .agt{font-size:15px;padding-top:2px}
+.game .agt b{font-size:17px}
+.game .agt.w b{color:var(--win)}
+.tlist details summary,.older summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:12px 0;color:#2a3b52}
+/* all games, every division, by time */
+.findrow{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:0 11px;margin:2px 0 10px;color:var(--mut)}
+.findrow[hidden]{display:none}
+.findrow input{flex:1;min-width:0;border:0;background:transparent;font:500 16px/1.2 Inter,sans-serif;color:var(--ink);padding:11px 0}
+.findrow input:focus{outline:0}
+.findrow:focus-within{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.slot{display:flex;align-items:baseline;gap:10px;margin:14px 0 6px}
+.slot h4{font-family:var(--disp);font-weight:600;font-size:18px;margin:0}
+.slot span{font-size:12.5px;color:var(--mut);font-weight:600}
+.slotbox{background:var(--card);border:1px solid var(--line);border-radius:6px}
+.ag{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line)}
+.ag:first-child{border-top:0}
+.ag.ours{box-shadow:inset 4px 0 0 var(--red)}
+.agd{font-size:12px;font-weight:700;color:#3f4d5c;line-height:1.25}
+.agt{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:500;line-height:1.45;color:#3f4d5c}
+.agt.w{font-weight:800;color:var(--ink)}
+.agt b{font-family:var(--disp);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.agt.tbd{font-style:italic;color:#5f6b78}
+.agr{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.ag .chip{padding:3px 8px;font-size:11px}
+.dayhd{font-family:var(--disp);font-weight:600;font-size:22px;text-transform:uppercase;margin:18px 0 0}
+/* finals: champion first */
+.frow{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;align-items:center}
+.frow b.t{min-width:92px}
+.frow .flabel{font-weight:800;font-size:14px}
+.frow .fchamp{grid-column:2;align-items:center;font-size:14.5px}
+.nosc{font-size:12px;color:var(--mut)}
+/* more sheet */
+.morebox{background:#fff}
+.morehead{display:flex;align-items:center;padding:14px 16px 6px}
+.morehead h2{font-family:var(--disp);font-weight:600;font-size:23px;text-transform:uppercase;margin:0}
+.morehead .instx{background:var(--soft);color:var(--navy)}
+.morelist{display:flex;flex-direction:column;padding:0 16px 6px}
+.morelist button{display:flex;align-items:center;gap:14px;min-height:52px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:700 15.5px/1.2 Inter,sans-serif;text-align:left;cursor:pointer;padding:0 4px}
+.morelist button:first-child{border-top:0}
+.morelist .ni{width:21px;height:21px;color:var(--red-t)}
+html.standalone .moreinst{display:none}
+.morebtn{display:none}
+/* only Home carries the poster; every other tab starts with its own content */
+body.inner .hero,body.inner .ticker{display:none}
+.title .n{white-space:nowrap}
+.navbtn .ni,.altbtn .ni{width:17px;height:17px}
+.chip .ni,.laddr .ni{width:13px;height:13px;vertical-align:-2px;stroke-width:2.2}
+@media(hover:hover){.icobtn:hover{border-color:var(--navy)}.morelist button:hover{color:var(--red-t)}}
+/* phones: the tabs sit at the bottom, under the thumb, all in view */
+@media(max-width:719px){
+ body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+ .tabs{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:60;background:#fff;backdrop-filter:none;border-top:1px solid var(--line);border-bottom:0;padding:0 20% env(safe-area-inset-bottom,0px) 0;box-shadow:0 -4px 16px rgba(5,16,34,.07)}
+ .tabs .wrap{padding:0;gap:0;max-width:none;overflow:visible}
+ .tabs button,.tabs button.on,.morebtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:60px;border:0;border-radius:0;background:none;color:#566371;font:700 11.5px/1 Inter,sans-serif;padding:0 2px;cursor:pointer}
+ .tabs button{flex:1 1 0;min-width:0}
+ .tabs button.xtra{display:none}
+ .tabs button .ni,.morebtn .ni{width:23px;height:23px}
+ .tabs button.on,.morebtn.on{color:var(--red-t);box-shadow:inset 0 3px 0 var(--red)}
+ .morebtn{position:fixed;right:0;bottom:env(safe-area-inset-bottom,0px);z-index:61;width:20%}
+ .tabs button:focus-visible,.morebtn:focus-visible{outline-offset:-4px}
+ .sharetoast{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+ .brandbar .wrap{min-height:58px}
+ .brandbar img{width:44px;height:44px}
+ .bname{font-size:16px;white-space:nowrap}
+ .hero{padding:15px 0 14px}
+ .hero .eyebrow{display:none}
+ .title{font-size:clamp(30px,10.7vw,64px);margin-top:0;white-space:nowrap}
+ .practice{font-size:11.5px;padding:4px 8px}
+ .herobtns{gap:12px}
+ .title br{display:none}
+ .title .n{margin-left:.22em}
+ .hdate{margin-top:8px;font-size:18px}
+ .practice{margin-top:10px}
+ .cdown{margin-top:14px;padding:9px 12px}
+ .cdhead{margin-bottom:5px}
+ .cdtitle{font-size:16px}
+ .cdnum{font-size:30px}
+ .cdlab{font-size:10px;letter-spacing:.06em;margin-top:5px}
+ .ticker .wrap{min-height:34px}
+}
+@media(max-width:480px){
+ .brandbar .bdate{display:none}
+ .brandbar .wrap{gap:8px}
+ .brandbar img{width:40px;height:40px}
+ .bname{font-size:14.5px;letter-spacing:-.02em}
+ .langpick button{padding:4px 5px;gap:3px}
+ .sharebtn{margin-left:0}
+ .cta{padding:12px;gap:8px;font-size:13px}
+ .vidbtn{font-size:12.5px;gap:6px}
+ .herobtns{gap:10px}
+ .cdown.live .cta{display:none}
+ .ticker .wrap{letter-spacing:.09em;gap:9px}
+}
+@media(max-width:350px){.bname{display:none}.tabs button,.tabs button.on,.morebtn{font-size:10.5px}.nxt{font-size:21px;min-width:76px}.icobtn .lbl{display:none}}
 @media print{.hero video,.ticker,.tabs,.topstrip,.flag{display:none}.hero{background:none;color:#000}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></symbol>
+<symbol id="i-bracket" viewBox="0 0 24 24"><path d="M3 5h6v6H3M3 19h6v-6"/><path d="M9 8h5v8H9"/><path d="M14 12h7"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.5 4h9v6a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5H4V7a3.5 3.5 0 0 0 3.5 3.5M16.5 5.5H20V7a3.5 3.5 0 0 1-3.5 3.5"/><path d="M12 14.5V18M8 20.5h8M9.5 18h5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3"/><path d="M17.500 21v-7H15V7.500C15 5 16.200 3.300 17.500 3z"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="14" rx="2.500"/><path d="M4 12h16M7.500 18v2.500M16.500 18v2.500M8 15h.01M16 15h.01"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M6 3.500h12.500V20.500H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M4 18.500a2 2 0 0 1 2-2h12.500M8.500 8h6"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15z"/><path d="M10 20.500a2.200 2.200 0 0 0 4 0"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500"/><path d="M7 11H5v10h14V11h-2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M12 7v7M9 11.500l3 3 3-3"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4.500c5-2.500 8 2.500 14 0v9c-6 2.500-9-2.500-14 0"/></symbol>
+<symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m20.500 20.500-5.300-5.300"/></symbol>
+</defs></svg>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-<noscript><div style="background:#C8102E;color:#fff;padding:12px 16px;font-weight:700">This guide needs JavaScript for brackets and live scores. / Za rasporede i rezultate potreban je JavaScript.</div></noscript>
+<noscript><div data-nosnippet style="background:#C8102E;color:#fff;padding:12px 16px;font-weight:700">This guide needs JavaScript for brackets and live scores. / Za rasporede i rezultate potreban je JavaScript.</div></noscript>
 <div class="topstrip"><div class="wrap">
   <span data-i18n="top_dates">June 10–13, 2027</span><span class="sep" aria-hidden="true">/</span><span data-i18n="top_city">Chicago, Illinois</span>
   <span class="host" data-i18n="top_host">Hosted by Holy Resurrection Serbian Orthodox Cathedral</span>
@@ -562,54 +724,56 @@ html.standalone .appinst{display:none}
     <h1 class="title" data-i18n="hero_title">SNF Chicago<br><span class="n">2027.</span></h1>
     <div class="hdate" data-i18n="top_dates">June 10–13, 2027</div>
     <div class="sub" data-i18n="hdr_sub">87th Annual Tournament Guide · Holy Resurrection Serbian Orthodox Cathedral, Chicago</div>
-    <div class="practice" id="practiceTag" data-i18n="practice_tag" hidden>🧪 Practice mode — 2026 games loaded for testing</div>
+    <div class="practice" id="practiceTag" data-nosnippet data-i18n="practice_tag" hidden>🧪 Practice mode — 2026 games loaded for testing</div>
     <div class="herobtns">
-      <button class="cta" type="button" onclick="goTab('sched')"><span data-i18n="hero_cta">🏀 Brackets &amp; live scores</span><span aria-hidden="true">↘</span></button>
+      <button class="cta" type="button" onclick="goTab('sched')"><span data-i18n="hero_cta">Brackets &amp; live scores</span><span aria-hidden="true">→</span></button>
       <button class="vidbtn" id="vidBtn" type="button" aria-pressed="false" onclick="toggleVid()"><span aria-hidden="true" id="vidIcon">Ⅱ</span><span id="vidLabel">Pause video</span></button>
     </div>
     <div class="cdown" id="cdown" role="timer" aria-label="Tournament countdown"></div>
-    <details class="qcard" id="navDetails">
-      <summary>
-        <span style="font-size:16px">🧭</span> <span data-i18n="dir_summary">Tournament Directions</span> <span style="margin-left:auto;font-size:11px;color:var(--mut)" data-i18n="dir_tap">tap to open/close</span>
-      </summary>
-      <div class="qrow" style="margin-top:8px">
-        <select id="qsel" onchange="qHint()" aria-label="Choose a gym"></select>
-        <button onclick="qGo()">GO</button>
-      </div>
-      <div class="qhint" id="qhint" data-i18n="dir_hint">Pick a gym and tap GO for turn-by-turn directions.</div>
-      <div class="qhint" id="qpref" style="margin-top:2px"></div>
-    </details>
   </div>
 </header>
 <div class="ticker"><div class="wrap"><span data-i18n="tick1">One community.</span><i aria-hidden="true">✶</i><span data-i18n="tick2">One unforgettable weekend.</span><i class="i2" aria-hidden="true">✶</i><span class="t3" data-i18n="tick3">Chicago 2027.</span></div></div>
 <div id="tabsAnchor"></div>
 <nav class="tabs"><div class="wrap">
-  <button class="on" onclick="showTab('ours',this)" data-i18n="nav_home">🏠 Home</button>
-  <button onclick="showTab('sched',this)" data-i18n="nav_brackets">🗓️ Brackets</button>
-  <button onclick="showTab('finals',this)" data-i18n="nav_finals">🏆 Finals</button>
-  <button onclick="showTab('gyms',this)" data-i18n="nav_gyms">📍 Gyms</button>
-  <button onclick="showTab('social',this)" data-i18n="nav_picnic">🎉 Picnic &amp; Food</button>
-  <button onclick="showTab('shuttle',this)" data-i18n="nav_shuttles">🚌 Shuttles</button>
-  <button onclick="showTab('rules',this)" data-i18n="nav_rules">📜 Rules</button>
+  <button class="on" onclick="showTab('ours',this)"><svg class="ni" aria-hidden="true"><use href="#i-home"/></svg><span data-i18n="nav_home">Home</span></button>
+  <button onclick="showTab('sched',this)"><svg class="ni" aria-hidden="true"><use href="#i-bracket"/></svg><span data-i18n="nav_brackets">Brackets</span></button>
+  <button onclick="showTab('finals',this)"><svg class="ni" aria-hidden="true"><use href="#i-trophy"/></svg><span data-i18n="nav_finals">Finals</span></button>
+  <button onclick="showTab('gyms',this)"><svg class="ni" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="nav_gyms">Gyms</span></button>
+  <button class="xtra" onclick="showTab('social',this)"><svg class="ni" aria-hidden="true"><use href="#i-food"/></svg><span data-i18n="nav_picnic">Picnic &amp; Food</span></button>
+  <button class="xtra" onclick="showTab('shuttle',this)"><svg class="ni" aria-hidden="true"><use href="#i-bus"/></svg><span data-i18n="nav_shuttles">Shuttles</span></button>
+  <button class="xtra" onclick="showTab('rules',this)"><svg class="ni" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="nav_rules">Rules</span></button>
 </div></nav>
+<button type="button" class="morebtn" id="moreBtn" onclick="openMore()" aria-haspopup="dialog"><svg class="ni" aria-hidden="true"><use href="#i-more"/></svg><span data-i18n="nav_more">More</span></button>
 
 <main class="wrap" id="main" tabindex="-1">
+<div class="netwarn" id="netWarn" data-nosnippet role="status" hidden></div>
 
 <!-- ============ GYMS ============ -->
 <section id="tab-gyms" class="tab">
   <h2 class="sec" data-i18n="gym_title">Gym Locations</h2>
+  <div class="card qcard" id="navDetails">
+    <b class="qhead" data-i18n="dir_summary">Tournament Directions</b>
+    <div class="qrow">
+      <select id="qsel" onchange="qHint()" aria-label="Choose a gym"></select>
+      <button onclick="qGo()" data-i18n="dir_go">Go</button>
+    </div>
+    <div class="qhint" id="qhint" data-i18n="dir_hint">Pick a gym and tap Go for turn-by-turn directions.</div>
+    <div class="qhint" id="qpref" style="margin-top:2px"></div>
+  </div>
   <div id="locList"></div>
-  <div class="card note" data-i18n="gym_free">ℹ️ Admission to all gyms and the grounds is <b>free</b>. Donations are accepted each night at the picnic grounds near the t-shirt stand.</div>
+  <div class="card note" data-i18n="gym_free">Admission to all gyms and the grounds is <b>free</b>. Donations are accepted each night at the picnic grounds near the t-shirt stand.</div>
 </section>
 
 <!-- ============ HRSOC ============ -->
 <section id="tab-ours" class="tab on">
   <div class="card teampick">
-    <span class="picklabel" data-i18n="follow">🔎 Follow a team</span>
+    <label class="picklabel" for="teamPick" data-i18n="follow">Follow a team</label>
     <select id="teamPick" onchange="onTeamPick()"><option>HRSOC Chicago</option></select>
+    <p class="pickhint" id="pickHint" hidden></p>
   </div>
-  <div class="card appcard" id="appCard"><div class="apptxt"><b>📲 Install the app &amp; get score alerts</b></div><div class="appbtns"><button type="button" class="navbtn appinst" onclick="installTap()"><span aria-hidden="true">⬇</span> Install the app</button><button type="button" class="altbtn" onclick="openAlerts()"><span aria-hidden="true">🔔</span> Score alerts</button></div></div>
   <div id="hrsocView">
+  <div id="teamHead"></div>
+  <div class="card appcard" id="appCard"></div>
   <div id="teamView"></div>
   </div>
   <div class="card welcome" id="welcome">
@@ -642,7 +806,7 @@ html.standalone .appinst{display:none}
       <p data-i18n="lh_h3">In 1929, with the help of the scientist Mihajlo Pupin, Srbobran united with three other Serbian fraternal societies, Sloga, Sloboda and Svesna Srbadija, to form today’s Serb National Federation. Pupin became its honorary president that year, and Nikola Tesla was named honorary president in 1935. Pupin was also the first president of the Serbian National Defense (Srpska narodna odbrana), which he founded in New York in 1914 to send volunteers and aid to Serbia in World War I.</p>
       <p data-i18n="lh_h4">For more than a century SNF has offered its members life insurance and annuities and given back through church, cultural, youth and sports programs. Its national basketball tournament goes back to the 1930s, and the 14th was played in Detroit in 1952. In 2026 the Federation marked 125 years.</p>
     </div>
-    <p data-i18n="lh_body">Its lodges carry that work in Serbian Orthodox parishes across North America. Below, in lodge-number order, are the lodges we found in the American Srbobran, SNF records and public filings, each with its parish church. Where no source ties a lodge to a parish, it is marked and shows the nearest Serbian church. It is a small tribute to the Federation and its chapters.</p>
+    <p data-i18n="lh_body">Its lodges carry that work in Serbian Orthodox parishes across North America. Below, in lodge-number order, are the lodges we found in the American Srbobran, SNF records and public filings, each with its parish church. Where a town has no Serbian church, the lodge shows another Orthodox church there. Where no source ties a lodge to a parish, it is marked and shows the nearest Serbian church. It is a small tribute to the Federation and its chapters.</p>
     <details id="lodgeMore"><summary id="lodgeCount">See all lodges</summary>
       <ol class="lodges" id="lodgeList"></ol>
       <p class="lsrc" data-i18n="lh_src">Addresses are each church’s public address; tap one for directions. Details come from the American Srbobran, SNF event pages, parish websites, the SNF centennial photo exhibit and IRS nonprofit records.</p>
@@ -653,19 +817,17 @@ html.standalone .appinst{display:none}
 <!-- ============ BRACKETS ============ -->
 <section id="tab-sched" class="tab">
   <h2 class="sec" data-i18n="br_title">Brackets &amp; Schedule</h2>
+  <div class="pstrip" data-nosnippet data-i18n="practice_strip" hidden></div>
   <div class="chips" id="divChips"></div>
   <div class="chips viewrow" id="viewChips">
-    <button onclick="setView('sched',this)" data-i18n="br_sched_view">📋 Schedule view</button>
-    <button class="on" onclick="setView('bracket',this)" data-i18n="br_bracket_view">🏆 Bracket view</button>
+    <button onclick="setView('sched',this)" data-i18n="br_sched_view">Schedule view</button>
+    <button class="on" onclick="setView('bracket',this)" data-i18n="br_bracket_view">Bracket view</button>
   </div>
-  <div class="chips dayrow" id="dayChips" style="display:none">
-    <button class="on" data-d="ALL" onclick="setDay('ALL',this)" data-i18n="br_all_days">All days</button>
-    <button data-d="FRI" onclick="setDay('FRI',this)" data-i18n="fri_full">Friday, June 11</button>
-    <button data-d="SAT" onclick="setDay('SAT',this)" data-i18n="sat_full">Saturday, June 12</button>
-  </div>
+  <div class="findrow" id="findRow" hidden><svg class="ni" aria-hidden="true"><use href="#i-find"/></svg><input type="search" id="allQ" autocomplete="off" enterkeyhint="search"></div>
+  <div class="chips dayrow" id="dayChips" style="display:none"></div>
   <div class="chips dayrow" id="sideTog" style="display:none">
-    <button class="on" onclick="setSide('champ',this)" data-i18n="br_side_champ">🏆 Championship</button>
-    <button onclick="setSide('consol',this)" data-i18n="br_side_consol">🩹 Consolation</button>
+    <button class="on" onclick="setSide('champ',this)" data-i18n="br_side_champ">Championship</button>
+    <button onclick="setSide('consol',this)" data-i18n="br_side_consol">Consolation</button>
   </div>
   <div class="hintline" data-i18n="br_hint"><span class="gymhint">Tap a <b>gym chip</b> on any game for directions. </span><span style="color:var(--red);font-weight:700">Red-edged games = your team.</span></div>
   <div id="sheetCheck"></div>
@@ -675,6 +837,7 @@ html.standalone .appinst{display:none}
 <!-- ============ FINALS ============ -->
 <section id="tab-finals" class="tab">
   <h2 class="sec" data-i18n="fin_title">Finals &amp; Champions</h2>
+  <div class="pstrip" data-nosnippet data-i18n="practice_strip" hidden></div>
   <div class="hintline" style="margin:-4px 0 10px" data-i18n="fin_hint">Champion and finalist fill in live as results are posted.<span class="gymhint"> Tap a gym for directions.</span></div>
   <div id="finalsList"></div>
   <div id="consoChamps" class="conso-wrap"></div>
@@ -695,7 +858,7 @@ html.standalone .appinst{display:none}
       <div><b data-i18n="soc_grounds_name">Holy Resurrection Serbian Orthodox Cathedral &amp; Grounds</b>
       <div class="addr">5701 N Redwood Dr, Chicago, IL 60631</div></div>
     </div>
-    <div class="btnrow"><button class="navbtn" onclick="nav('GROUNDS')" data-i18n="soc_navigate">🧭 Navigate to the grounds</button></div>
+    <div class="btnrow"><button class="navbtn" onclick="nav('GROUNDS')" data-i18n="soc_navigate">Navigate to the grounds</button></div>
   </div>
   <div class="card"><div class="note" data-i18n="soc_soon">The 2027 picnic schedule and menus will be posted here.</div>
     <div class="btnrow"><a class="altbtn" href="https://snfchicago.com/weekend-schedule/" target="_blank" rel="noopener" data-pop><span data-i18n="soc_sched_btn">Weekend schedule on snfchicago.com</span><span aria-hidden="true">↗</span></a></div></div>
@@ -704,7 +867,7 @@ html.standalone .appinst{display:none}
 <!-- ============ SHUTTLES ============ -->
 <section id="tab-shuttle" class="tab">
   <h2 class="sec" data-i18n="shut_title">Hotel Shuttles</h2>
-  <div class="card"><div class="note" data-i18n="lodge_note">🏨 Hotel and lodging details will be posted on snfchicago.com. Shuttle routes will appear here once they are set.</div>
+  <div class="card"><div class="note" data-i18n="lodge_note">Hotel and lodging details will be posted on snfchicago.com. Shuttle routes will appear here once they are set.</div>
     <div class="btnrow"><a class="altbtn" href="https://snfchicago.com/lodging/" target="_blank" rel="noopener" data-pop><span data-i18n="lodge_btn">Lodging on snfchicago.com</span><span aria-hidden="true">↗</span></a></div></div>
   <div id="routes"></div>
 </section>
@@ -713,34 +876,34 @@ html.standalone .appinst{display:none}
 <section id="tab-rules" class="tab rules">
   <h2 class="sec" data-i18n="rules_title">Official Rules — Quick Reference</h2>
   <div class="hintline" style="margin:-4px 0 10px" data-i18n="rules_note">From the 2026 official rules. This page will be updated when the 2027 rules are published.</div>
-  <details class="card" open><summary data-i18n="r_clocks">⏱️ Game clocks &amp; times</summary><ul>
+  <details class="card" open><summary data-i18n="r_clocks">Game clocks &amp; times</summary><ul>
     <li data-i18n="r_clk_pw"><b>Pee Wee:</b> 8-minute quarters, running clock. Clock stops for everything in the last 1 min of Q2 and the last 2 min of Q4. 2-min warm-up and halftime (championship: 5 and 5).</li>
     <li data-i18n="r_clk_jr"><b>Junior:</b> 20-minute halves, running clock; stops the last 2 min of each half (last 4 min in semis and finals). 2-min warm-up and halftime (championship: 5 and 5).</li>
     <li data-i18n="r_clk_int"><b>Intermediate / Women / Sr Men:</b> 20-minute running halves; stops the last 2 min of each half (Int &amp; Women semis/finals: last 4 min). <b>Men's championship:</b> 4 × 10-minute quarters, full stoppage in the last 2 min. 5-min warm-up, 3-min halftime (championship: 5 and 5).</li>
     <li data-i18n="r_clk_40"><b>40 &amp; Over:</b> 20-minute running halves, stops the last 2 min of each half. 5-min warm-up, 3-min halftime.</li>
     <li data-i18n="r_clk_all"><b>All divisions:</b> 3 timeouts per game. Overtime is 3 minutes, 1 timeout each (none carry over), clock stops the final minute of OT.</li>
   </ul></details>
-  <details class="card"><summary data-i18n="r_balls">🏀 Game balls &amp; rims</summary><ul>
+  <details class="card"><summary data-i18n="r_balls">Game balls &amp; rims</summary><ul>
     <li data-i18n="r_balls_1">Wee Wee uses a small rubber ball. Pee Wee B, Pee Wee A, Junior Girls, and Women use a women's ball. Everyone else uses a regulation ball.</li>
     <li data-i18n="r_balls_2">Regulation 10-ft rims everywhere except <b>Pee Wee B Girls</b>, who play on 9-ft rims — their championship goes back to 10 ft.</li>
   </ul></details>
-  <details class="card"><summary data-i18n="r_fouls">🟨 Fouls, scoring &amp; possession</summary><ul>
+  <details class="card"><summary data-i18n="r_fouls">Fouls, scoring &amp; possession</summary><ul>
     <li data-i18n="r_foul_1">Disqualified on the 5th personal foul or 2nd technical.</li>
     <li data-i18n="r_foul_2">Bonus 1-and-1 on the 7th team foul; two shots on the 10th foul of the half. No entering the lane until the ball hits the rim.</li>
     <li data-i18n="r_foul_3">Technicals (player or bench): 2 shots plus possession. A player technical also counts as a personal foul.</li>
     <li data-i18n="r_foul_4">Player-control foul: the basket never counts.</li>
     <li data-i18n="r_foul_5">Alternating possession on all jump balls after the opening tip. 3-pointers count only on courts with a marked arc. Dunking allowed only on breakaway rims.</li>
   </ul></details>
-  <details class="card"><summary data-i18n="r_pw">🧒 Pee Wee special rules</summary><ul>
+  <details class="card"><summary data-i18n="r_pw">Pee Wee special rules</summary><ul>
     <li data-i18n="r_pw_1">Every rostered player present at a game <b>must play</b> (Pee Wee A and B).</li>
     <li data-i18n="r_pw_2">No pressure on the ball in the backcourt — except the trailing team may full-court press in the final minute.</li>
     <li data-i18n="r_pw_3">Pee Wee B only: free throws are shot from the bottom of the circle.</li>
   </ul></details>
-  <details class="card"><summary data-i18n="r_pass">🪪 Player passes &amp; ID</summary><ul>
+  <details class="card"><summary data-i18n="r_pass">Player passes &amp; ID</summary><ul>
     <li data-i18n="r_pass_1">Junior divisions and up: carry ID at all times for random checks — no ID, no playing.</li>
     <li data-i18n="r_pass_2">Social events: player pass <b>plus</b> valid ID at the door. No exceptions.</li>
   </ul></details>
-  <details class="card"><summary data-i18n="r_unsport">🚫 Unsportsmanlike conduct</summary><ul>
+  <details class="card"><summary data-i18n="r_unsport">Unsportsmanlike conduct</summary><ul>
     <li data-i18n="r_uns_1">Ejected for unsportsmanlike conduct (profanity, fighting, etc.) = suspended for the next SNF tournament game. If it was your last game, it carries to next year's opener.</li>
     <li data-i18n="r_uns_2">Further discipline up to a one-year ban after review by the basketball director, president, and SNF board.</li>
   </ul></details>
@@ -753,7 +916,7 @@ html.standalone .appinst{display:none}
       <div class="fbrand"><img src="media/snf-logo-160.png" width="56" height="56" alt=""><div><div class="bname" data-i18n="brand_name">SNF Chicago</div><div class="bdate" data-i18n="top_dates">June 10–13, 2027</div></div></div>
       <p class="ftag" data-i18n="foot_tag">Basketball. Heritage. Community.<br>See you in Chicago for SNF 2027!</p>
       <p class="fgood" data-i18n="footer_msg">Good luck to all! 🏀 See you in Chicago.</p>
-      <button type="button" class="altbtn getapp" onclick="openInstall()"><span aria-hidden="true">📲</span> <span data-i18n="inst_get">Get the app</span></button>
+      <button type="button" class="altbtn getapp" onclick="openInstall()"><svg class="ni" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="inst_get">Get the app</span></button>
     </div>
     <ul class="flinks">
       <li><a href="https://snfchicago.com/weekend-schedule/" target="_blank" rel="noopener" data-pop data-i18n="fl_sched">Weekend Schedule</a></li>
@@ -768,12 +931,12 @@ html.standalone .appinst{display:none}
     <div class="fconnect"><div class="ft" data-i18n="foot_connect">Let’s stay connected</div><a class="mail" href="mailto:snfchicago@hrsoc.org">snfchicago@hrsoc.org ↗</a><div class="fhost" data-i18n="top_host">Hosted by Holy Resurrection Serbian Orthodox Cathedral</div></div>
   </div>
   <div class="fbottom"><div class="wrap"><span><span data-i18n="foot_official">Official tournament site:</span> <a href="https://snfchicago.com/" target="_blank" rel="noopener" data-pop>snfchicago.com</a></span><span class="cstars" aria-hidden="true">✶ ✶ ✶ ✶</span></div></div>
-  <div class="fsync"><div class="wrap syncrow" id="syncRow"><span class="syncline" data-i18n="live_connect">Live scores: connecting…</span><button class="syncbtn" type="button" onclick="syncNow()" data-i18n="refresh_scores">↻ Refresh scores</button></div></div>
+  <div class="fsync" data-nosnippet><div class="wrap syncrow" id="syncRow"><span class="syncline" data-i18n="live_connect">Live scores: connecting…</span><button class="syncbtn" type="button" onclick="syncNow()" data-i18n="refresh_scores">↻ Refresh scores</button></div></div>
 </footer>
 <div class="sharetoast" id="shareToast" role="status" aria-live="polite"></div>
 <div class="scrim" id="scrim" onclick="closeSheet()"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Choose a navigation app">
-  <h4 data-i18n="dlg_open">🧭 Open directions in…</h4>
+  <h4 data-i18n="dlg_open">Open directions in…</h4>
   <a class="appbtn" id="lnkG" href="#" target="_blank" rel="noopener" onclick="armPick('google')"><span class="appdot" style="background:#34A853"></span>Google Maps</a>
   <a class="appbtn" id="lnkW" href="#" target="_blank" rel="noopener" onclick="armPick('waze')"><span class="appdot" style="background:#33CCFF"></span>Waze</a>
   <a class="appbtn" id="lnkA" href="#" target="_blank" rel="noopener" onclick="armPick('apple')"><span class="appdot" style="background:#16243A"></span>Apple Maps</a>
@@ -805,6 +968,20 @@ html.standalone .appinst{display:none}
     <button type="button" class="instlater" id="instLater" onclick="closeInstall()" data-i18n="inst_later">Not now</button>
   </div>
 </div>
+<div class="instpop" id="morePop" role="dialog" aria-modal="true" aria-labelledby="moreTitle" hidden>
+  <div class="instbox morebox">
+    <div class="morehead"><h2 id="moreTitle" data-i18n="nav_more">More</h2><button type="button" class="instx" id="moreClose" onclick="closeMore()" aria-label="Close">✕</button></div>
+    <div class="morelist">
+      <button type="button" onclick="moreGo('social')"><svg class="ni" aria-hidden="true"><use href="#i-food"/></svg><span data-i18n="nav_picnic">Picnic &amp; Food</span></button>
+      <button type="button" onclick="moreGo('shuttle')"><svg class="ni" aria-hidden="true"><use href="#i-bus"/></svg><span data-i18n="nav_shuttles">Shuttles</span></button>
+      <button type="button" onclick="moreGo('rules')"><svg class="ni" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="nav_rules">Rules</span></button>
+      <button type="button" onclick="moreGo('lodges')"><svg class="ni" aria-hidden="true"><use href="#i-flag"/></svg><span data-i18n="fl_lodgehist">SNF Lodge History</span></button>
+      <button type="button" onclick="moreGo('alerts')"><svg class="ni" aria-hidden="true"><use href="#i-bell"/></svg><span data-i18n="more_alerts">Score alerts</span></button>
+      <button type="button" class="moreinst" onclick="moreGo('install')"><svg class="ni" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="inst_get">Get the app</span></button>
+      <button type="button" onclick="moreGo('share')"><svg class="ni" aria-hidden="true"><use href="#i-share"/></svg><span data-i18n="share_lbl">Share this app</span></button>
+    </div>
+  </div>
+</div>
 <div class="instpop" id="alertPop" role="dialog" aria-modal="true" aria-labelledby="alrTitle" hidden>
   <div class="instbox">
     <div class="insthead">
@@ -822,11 +999,22 @@ html.standalone .appinst{display:none}
 <script src="engine.js"></script>
 <script>
 /* ================= i18n (EN / Serbian Latin / Serbian Cyrillic) ================= */
-var LANG=(function(){try{return localStorage.getItem("snfLang")||"en";}catch(e){return "en";}})();
+/* first visit: a phone set to Serbian opens in Serbian; after that, whatever the person picked */
+function phoneLang(){
+ try{var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";
+  if(/^sr\b/i.test(l))return /latn/i.test(l)?"sr-Latn":"sr-Cyrl";}catch(e){}
+ return "en";
+}
+var LANG=(function(){try{return localStorage.getItem("snfLang")||phoneLang();}catch(e){return "en";}})();
 /* Followed club (drives the red highlight everywhere). Language-independent, persisted. */
 function getFollow(){try{return localStorage.getItem("snfFollow")||"HRSOC Chicago";}catch(e){return "HRSOC Chicago";}}
 function setFollow(v){try{localStorage.setItem("snfFollow",v);}catch(e){}}
+function hasFollow(){try{return !!localStorage.getItem("snfFollow");}catch(e){return false;}}
 var FOLLOW=getFollow();
+/* a shared team link, snf2027.netlify.app/?team=Hamilton%20Eagles, opens on that team.
+   It becomes this phone's team only if the person hasn't picked one yet. */
+try{var tm=/[?&]team=([^&]+)/.exec(location.search);
+ if(tm){tm=decodeURIComponent(tm[1].replace(/\+/g," ")).trim();if(/^[A-Za-z\u00C0-\u017E0-9 .'\u2019\u2013-]{2,40}$/.test(tm)){if(!hasFollow())setFollow(tm);FOLLOW=tm;}}}catch(e){}
 function isSr(){return LANG==="sr-Latn"||LANG==="sr-Cyrl";}
 /* raw 1:1 Serbian Latin -> Cyrillic letter map (digraphs first) */
 function translitRaw(s){
@@ -858,8 +1046,9 @@ function milTimes(s){if(!isSr()||!s)return s;return String(s).replace(/\b(\d{1,2
 function tDay(d){if(!isSr())return d;var m={FRI:"PET",SAT:"SUB",SUN:"NED",THU:"ČET",WED:"SRE",TUE:"UTO",MON:"PON"};var x=m[d]||d;return LANG==="sr-Cyrl"?toCyrillic(x):x;}
 /* static-UI dictionary (en + Serbian Latin; Cyrillic derived) */
 var I18N={
- nav_home:{en:"🏠 Home",sr:"🏠 Početna"},nav_brackets:{en:"🗓️ Brackets",sr:"🗓️ Šema"},nav_finals:{en:"🏆 Finals",sr:"🏆 Finala"},
- nav_gyms:{en:"📍 Gyms",sr:"📍 Sale"},nav_picnic:{en:"🎉 Picnic &amp; Food",sr:"🎉 Piknik i hrana"},nav_shuttles:{en:"🚌 Shuttles",sr:"🚌 Prevoz"},nav_rules:{en:"📜 Rules",sr:"📜 Pravila"},
+ nav_home:{en:"Home",sr:"Početna"},nav_brackets:{en:"Brackets",sr:"Šema"},nav_finals:{en:"Finals",sr:"Finala"},
+ nav_gyms:{en:"Gyms",sr:"Sale"},nav_picnic:{en:"Picnic &amp; Food",sr:"Piknik i hrana"},nav_shuttles:{en:"Shuttles",sr:"Prevoz"},nav_rules:{en:"Rules",sr:"Pravila"},nav_more:{en:"More",sr:"Još"},more_alerts:{en:"Score alerts",sr:"Obaveštenja o rezultatima"},
+ practice_strip:{en:"These are the 2026 games and results, loaded for testing.",sr:"Ovo su utakmice i rezultati iz 2026. godine, učitani za testiranje."},
  hdr_kick:{en:"Serb National Federation • Holy Resurrection Cathedral, Chicago",sr:"Srpski narodni savez • Saborni hram Vaskrsenja Hristovog, Čikago"},
  hdr_title_word:{en:"Basketball",sr:"Košarka"},
  hdr_sub:{en:"87th Annual Tournament Guide · Holy Resurrection Serbian Orthodox Cathedral, Chicago",sr:"Vodič za 87. tradicionalni SNF turnir · Saborni hram Vaskrsenja Hristovog, Čikago"},
@@ -868,7 +1057,7 @@ var I18N={
  brand_name:{en:"SNF Chicago",sr:"SNF Čikago"},
  hero_eyebrow:{en:"Serb National Federation · Basketball",sr:"Srpski narodni savez · Košarka"},
  hero_title:{en:'SNF Chicago<br><span class="n">2027.</span>',sr:'SNF Čikago<br><span class="n">2027.</span>'},
- hero_cta:{en:"🏀 Brackets &amp; live scores",sr:"🏀 Šema i rezultati uživo"},
+ hero_cta:{en:"Brackets &amp; live scores",sr:"Šema i rezultati uživo"},
  tick1:{en:"One community.",sr:"Jedna zajednica."},tick2:{en:"One unforgettable weekend.",sr:"Jedan nezaboravan vikend."},tick3:{en:"Chicago 2027.",sr:"Čikago 2027."},
  wel_kick:{en:"Welcome to Chicago",sr:"Dobro došli u Čikago"},
  wel_title:{en:"More than a basketball tournament.",sr:"Više od košarkaškog turnira."},
@@ -882,7 +1071,7 @@ var I18N={
  sp_body:{en:"As we prepare for this exciting tournament, we are seeking generous donations and sponsorships to help us bring this vision to life. Your support would go a long way in ensuring that we can offer an unforgettable experience to all teams and spectators.",sr:"Dok se pripremamo za ovaj uzbudljivi turnir, tražimo velikodušne donacije i sponzorstva koja će nam pomoći da ovu viziju ostvarimo. Vaša podrška će nam mnogo pomoći da svim ekipama i gledaocima pružimo nezaboravno iskustvo."},
  sp_btn:{en:"Become a sponsor",sr:"Postanite sponzor"},
  soc_sched_btn:{en:"Weekend schedule on snfchicago.com",sr:"Raspored vikenda na snfchicago.com"},
- lodge_note:{en:"🏨 Hotel and lodging details will be posted on snfchicago.com. Shuttle routes will appear here once they are set.",sr:"🏨 Hoteli i smeštaj biće objavljeni na snfchicago.com. Linije prevoza pojaviće se ovde kada budu određene."},
+ lodge_note:{en:"Hotel and lodging details will be posted on snfchicago.com. Shuttle routes will appear here once they are set.",sr:"Hoteli i smeštaj biće objavljeni na snfchicago.com. Linije prevoza pojaviće se ovde kada budu određene."},
  lodge_btn:{en:"Lodging on snfchicago.com",sr:"Smeštaj na snfchicago.com"},
  foot_tag:{en:"Basketball. Heritage. Community.<br>See you in Chicago for SNF 2027!",sr:"Košarka. Nasleđe. Zajedništvo.<br>Vidimo se u Čikagu na SNF 2027!"},
  foot_connect:{en:"Let’s stay connected",sr:"Ostanimo u kontaktu"},foot_official:{en:"Official tournament site:",sr:"Zvanični sajt turnira:"},
@@ -890,9 +1079,9 @@ var I18N={
  fl_history:{en:"History",sr:"Istorija"},fl_sponsorships:{en:"Sponsorships",sr:"Sponzorstva"},fl_sponsors:{en:"Sponsors",sr:"Sponzori"},fl_contact:{en:"Contact Us",sr:"Kontakt"},
  practice_tag:{en:"🧪 Practice mode — 2026 games loaded for testing",sr:"🧪 Probni režim — učitane utakmice iz 2026. za testiranje"},
  dir_summary:{en:"Tournament Directions",sr:"Uputstva do sala"},dir_tap:{en:"tap to open/close",sr:"otvori/zatvori"},
- dir_hint:{en:"Pick a gym and tap GO for turn-by-turn directions.",sr:"Izaberite salu i dodirnite GO za navigaciju."},
- dlg_open:{en:"🧭 Open directions in…",sr:"🧭 Otvori navigaciju u…"},dlg_remember:{en:"Remember my choice on this phone",sr:"Zapamti izbor na ovom telefonu"},dlg_cancel:{en:"Cancel",sr:"Otkaži"},
- follow:{en:"🔎 Follow a team",sr:"🔎 Prati ekipu"},live_connect:{en:"Live scores: connecting…",sr:"Rezultati uživo: povezivanje…"},
+ dir_hint:{en:"Pick a gym and tap Go for turn-by-turn directions.",sr:"Izaberite salu i dodirnite Kreni za navigaciju."},
+ dlg_open:{en:"Open directions in…",sr:"Otvori navigaciju u…"},dlg_remember:{en:"Remember my choice on this phone",sr:"Zapamti izbor na ovom telefonu"},dlg_cancel:{en:"Cancel",sr:"Otkaži"},
+ follow:{en:"Follow a team",sr:"Prati ekipu"},live_connect:{en:"Live scores: connecting…",sr:"Rezultati uživo: povezivanje…"},
  refresh:{en:"↻ Refresh",sr:"↻ Osveži"},refresh_scores:{en:"↻ Refresh scores",sr:"↻ Osveži rezultate"},
  checklist_title:{en:"🎒 Game-day checklist (from the club email)",sr:"🎒 Spisak za dan utakmice (iz mejla kluba)"},
  ck1:{en:"<b>Arrive 30 minutes before</b> your game.",sr:"<b>Dođite 30 minuta pre</b> vaše utakmice."},
@@ -901,10 +1090,10 @@ var I18N={
  ck4:{en:"Jerseys go back to your coach after the last game — a missing jersey is a <b>$50 fee</b>.",sr:"Dresovi se vraćaju treneru posle poslednje utakmice — za nevraćen dres plaća se <b>50 dolara</b>."},
  ck5:{en:"Lots of gyms, lots of kids — <b>carpool</b> where you can.",sr:"Mnogo sala, mnogo dece — <b>delite prevoz</b> gde možete."},
  rosters_title:{en:"HRSOC Teams &amp; Rosters",sr:"HRSOC ekipe i sastavi"},
- br_title:{en:"Brackets &amp; Schedule",sr:"Šema takmičenja i raspored"},br_sched_view:{en:"📋 Schedule view",sr:"📋 Raspored"},br_bracket_view:{en:"🏆 Bracket view",sr:"🏆 Šema"},
+ br_title:{en:"Brackets &amp; Schedule",sr:"Šema takmičenja i raspored"},br_sched_view:{en:"Schedule view",sr:"Raspored"},br_bracket_view:{en:"Bracket view",sr:"Šema"},
  br_all_days:{en:"All days",sr:"Svi dani"},fri_full:{en:"Friday, June 11",sr:"Petak, 11. jun"},sat_full:{en:"Saturday, June 12",sr:"Subota, 12. jun"},
- br_side_champ:{en:"🏆 Championship",sr:"🏆 Za titulu"},br_side_consol:{en:"🩹 Consolation",sr:"🩹 Utešni turnir"},
- br_hint:{en:'<span class="gymhint">Tap a <b>gym chip</b> on any game for directions. </span><span style="color:var(--red);font-weight:700">Red-edged games = your team.</span>',sr:'<span class="gymhint">Dodirnite <b>oznaku sale</b> na utakmici za uputstva. </span><span style="color:var(--red);font-weight:700">Crveni okvir = vaša ekipa.</span>'},
+ br_side_champ:{en:"Championship",sr:"Za titulu"},br_side_consol:{en:"Consolation",sr:"Utešni turnir"},
+ br_hint:{en:'<span class="gymhint">Tap a <b>gym chip</b> on any game for directions. </span><span style="color:var(--red);font-weight:700">Red edge: your team.</span>',sr:'<span class="gymhint">Dodirnite <b>oznaku sale</b> na utakmici za uputstva. </span><span style="color:var(--red);font-weight:700">Crvena ivica: vaša ekipa.</span>'},
  fin_title:{en:"Finals &amp; Champions",sr:"Finala i prvaci"},
  fin_hint:{en:"Champion and finalist fill in live as results are posted.<span class='gymhint'> Tap a gym for directions.</span>",sr:"Prvak i finalista upisuju se uživo, čim stignu rezultati.<span class='gymhint'> Dodirnite salu za uputstva.</span>"},
  awards_title:{en:"🏅 Awards &amp; photos",sr:"🏅 Nagrade i fotografije"},
@@ -914,10 +1103,11 @@ var I18N={
  aw4:{en:'A few trophies are still unsponsored — $100 each, email <a href="mailto:snflodge223@gmail.com">snflodge223@gmail.com</a>.',sr:'Nekoliko trofeja još nema sponzora — 100 dolara po trofeju, pišite na <a href="mailto:snflodge223@gmail.com">snflodge223@gmail.com</a>.'},
  aw5:{en:"Tailgating: parking-lot drinks are fine, but <b>no alcohol inside any school</b>. Bring garbage bags — extra trash bins are out in the lots. Please leave it clean. 🙏",sr:"Druženje na parkingu: piće na parkingu je dozvoljeno, ali <b>alkohol nije dozvoljen ni u jednoj školi</b>. Ponesite kese za smeće — dodatne kante su na parkinzima. Molimo vas da za sobom ostavite čisto. 🙏"},
  gym_title:{en:"Gym Locations",sr:"Lokacije sala"},
- gym_free:{en:"ℹ️ The 2027 gyms will be listed here, with entrances and directions, once they are set.",sr:"ℹ️ Sale za 2027. godinu, sa ulazima i uputstvima, biće navedene ovde kada budu određene."},soc_soon:{en:"The 2027 picnic schedule and menus will be posted here.",sr:"Raspored piknika i meniji za 2027. biće objavljeni ovde."},rules_note:{en:"From the 2026 official rules. This page will be updated when the 2027 rules are published.",sr:"Iz zvaničnih pravila za 2026. Stranica će biti ažurirana kada budu objavljena pravila za 2027."},
+ dir_go:{en:"Go",sr:"Kreni"},
+ gym_free:{en:"The 2027 gyms will be listed here, with entrances and directions, once they are set.",sr:"Sale za 2027. godinu, sa ulazima i uputstvima, biće navedene ovde kada budu određene."},soc_soon:{en:"The 2027 picnic schedule and menus will be posted here.",sr:"Raspored piknika i meniji za 2027. biće objavljeni ovde."},rules_note:{en:"From the 2026 official rules. This page will be updated when the 2027 rules are published.",sr:"Iz zvaničnih pravila za 2026. Stranica će biti ažurirana kada budu objavljena pravila za 2027."},
  soc_title:{en:"Picnic Grounds &amp; Hall",sr:"Prostor za piknik i sala"},
  soc_grounds_name:{en:"Holy Resurrection Serbian Orthodox Cathedral &amp; Grounds",sr:"Saborni hram Vaskrsenja Hristovog i crkvena porta"},
- soc_navigate:{en:"🧭 Navigate to the grounds",sr:"🧭 Navigacija do crkvene porte"},
+ soc_navigate:{en:"Navigate to the grounds",sr:"Navigacija do crkvene porte"},
  soc_lamb:{en:"🐑 <b>Lamb preorders close June 9.</b> Order through the “Food” tab link in the official SNF Google Doc (Friday menu) before it locks.",sr:"🐑 <b>Porudžbine jagnjetine unapred primaju se do 9. juna.</b> Poručite preko linka „Food“ u zvaničnom SNF Google dokumentu (meni za petak) pre nego što se zaključa."},
  ev_thu:{en:"THU 6/11",sr:"ČET 11.6."},ev_fri:{en:"FRI 6/12",sr:"PET 12.6."},ev_sat:{en:"SAT 6/13",sr:"SUB 13.6."},
  soc_pg_5_2:{en:"Picnic Grounds • 5 PM – 2 AM",sr:"Prostor za piknik • 17:00 – 02:00"},
@@ -940,31 +1130,31 @@ var I18N={
  it_beer:{en:"Beer",sr:"Pivo"},it_seltzer:{en:"Hard seltzer",sr:"Hard seltzer"},it_shots:{en:"Shots",sr:"Šotovi"},
  it_mixed:{en:"Mixed drinks",sr:"Mešana pića"},it_wine:{en:"Wine",sr:"Vino"},it_soda:{en:"Soda",sr:"Gazirani sok"},it_water:{en:"Water",sr:"Voda"},
  shut_title:{en:"Hotel Shuttles",sr:"Hotelski prevoz"},
- shut_note:{en:"🚌 Tap a hotel for directions to it.",sr:"🚌 Dodirnite hotel za uputstva do njega."},
+ shut_note:{en:"Tap a hotel for directions to it.",sr:"Dodirnite hotel za uputstva do njega."},
  rules_title:{en:"Official Rules — Quick Reference",sr:"Zvanična pravila — kratki pregled"},
- r_clocks:{en:"⏱️ Game clocks &amp; times",sr:"⏱️ Trajanje utakmica i merenje vremena"},
+ r_clocks:{en:"Game clocks &amp; times",sr:"Trajanje utakmica i merenje vremena"},
  r_clk_pw:{en:"<b>Pee Wee:</b> 8-minute quarters, running clock. Clock stops for everything in the last 1 min of Q2 and the last 2 min of Q4. 2-min warm-up and halftime (championship: 5 and 5).",sr:"<b>Pee Wee:</b> četiri četvrtine po 8 minuta, igra se na prljavo vreme. Poslednji minut druge četvrtine i poslednja 2 minuta četvrte četvrtine igraju se na čisto vreme. Zagrevanje i poluvreme po 2 minuta (u finalu po 5 minuta)."},
  r_clk_jr:{en:"<b>Junior:</b> 20-minute halves, running clock; stops the last 2 min of each half (last 4 min in semis and finals). 2-min warm-up and halftime (championship: 5 and 5).",sr:"<b>Junior:</b> dva poluvremena po 20 minuta, igra se na prljavo vreme; poslednja 2 minuta svakog poluvremena igraju se na čisto vreme (u polufinalu i finalu poslednja 4 minuta). Zagrevanje i poluvreme po 2 minuta (u finalu po 5 minuta)."},
  r_clk_int:{en:"<b>Intermediate / Women / Sr Men:</b> 20-minute running halves; stops the last 2 min of each half (Int &amp; Women semis/finals: last 4 min). <b>Men's championship:</b> 4 × 10-minute quarters, full stoppage in the last 2 min. 5-min warm-up, 3-min halftime (championship: 5 and 5).",sr:"<b>Intermediate / Women / Sr Men:</b> dva poluvremena po 20 minuta, igra se na prljavo vreme; poslednja 2 minuta svakog poluvremena igraju se na čisto vreme (polufinala i finala u kategorijama Int i Women: poslednja 4 minuta). <b>Finale muškaraca:</b> četiri četvrtine po 10 minuta, poslednja 2 minuta na čisto vreme. Zagrevanje 5 minuta, poluvreme 3 minuta (u finalu po 5 minuta)."},
  r_clk_40:{en:"<b>40 &amp; Over:</b> 20-minute running halves, stops the last 2 min of each half. 5-min warm-up, 3-min halftime.",sr:"<b>40 &amp; Over:</b> dva poluvremena po 20 minuta, igra se na prljavo vreme; poslednja 2 minuta svakog poluvremena igraju se na čisto vreme. Zagrevanje 5 minuta, poluvreme 3 minuta."},
  r_clk_all:{en:"<b>All divisions:</b> 3 timeouts per game. Overtime is 3 minutes, 1 timeout each (none carry over), clock stops the final minute of OT.",sr:"<b>Sve kategorije:</b> 3 tajm-auta po utakmici. Produžetak traje 3 minuta, svaka ekipa ima po 1 tajm-aut (neiskorišćeni se ne prenose), a poslednji minut produžetka igra se na čisto vreme."},
- r_balls:{en:"🏀 Game balls &amp; rims",sr:"🏀 Lopte i obruči"},
+ r_balls:{en:"Game balls &amp; rims",sr:"Lopte i obruči"},
  r_balls_1:{en:"Wee Wee uses a small rubber ball. Pee Wee B, Pee Wee A, Junior Girls, and Women use a women's ball. Everyone else uses a regulation ball.",sr:"Wee Wee igra malom gumenom loptom. Pee Wee B, Pee Wee A, Junior Girls i Women igraju ženskom loptom. Svi ostali igraju standardnom loptom."},
  r_balls_2:{en:"Regulation 10-ft rims everywhere except <b>Pee Wee B Girls</b>, who play on 9-ft rims — their championship goes back to 10 ft.",sr:"Obruči su svuda na standardnoj visini od 10 stopa (3,05 m), osim za <b>Pee Wee B Girls</b>, koje igraju na obručima od 9 stopa (2,74 m) — njihovo finale igra se na 10 stopa."},
- r_fouls:{en:"🟨 Fouls, scoring &amp; possession",sr:"🟨 Lične greške, poeni i posed lopte"},
+ r_fouls:{en:"Fouls, scoring &amp; possession",sr:"Lične greške, poeni i posed lopte"},
  r_foul_1:{en:"Disqualified on the 5th personal foul or 2nd technical.",sr:"Igrač se isključuje posle 5. lične ili 2. tehničke greške."},
  r_foul_2:{en:"Bonus 1-and-1 on the 7th team foul; two shots on the 10th foul of the half. No entering the lane until the ball hits the rim.",sr:"Od 7. ekipne greške u poluvremenu izvodi se 1+1 (drugo bacanje samo ako je prvo pogođeno); od 10. greške — dva slobodna bacanja. Igrači ne smeju da uđu u reket dok lopta ne dodirne obruč."},
  r_foul_3:{en:"Technicals (player or bench): 2 shots plus possession. A player technical also counts as a personal foul.",sr:"Tehnička greška (igraču ili klupi): 2 slobodna bacanja i posed lopte. Tehnička greška igrača računa se i kao lična greška."},
  r_foul_4:{en:"Player-control foul: the basket never counts.",sr:"Lična greška u napadu: koš se nikad ne priznaje."},
  r_foul_5:{en:"Alternating possession on all jump balls after the opening tip. 3-pointers count only on courts with a marked arc. Dunking allowed only on breakaway rims.",sr:"Posle početne skok-lopte sve sporne lopte rešavaju se po pravilu naizmeničnog poseda. Trojke važe samo na terenima sa ucrtanom linijom za tri poena. Zakucavanje je dozvoljeno samo na obručima sa oprugom."},
- r_pw:{en:"🧒 Pee Wee special rules",sr:"🧒 Posebna pravila za Pee Wee"},
+ r_pw:{en:"Pee Wee special rules",sr:"Posebna pravila za Pee Wee"},
  r_pw_1:{en:"Every rostered player present at a game <b>must play</b> (Pee Wee A and B).",sr:"Svaki igrač sa spiska koji je prisutan na utakmici <b>mora da igra</b> (Pee Wee A i Pee Wee B)."},
  r_pw_2:{en:"No pressure on the ball in the backcourt — except the trailing team may full-court press in the final minute.",sr:"Zabranjen je presing na polovini terena ekipe u napadu — osim što ekipa koja gubi sme da igra presing po celom terenu u poslednjem minutu."},
  r_pw_3:{en:"Pee Wee B only: free throws are shot from the bottom of the circle.",sr:"Samo Pee Wee B: slobodna bacanja izvode se sa donje ivice polukruga, bliže košu."},
- r_pass:{en:"🪪 Player passes &amp; ID",sr:"🪪 Akreditacije i lična karta"},
+ r_pass:{en:"Player passes &amp; ID",sr:"Akreditacije i lična karta"},
  r_pass_1:{en:"Junior divisions and up: carry ID at all times for random checks — no ID, no playing.",sr:"Juniorske i starije kategorije: lična karta mora uvek biti kod vas zbog nasumičnih provera — bez lične karte nema igranja."},
  r_pass_2:{en:"Social events: player pass <b>plus</b> valid ID at the door. No exceptions.",sr:"Večernja druženja: na ulazu se pokazuju akreditacija igrača <b>i</b> važeća lična karta. Bez izuzetaka."},
- r_unsport:{en:"🚫 Unsportsmanlike conduct",sr:"🚫 Nesportsko ponašanje"},
+ r_unsport:{en:"Unsportsmanlike conduct",sr:"Nesportsko ponašanje"},
  r_uns_1:{en:"Ejected for unsportsmanlike conduct (profanity, fighting, etc.) = suspended for the next SNF tournament game. If it was your last game, it carries to next year's opener.",sr:"Igrač isključen zbog nesportskog ponašanja (psovanje, tuča i sl.) suspendovan je za sledeću utakmicu na SNF turniru. Ako mu je to bila poslednja utakmica, kazna se prenosi na prvu utakmicu sledeće godine."},
  r_uns_2:{en:"Further discipline up to a one-year ban after review by the basketball director, president, and SNF board.",sr:"Moguće su i strože kazne, do zabrane igranja od godinu dana, nakon što slučaj razmotre košarkaški direktor, predsednik i Upravni odbor SNF-a."},
  footer_msg:{en:"Good luck to all! 🏀 See you in Chicago.",sr:"Srećno svima! 🏀 Vidimo se u Čikagu."},
@@ -974,7 +1164,7 @@ var I18N={
  lh_h2:{en:"In 1906 it began publishing the American Srbobran, today the oldest Serbian newspaper still published in the United States and Canada.",sr:"Godine 1906. pokrenuo je list Amerikanski Srbobran, danas najstariji srpski list koji još izlazi u Sjedinjenim Državama i Kanadi."},
  lh_h3:{en:"In 1929, with the help of the scientist Mihajlo Pupin, Srbobran united with three other Serbian fraternal societies, Sloga, Sloboda and Svesna Srbadija, to form today’s Serb National Federation. Pupin became its honorary president that year, and Nikola Tesla was named honorary president in 1935. Pupin was also the first president of the Serbian National Defense (Srpska narodna odbrana), which he founded in New York in 1914 to send volunteers and aid to Serbia in World War I.",sr:"Godine 1929, uz pomoć naučnika Mihajla Pupina, Srbobran se ujedinio sa još tri srpska bratska društva, Slogom, Slobodom i Svesnom Srbadijom, i tako je nastao današnji Srpski narodni savez. Pupin je te godine postao njegov počasni predsednik, a Nikola Tesla je za počasnog predsednika izabran 1935. Pupin je bio i prvi predsednik Srpske narodne odbrane, koju je osnovao u Njujorku 1914. da bi slala dobrovoljce i pomoć Srbiji u Prvom svetskom ratu."},
  lh_h4:{en:"For more than a century SNF has offered its members life insurance and annuities and given back through church, cultural, youth and sports programs. Its national basketball tournament goes back to the 1930s, and the 14th was played in Detroit in 1952. In 2026 the Federation marked 125 years.",sr:"Više od jednog veka SNF svojim članovima nudi životno osiguranje i anuitete i uzvraća zajednici kroz crkvene, kulturne, omladinske i sportske programe. Njegov nacionalni košarkaški turnir datira iz tridesetih godina 20. veka, a 14. turnir odigran je u Detroitu 1952. godine. Savez je 2026. obeležio 125 godina."},
- lh_body:{en:"Its lodges carry that work in Serbian Orthodox parishes across North America. Below, in lodge-number order, are the lodges we found in the American Srbobran, SNF records and public filings, each with its parish church. Where no source ties a lodge to a parish, it is marked and shows the nearest Serbian church. It is a small tribute to the Federation and its chapters.",sr:"Taj rad nastavljaju njegove lože u srpskim pravoslavnim parohijama širom Severne Amerike. Ispod su, poređane po broju, lože koje smo pronašli u Amerikanskom Srbobranu, SNF arhivi i javnim evidencijama, svaka sa svojom parohijskom crkvom. Kada nijedan izvor ne povezuje ložu sa parohijom, to je označeno i navedena je najbliža srpska crkva. Ovo je mali znak poštovanja prema Savezu i njegovim ograncima."},
+ lh_body:{en:"Its lodges carry that work in Serbian Orthodox parishes across North America. Below, in lodge-number order, are the lodges we found in the American Srbobran, SNF records and public filings, each with its parish church. Where a town has no Serbian church, the lodge shows another Orthodox church there. Where no source ties a lodge to a parish, it is marked and shows the nearest Serbian church. It is a small tribute to the Federation and its chapters.",sr:"Taj rad nastavljaju njegove lože u srpskim pravoslavnim parohijama širom Severne Amerike. Ispod su, poređane po broju, lože koje smo pronašli u Amerikanskom Srbobranu, SNF arhivi i javnim evidencijama, svaka sa svojom parohijskom crkvom. Gde u mestu nema srpske crkve, uz ložu je navedena druga pravoslavna crkva. Kada nijedan izvor ne povezuje ložu sa parohijom, to je označeno i navedena je najbliža srpska crkva. Ovo je mali znak poštovanja prema Savezu i njegovim ograncima."},
  lh_src:{en:"Addresses are each church’s public address; tap one for directions. Details come from the American Srbobran, SNF event pages, parish websites, the SNF centennial photo exhibit and IRS nonprofit records.",sr:"Adrese su javne adrese crkava; dodirnite adresu za uputstva. Podaci su iz Amerikanskog Srbobrana, sa SNF stranica o događajima, sajtova parohija, izložbe fotografija povodom stogodišnjice SNF-a i evidencija neprofitnih organizacija Poreske uprave SAD (IRS)."},
  fl_lodgehist:{en:"SNF Lodge History",sr:"Istorija SNF loža"},
  share_lbl:{en:"Share this app",sr:"Podelite aplikaciju"},share_title:{en:"SNF Chicago 2027",sr:"SNF Čikago 2027"},
@@ -1005,6 +1195,10 @@ function applyLang(){
  try{document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(I18N[k])el.innerHTML=t(k);});}catch(e){}
  try{var lp=document.getElementById("langPick");if(lp)lp.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-lang")===LANG);});}catch(e){}
  try{renderDivChips();}catch(e){}
+ try{syncSideTog();}catch(e){}
+ try{renderDayChips();}catch(e){}
+ try{var aq=document.getElementById("allQ");if(aq){aq.placeholder=L("Find a team or court","Pronađite ekipu ili salu");aq.setAttribute("aria-label",aq.placeholder);}}catch(e){}
+ try{document.getElementById("teamPick").setAttribute("aria-label",t("follow"));document.getElementById("qsel").setAttribute("aria-label",L("Choose a gym","Izaberite salu"));document.getElementById("moreClose").setAttribute("aria-label",L("Close","Zatvori"));var tl=document.querySelector(".tabs .wrap");if(tl)tl.setAttribute("aria-label",L("Sections","Odeljci"));}catch(e){}
  try{renderGames();}catch(e){}
  try{renderOurs();}catch(e){}
  try{renderFinals();}catch(e){}
@@ -1083,8 +1277,8 @@ const LODGES=[
  {n:195,name:"St. George",p:PAR.HRSOC,c:"Chicago, IL",a:"5701 N. Redwood Drive, Chicago, IL 60631",h:HRSOC_H},
  {n:216,p:["St. John the Baptist Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Jovana Krstitelja"],c:"Lakewood, CO",a:"9305 W. Cedar Ave., Lakewood, CO 80226",
   h:["Hosted the 84th SNF Summer Golf Tournament with the parish in July 2026. The parish church was consecrated in 2016.","Sa parohijom je bila domaćin 84. SNF letnjeg golf turnira u julu 2026. Parohijska crkva osvećena je 2016."]},
- {n:223,name:"Nikola Tesla",p:PAR.SG,c:"North Canton, OH",a:"4667 Applegrove St. NW, Jackson Township (North Canton), OH",
-  h:["Hosted the 86th SNF Basketball Tournament with St. George parish in June 2026, and the two also host the SNF Summer Golf Tournament.","Sa parohijom Svetog Đorđa bila je domaćin 86. SNF košarkaškog turnira u junu 2026, a zajedno su domaćini i SNF letnjeg golf turnira."]},
+ {n:223,name:"Nikola Tesla",p:PAR.SG,c:"Massillon, OH",a:"4667 Applegrove St. NW, Jackson Township (North Canton), OH",
+  h:["A lodge from Massillon, Ohio. It hosted the 86th SNF Basketball Tournament with St. George parish in June 2026, and the two also host the SNF Summer Golf Tournament.","Loža iz Masilona u Ohaju. Sa parohijom Svetog Đorđa bila je domaćin 86. SNF košarkaškog turnira u junu 2026, a zajedno su domaćini i SNF letnjeg golf turnira."]},
  {n:231,name:["St. Nicholas","Sveti Nikola"],p:["St. Stevan of Dechani Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Stefana Dečanskog"],c:"Columbus, OH",a:"1840 N. Cassady Ave., Columbus, OH 43219",
   h:["Hosted the 76th SNF Basketball Tournament with the parish. The parish was founded in 1967.","Sa parohijom je bila domaćin 76. SNF košarkaškog turnira. Parohija je osnovana 1967."]},
  {n:345,name:"Srpska Kruna",p:["Gračanica Serbian Orthodox Church","Srpska pravoslavna crkva Gračanica"],c:"Windsor, ON",a:"1960 Meldrum Road, Windsor, ON N8E 4E2",
@@ -1107,16 +1301,16 @@ const LODGES=[
   h:["A photo of this lodge from 1905 appears in the SNF centennial photo exhibit. No Serbian church address was found in Alaska, and no recent record of the lodge was found.","Fotografija ove lože iz 1905. godine prikazana je na izložbi fotografija povodom stogodišnjice SNF-a. Na Aljasci nije pronađena adresa srpske crkve, a nisu pronađeni ni noviji podaci o loži."]},
  {n:66,u:1,name:["St. Nicholas Lodge","Sveti Nikola"],p:["St. Petka Serbian Orthodox Church","Srpska pravoslavna crkva Svete Petke"],c:"Clermont, FL",a:"1990 Lake Emma Road, Longwood, FL 32750",
   h:["The IRS lists it at Clermont, Florida, but in 2005 the American Srbobran placed Lodge 66 St. Nicholas in Lorain, Ohio, so its home city is unclear. St. Petka in Longwood, near Orlando, is about 35 miles from Clermont.","Poreska uprava SAD (IRS) vodi je u Klermontu na Floridi, ali ju je Amerikanski Srbobran 2005. smestio u Lorejn u Ohaju, pa nije jasno odakle je. Crkva Svete Petke u Longvudu, kod Orlanda, udaljena je oko 55 km od Klermonta."]},
- {n:67,u:1,p:PAR.SG,c:"Beaver Falls, PA",a:"30 10th Street, Midland, PA 15059",
-  h:["The University of Pittsburgh archives hold this lodge’s records from 1929 to 1968. St. George in Midland is about 10 miles away.","Arhiv Univerziteta u Pitsburgu čuva dokumentaciju ove lože od 1929. do 1968. godine. Crkva Svetog Đorđa u Midlendu udaljena je oko 16 km."]},
+ {n:67,t:1,p:["Saint John the Evangelist Orthodox Christian Church","Pravoslavna crkva Svetog Jovana Bogoslova"],c:"Beaver Falls, PA",a:"1501 8th Avenue, Beaver Falls, PA 15010",
+  h:["The University of Pittsburgh archives hold this lodge’s records from 1929 to 1968. The nearest Serbian church is St. George in Midland, about 10 miles away.","Arhiv Univerziteta u Pitsburgu čuva dokumentaciju ove lože od 1929. do 1968. godine. Najbliža srpska crkva je crkva Svetog Đorđa u Midlendu, oko 16 km daleko."]},
  {n:68,name:"Vidovdan",p:PAR.SG,c:"Hermitage, PA",a:"65 South Keel Ridge, Hermitage, PA 16148",
   h:["A Farrell, Pennsylvania, lodge named in the American Srbobran in 2011. St. George was founded in Farrell and now stands in neighboring Hermitage.","Loža iz Farela u Pensilvaniji koju je Amerikanski Srbobran naveo 2011. Crkva Svetog Đorđa osnovana je u Farelu, a sada se nalazi u susednom Hermitidžu."]},
  {n:69,name:["Serbian Bokelian Brotherhood","Srpsko bokeljsko bratstvo"],p:PAR.HT,c:"Butte, MT",a:"2100 Continental Drive, Butte, MT 59701",
   h:["A second Butte lodge, named in the American Srbobran in 2005. Its name comes from the Bay of Kotor (Boka).","Druga loža iz Bjuta, koju je Amerikanski Srbobran naveo 2005. Ime joj potiče od Boke kotorske."]},
  {n:76,p:PAR.SS,c:"McKeesport, PA",a:"901 Hartman Street, McKeesport, PA 15132",
   h:["A Duquesne, Pennsylvania, lodge named in the American Srbobran in 2005. McKeesport borders Duquesne.","Loža iz Dukejna u Pensilvaniji koju je Amerikanski Srbobran naveo 2005. Mekisport se graniči sa Dukejnom."]},
- {n:78,p:["Holy Resurrection Serbian Orthodox Church","Srpska pravoslavna crkva Vaskrsenja Hristovog"],c:"Steubenville, OH",a:"Steubenville, OH 43952",
-  h:["A Weirton, West Virginia, lodge named in the American Srbobran in 2005. Holy Resurrection is across the Ohio River in Steubenville; its street address could not be confirmed.","Loža iz Virtona u Zapadnoj Virdžiniji koju je Amerikanski Srbobran naveo 2005. Crkva Vaskrsenja Hristovog nalazi se preko reke Ohajo, u Stjubenvilu; njena tačna adresa nije potvrđena."]},
+ {n:78,p:["Holy Resurrection Serbian Orthodox Church","Srpska pravoslavna crkva Vaskrsenja Hristovog"],c:"Steubenville, OH",a:"528 N. 4th Street, Steubenville, OH 43952",
+  h:["A Weirton, West Virginia, lodge named in the American Srbobran in 2005. Holy Resurrection is across the Ohio River in Steubenville.","Loža iz Virtona u Zapadnoj Virdžiniji koju je Amerikanski Srbobran naveo 2005. Crkva Vaskrsenja Hristovog nalazi se preko reke Ohajo, u Stjubenvilu."]},
  {n:85,name:"Mir",p:["St. Steven’s Serbian Orthodox Cathedral","Saborni hram Svetog Stefana"],c:"Alhambra, CA",a:"1621 W. Garvey Avenue, Alhambra, CA 91803",
   h:["A Los Angeles lodge named in the American Srbobran in 2012. The area has several Serbian parishes; St. Steven’s Cathedral is the nearest, and no source names the lodge’s own parish.","Loža iz Los Anđelesa koju je Amerikanski Srbobran naveo 2012. U tom kraju ima više srpskih parohija; najbliži je Saborni hram Svetog Stefana, a nijedan izvor ne navodi parohiju same lože."]},
  {n:87,name:["Sveti Nikola","Sveti Nikola"],p:PAR.SG,c:"Hermitage, PA",a:"65 South Keel Ridge, Hermitage, PA 16148",
@@ -1133,24 +1327,24 @@ const LODGES=[
   h:["A 1926 picnic photo of this lodge appears in the SNF centennial photo exhibit. Holy Trinity in Youngstown is about 20 miles away.","Fotografija sa izleta ove lože iz 1926. prikazana je na izložbi fotografija povodom stogodišnjice SNF-a. Crkva Svete Trojice u Jangstaunu udaljena je oko 32 km."]},
  {n:142,p:PAR.HT,c:"Moraga, CA",a:"1700 School Street, Moraga, CA 94556",
   h:["An Oakland lodge. Its 1929 certificate appears in the SNF centennial photo exhibit. Holy Trinity in Moraga is next to Oakland.","Loža iz Oklenda. Njena povelja iz 1929. prikazana je na izložbi fotografija povodom stogodišnjice SNF-a. Crkva Svete Trojice u Moragi nalazi se pored Oklenda."]},
- {n:163,u:1,p:PAR.SS,c:"Rankin, PA",a:"901 Hartman Street, McKeesport, PA 15132",
-  h:["A Rankin, Pennsylvania, lodge named in the American Srbobran in 2005. St. Sava in McKeesport is about 5 miles away.","Loža iz Rankina u Pensilvaniji koju je Amerikanski Srbobran naveo 2005. Crkva Svetog Save u Mekisportu udaljena je oko 8 km."]},
+ {n:163,t:1,p:["St. Michael Orthodox Greek Catholic Church","Pravoslavna crkva Svetog Mihaila"],c:"Rankin, PA",a:"146 Third Street, Rankin, PA",
+  h:["A Rankin, Pennsylvania, lodge named in the American Srbobran in 2005. The nearest Serbian church is St. Nicholas in Monroeville, about 5 miles away.","Loža iz Rankina u Pensilvaniji koju je Amerikanski Srbobran naveo 2005. Najbliža srpska crkva je crkva Svetog Nikole u Monrovilu, oko 8 km daleko."]},
  {n:174,name:["Sts. Peter & Paul Lodge","Sveti Petar i Pavle"],p:["Sts. Peter and Paul Serbian Orthodox Church","Srpska pravoslavna crkva Svetih apostola Petra i Pavla"],c:"South Bend, IN",a:"59250 Keria Trail, South Bend, IN 46614",
   h:["Placed in South Bend by the American Srbobran in 2005. The lodge carries the parish’s name.","Amerikanski Srbobran ju je 2005. smestio u Saut Bend. Loža nosi ime parohije."]},
  {n:179,name:"Sloga",p:PAR.SIM,c:"Las Vegas, NV",a:"3950 S. Jones Blvd., Las Vegas, NV 89103",
   h:["Named in the American Srbobran in 2005 as the Las Vegas lodge.","Amerikanski Srbobran ju je 2005. naveo kao ložu iz Las Vegasa."]},
- {n:192,u:1,name:"Gusle",p:["Holy Ascension Serbian Orthodox Church","Srpska pravoslavna crkva Vaznesenja Gospodnjeg"],c:"Cortland, IL",a:"4301 W. Riverside Blvd., Rockford, IL 61101",
-  h:["Listed by the IRS at Cortland, Illinois, with a filing in 2025. Holy Ascension in Rockford is about 40 miles away.","Poreska uprava SAD (IRS) vodi je u Kortlendu u Ilinoju, sa prijavom iz 2025. Crkva Vaznesenja Gospodnjeg u Rokfordu udaljena je oko 65 km."]},
+ {n:192,t:1,name:"Gusle",p:["St. George Greek Orthodox Church","Grčka pravoslavna crkva Svetog Đorđa"],c:"Cortland, IL",a:"320 S. 2nd Street, DeKalb, IL 60115",
+  h:["Listed by the IRS at Cortland, Illinois, with a filing in 2025. The church is in neighboring DeKalb; the nearest Serbian church is Holy Ascension in Rockford, about 40 miles away.","Poreska uprava SAD (IRS) vodi je u Kortlendu u Ilinoju, sa prijavom iz 2025. Crkva je u susednom Dekalbu, a najbliža srpska crkva je crkva Vaznesenja Gospodnjeg u Rokfordu, oko 65 km daleko."]},
  {n:211,name:["St. Nikolai","Sveti Nikolaj"],p:PAR.SS,c:"North Port, FL",a:"8065 W. Price Blvd., North Port, FL 34287",
   h:["Listed by the IRS at Englewood, Florida, next to North Port. No source ties the lodge to St. Sava directly.","Poreska uprava SAD (IRS) vodi je u Inglvudu na Floridi, pored Nort Porta. Nijedan izvor ne povezuje ložu direktno sa crkvom Svetog Save."]},
  {n:241,u:1,name:["Vojvoda Stevan Sindjelich","Vojvoda Stevan Sinđelić"],p:["St. Sava Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Save"],c:"Miami, AZ",a:"4436 E. McKinley St., Phoenix, AZ 85008",
   h:["Listed by the IRS at Miami, Arizona, a mining town east of Phoenix. St. Sava in Phoenix is about 85 miles away.","Poreska uprava SAD (IRS) vodi je u Majamiju u Arizoni, rudarskom gradu istočno od Finiksa. Crkva Svetog Save u Finiksu udaljena je oko 135 km."]},
- {n:248,u:1,name:["Bratska Sloga","Bratska sloga"],p:["St. Stephen Serbian Orthodox Church","Srpska pravoslavna crkva Svetog Stefana"],c:"Tonawanda, NY",a:"177 Weber Road, Lackawanna, NY 14218",
-  h:["A Tonawanda, New York, lodge named in the American Srbobran in 1986 and 2005. St. Stephen in Lackawanna is about 15 miles away.","Loža iz Tonavande u državi Njujork koju je Amerikanski Srbobran naveo 1986. i 2005. Crkva Svetog Stefana u Lakavani udaljena je oko 25 km."]},
+ {n:248,t:1,name:["Bratska Sloga","Bratska sloga"],p:["St. George Orthodox Church","Pravoslavna crkva Svetog Đorđa"],c:"Buffalo, NY",a:"2 Nottingham Terrace, Buffalo, NY 14216",
+  h:["Named in the American Srbobran in 1986 and 2005. Its hall was the American Serbian Club on Tonawanda Street in Buffalo. The nearest Serbian church is St. Stephen in Lackawanna, about 10 miles away.","Amerikanski Srbobran ju je naveo 1986. i 2005. godine. Njena sala bio je Američko-srpski klub u ulici Tonavanda u Bafalu. Najbliža srpska crkva je crkva Svetog Stefana u Lakavani, oko 16 km daleko."]},
  {n:252,u:1,name:["Braca Jugovici","Braća Jugovići"],p:PAR.SE_ALQ,c:"Freedom, PA",a:"2200 Irwin Street, Aliquippa, PA 15001",
   h:["Listed by the IRS at Freedom, Pennsylvania. St. Elijah in Aliquippa is about 8 miles away, and St. George in Midland is also close.","Poreska uprava SAD (IRS) vodi je u Fridomu u Pensilvaniji. Crkva Svetog Ilije u Alikvipi udaljena je oko 13 km, a blizu je i crkva Svetog Đorđa u Midlendu."]},
- {n:22,name:["Jedinstvo","Jedinstvo"],p:["Holy Resurrection Serbian Orthodox Church","Srpska pravoslavna crkva Vaskrsenja Hristovog"],c:"Steubenville, OH",a:"Steubenville, OH 43952",
-  h:["Listed by the IRS in Steubenville, Ohio, and placed there by the American Srbobran in 2012, the same city as Holy Resurrection parish. The church’s street address could not be confirmed.","Poreska uprava SAD (IRS) vodi je u Stjubenvilu u Ohaju, a i Amerikanski Srbobran ju je 2012. naveo tamo, u istom gradu u kome je i parohija Vaskrsenja Hristovog. Tačna adresa crkve nije potvrđena."]},
+ {n:22,name:["Jedinstvo","Jedinstvo"],p:["Holy Resurrection Serbian Orthodox Church","Srpska pravoslavna crkva Vaskrsenja Hristovog"],c:"Steubenville, OH",a:"528 N. 4th Street, Steubenville, OH 43952",
+  h:["Listed by the IRS in Steubenville, Ohio, and placed there by the American Srbobran in 2012, the same city as Holy Resurrection parish.","Poreska uprava SAD (IRS) vodi je u Stjubenvilu u Ohaju, a i Amerikanski Srbobran ju je 2012. naveo tamo, u istom gradu u kome je i parohija Vaskrsenja Hristovog."]},
  {n:29,name:["Sv. Arhandjel Mihailo","Sveti arhanđel Mihailo"],p:["Assumption of the Blessed Virgin Mary Serbian Orthodox Church","Srpska pravoslavna crkva Uspenja Presvete Bogorodice"],c:"Fair Oaks, CA",a:"7777 Sunset Avenue, Fair Oaks, CA 95628",
   h:["Listed in Sacramento by the American Srbobran in 2012. The parish of the Assumption is in Fair Oaks, in the Sacramento area.","Amerikanski Srbobran ju je 2012. naveo u Sakramentu. Parohija Uspenja Presvete Bogorodice nalazi se u Fer Ouksu, u okolini Sakramenta."]},
  {n:101,name:["Svetozar Miletich","Svetozar Miletić"],p:PAR.SG,c:"Cincinnati, OH",
@@ -1160,7 +1354,21 @@ const LODGES=[
  {n:144,name:["Ostrog","Ostrog"],p:PAR.SS,c:"Jackson, CA",a:"724 North Main Street, Jackson, CA 95642",
   h:["Listed in Jackson, California, by the American Srbobran in 2012, the same town as St. Sava parish. Members of Lodge 144 also appear in the paper’s parish news from 1977.","Amerikanski Srbobran ju je 2012. naveo u Džeksonu u Kaliforniji, istom mestu u kome je i parohija Svetog Save. Članovi lože 144 pominju se i u parohijskim vestima tog lista iz 1977. godine."]},
  {n:176,name:["Svete Petke","Svete Petke"],p:["St. Petka Serbian Orthodox Church","Srpska pravoslavna crkva Svete Petke"],c:"San Marcos, CA",a:"1854 Knob Hill Road, San Marcos, CA 92069",
-  h:["Listed in Escondido, California, by the IRS and by the American Srbobran in 2012. It carries the name of St. Petka parish in neighboring San Marcos.","Poreska uprava SAD (IRS) i Amerikanski Srbobran (2012) vode je u Eskondidu u Kaliforniji. Nosi ime parohije Svete Petke u susednom San Markosu."]}
+  h:["Listed in Escondido, California, by the IRS and by the American Srbobran in 2012. It carries the name of St. Petka parish in neighboring San Marcos.","Poreska uprava SAD (IRS) i Amerikanski Srbobran (2012) vode je u Eskondidu u Kaliforniji. Nosi ime parohije Svete Petke u susednom San Markosu."]},
+ {n:33,name:"Serbian American Grahovo",p:["St. Archangel Michael Serbian Orthodox Church","Srpska pravoslavna crkva Svetog arhangela Mihaila"],c:"San Jose, CA",a:"18870 Allendale Avenue, Saratoga, CA 95070",
+  h:["A San Jose lodge named in the American Srbobran in 2005. St. Archangel Michael is in neighboring Saratoga; no source ties the lodge to it directly.","Loža iz San Hozea koju je Amerikanski Srbobran naveo 2005. Crkva Svetog arhangela Mihaila je u susednoj Saratogi; nijedan izvor ne povezuje ložu direktno sa njom."]},
+ {n:100,name:"St. George Lodge",p:PAR.SE_ALQ,c:"Aliquippa, PA",a:"2200 Irwin Street, Aliquippa, PA 15001",
+  h:["Listed as an Aliquippa lodge by the American Srbobran in 2005. The parish history mentions it through one parishioner’s membership.","Amerikanski Srbobran ju je 2005. naveo kao ložu iz Alikvipe. U istoriji parohije pominje se preko članstva jednog parohijana."]},
+ {n:127,p:PAR.SE_ALQ,c:"Aliquippa, PA",a:"2200 Irwin Street, Aliquippa, PA 15001",
+  h:["Listed as an Aliquippa lodge by the American Srbobran in 2005. No source ties the lodge to St. Elijah directly.","Amerikanski Srbobran ju je 2005. naveo kao ložu iz Alikvipe. Nijedan izvor ne povezuje ložu direktno sa crkvom Svetog Ilije."]},
+ {n:175,t:1,name:["Milan Toplica","Milan Toplica"],p:["St. Andrew Orthodox Church","Pravoslavna crkva Svetog Andreja"],c:"Lyndora, PA",a:"201 Penn Avenue, Lyndora, PA 16045",
+  h:["Listed in Lyndora, Pennsylvania, by the American Srbobran in 2012. The IRS has it at Valencia, Pennsylvania.","Amerikanski Srbobran ju je 2012. naveo u Lindori u Pensilvaniji. Poreska uprava SAD (IRS) vodi je u Valensiji u Pensilvaniji."]},
+ {n:188,t:1,name:["Vidov Dan","Vidovdan"],p:["Holy Ghost Orthodox Church","Pravoslavna crkva Svetog Duha"],c:"Ambridge, PA",a:"210 Maplewood Avenue, Ambridge, PA 15003",
+  h:["An Ambridge, Pennsylvania, lodge named in the American Srbobran in 2005. The nearest Serbian church is St. Elijah in Aliquippa, across the Ohio River.","Loža iz Embridža u Pensilvaniji koju je Amerikanski Srbobran naveo 2005. Najbliža srpska crkva je crkva Svetog Ilije u Alikvipi, preko reke Ohajo."]},
+ {n:230,name:"Mala Srb",p:["St. Michael Serbian Orthodox Church","Srpska pravoslavna crkva Svetog arhangela Mihaila"],c:"Hibbing, MN",a:"710 E. 40th Street, Hibbing, MN 55746",
+  h:["In 1977 the lodge was meeting in the St. Michael church hall in Hibbing.","Godine 1977. loža se sastajala u sali crkve Svetog arhangela Mihaila u Hibingu."]},
+ {n:347,name:["Hamilton Lodge","Loža Hamilton"],p:["St. Nicholas Serbian Orthodox Cathedral","Saborni hram Svetog Nikole"],c:"Hamilton, ON",a:"149 Nash Road South, Hamilton, ON L8K 4J9",
+  h:["Its teams appear in the American Srbobran’s 2017 tournament results. No source ties the lodge to the cathedral directly.","Njene ekipe navedene su u rezultatima turnira iz 2017. u Amerikanskom Srbobranu. Nijedan izvor ne povezuje ložu direktno sa sabornim hramom."]}
 ];
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function renderLodges(){
@@ -1169,12 +1377,12 @@ function renderLodges(){
  box.innerHTML=LODGES.slice().sort(function(a,b){return a.n-b.n;}).map(function(o){
   var title=o.name?esc(Array.isArray(o.name)?L(o.name[0],o.name[1]):o.name):L("SNF Lodge "+o.n,"SNF loža "+o.n);
   var par=o.p?L(o.p[0],o.p[1]):"";
-  var line=o.u?esc(o.c)+(par?' · '+L("nearest Serbian church: ","najbliža srpska crkva: ")+esc(par):''):esc(par)+' · '+esc(o.c);
+  var line=o.u?esc(o.c)+(par?' · '+L("nearest Serbian church: ","najbliža srpska crkva: ")+esc(par):''):o.t?esc(o.c)+' · '+L("nearby Orthodox church: ","obližnja pravoslavna crkva: ")+esc(par):esc(par)+' · '+esc(o.c);
   return '<li class="lodge'+(o.u?' unconf':'')+'"><span class="pnum" aria-hidden="true">#'+o.n+'</span><div class="lbody">'+
    '<div class="lname"><span class="sr-only">'+L("Lodge","Loža")+' '+o.n+': </span>'+title+'</div>'+
    (o.u?'<div class="ltag">'+L("Parish tie not confirmed","Veza sa parohijom nije potvrđena")+'</div>':'')+
    '<div class="lpar">'+line+'</div>'+
-   (o.p&&o.a?'<button type="button" class="laddr" data-q="'+esc(o.p[0]+", "+o.a)+'" onclick="go(this.getAttribute(\'data-q\'))" aria-label="'+esc(L("Directions to ","Uputstva do ")+par+", "+o.a)+'"><span aria-hidden="true">📍</span> '+esc(o.a)+'</button>':'')+
+   (o.p&&o.a?'<button type="button" class="laddr" data-q="'+esc(o.p[0]+", "+o.a)+'" onclick="go(this.getAttribute(\'data-q\'))" aria-label="'+esc(L("Directions to ","Uputstva do ")+par+", "+o.a)+'">'+ic("pin")+' '+esc(o.a)+'</button>':'')+
    (o.h?'<p class="lhist">'+esc(L(o.h[0],o.h[1]))+'</p>':'')+
    '</div></li>';
  }).join("");
@@ -1273,7 +1481,7 @@ function renderInstall(){
  var later=document.getElementById("instLater");
  if(INST.done||isStandalone()){
   b.innerHTML='<div class="instok"><b aria-hidden="true">✓</b><span>'+L("Installed! Open SNF 27 from your home screen anytime.","Instalirano! Otvorite SNF 27 sa početnog ekrana kad god želite.")+'</span></div>'+
-   '<button type="button" class="navbtn instbig" style="margin-top:12px" onclick="installToAlerts()"><span aria-hidden="true">🔔</span> '+L("Turn on score alerts","Uključi obaveštenja o rezultatima")+'</button>';
+   '<button type="button" class="navbtn instbig" style="margin-top:12px" onclick="installToAlerts()">'+ic("bell")+' '+L("Turn on score alerts","Uključi obaveštenja o rezultatima")+'</button>';
   if(later)later.textContent=L("Done","Gotovo");
   return;
  }
@@ -1358,14 +1566,24 @@ document.addEventListener("click",function(e){if(e.target&&e.target.id==="instPo
    only in the installed app (iOS 16.4+), so the sheet sends them to install first.
    A follow is "Division|Official team name", because one club can have teams
    in several divisions and the same name can appear in more than one. */
-var PUSH={busy:false,q:"",msg:"",tone:"",timer:null,ret:null,checked:false};
+/* pfail: the server doesn't have this phone (or its push address went dead) and signing up again failed.
+   stopped: alerts were on, and this phone no longer allows them. Either way the bell doesn't say "on". */
+var PUSH={busy:false,q:"",msg:"",tone:"",timer:null,ret:null,checked:false,pfail:false,stopped:false,retry:null};
+var PUSH_TOPICS=["remind","results","sched","finals","events","news"];
 function loadPushPrefs(){
- var d={follows:[],topics:{results:true,sched:true,news:true},on:false,ep:null,lang:null};
+ var d={follows:[],topics:{},on:false,ep:null,lang:null,sync:0};
+ PUSH_TOPICS.forEach(function(k){d.topics[k]=true;});
  try{var s=JSON.parse(localStorage.getItem("snfPush")||"null");
   if(s){if(Array.isArray(s.follows))d.follows=s.follows.filter(function(x){return typeof x==="string"&&x.indexOf("|")>0;}).slice(0,80);
-   if(s.topics)["results","sched","news"].forEach(function(k){d.topics[k]=s.topics[k]!==false;});
-   d.on=!!s.on;d.ep=typeof s.ep==="string"?s.ep:null;d.lang=s.lang||null;}}catch(e){}
+   if(s.topics)PUSH_TOPICS.forEach(function(k){d.topics[k]=s.topics[k]!==false;});
+   d.on=!!s.on;d.ep=typeof s.ep==="string"?s.ep:null;d.lang=s.lang||null;d.sync=+s.sync||0;}}catch(e){}
  return d;
+}
+/* a plain label for the organizers' list of signed-up devices */
+function pushDev(){
+ var p=instPlatform(),u=navigator.userAgent||"";
+ var base=/iphone|ipod/i.test(u)?"iPhone":p.indexOf("ios")===0?"iPad":p.indexOf("android")===0?"Android":/windows/i.test(u)?"Windows":/mac os/i.test(u)?"Mac":/linux/i.test(u)?"Linux":"Other";
+ return base+(isStandalone()?" app":"");
 }
 var PP=loadPushPrefs();
 function savePushLocal(){try{localStorage.setItem("snfPush",JSON.stringify(PP));}catch(e){}}
@@ -1391,11 +1609,21 @@ function pushSubscribe(reg){
   }).then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.publicKey)});});
  }).then(function(sub){return pushSend(sub);});
 }
-function pushSend(sub){
+function pushSend(sub,again){
  var j=sub.toJSON?sub.toJSON():sub;
- return pushPost("subscribe",{subscription:j,follows:PP.follows,topics:PP.topics,lang:LANG,oldEndpoint:(PP.ep&&PP.ep!==sub.endpoint)?PP.ep:undefined}).then(function(r){
+ return pushPost("subscribe",{subscription:j,follows:PP.follows,topics:PP.topics,lang:LANG,dev:pushDev(),oldEndpoint:(PP.ep&&PP.ep!==sub.endpoint)?PP.ep:undefined}).then(function(r){
+  /* the push service already said this address is gone: signing it up again would look fine and never ring.
+     Drop it and make a fresh one (once). */
+  if(r.status===410&&!again&&sub.unsubscribe)return sub.unsubscribe().catch(function(){}).then(swReady).then(function(reg){return freshSub(reg);}).then(function(s2){return pushSend(s2,true);});
   if(!r.ok)throw {net:1};
-  PP.on=true;PP.ep=sub.endpoint;PP.lang=LANG;savePushLocal();return sub;
+  PP.on=true;PP.ep=sub.endpoint;PP.lang=LANG;PP.sync=Date.now();savePushLocal();
+  PUSH.pfail=false;PUSH.stopped=false;return sub;
+ });
+}
+function freshSub(reg){
+ return fetch("/api/push/key",{cache:"no-store"}).then(function(r){return r.json();}).then(function(k){
+  if(!k||!k.publicKey)throw {net:1};
+  return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.publicKey)});
  });
 }
 function setAlertMsg(m,tone){PUSH.msg=m||"";PUSH.tone=tone||"";var el=document.getElementById("alrMsg");if(el){el.textContent=PUSH.msg;el.className="alrmsg"+(PUSH.tone?" "+PUSH.tone:"");}}
@@ -1426,11 +1654,26 @@ function turnOnAlerts(){
   else setAlertMsg(L("Couldn't turn on alerts. Check your connection and try again.","Uključivanje obaveštenja nije uspelo. Proverite vezu i pokušajte ponovo."),"bad");
  }).then(function(){asked=false;clearTimeout(wait);PUSH.busy=false;renderAlertState();renderAppCard();});
 }
+/* signing up failed or the address went dead: start over with a brand-new push address */
+function retryAlerts(){
+ if(PUSH.busy||!pushSupported())return;
+ PUSH.busy=true;setAlertMsg(L("Signing this phone up again…","Ponovna prijava telefona…"));renderAlertState();
+ swReady().then(function(reg){
+  return reg.pushManager.getSubscription().then(function(s){return s?s.unsubscribe().catch(function(){}):null;})
+   .then(function(){return freshSub(reg);}).then(function(s){return pushSend(s);});
+ }).then(function(sub){
+  setAlertMsg(L("Alerts are on again. A test alert is on its way.","Obaveštenja su ponovo uključena. Probno obaveštenje stiže za koji trenutak."),"ok");
+  return pushPost("test",{endpoint:sub.endpoint}).catch(function(){});
+ }).catch(function(){
+  PUSH.pfail=true;
+  setAlertMsg(L("That didn't work. Check your connection and try again.","Nije uspelo. Proverite vezu i pokušajte ponovo."),"bad");
+ }).then(function(){PUSH.busy=false;renderAlertState();renderAppCard();});
+}
 function turnOffAlerts(){
  if(PUSH.busy)return;
  PUSH.busy=true;renderAlertState();
  var ep=PP.ep;
- var done=function(){PP.on=false;PP.ep=null;savePushLocal();PUSH.busy=false;setAlertMsg(L("Alerts are off. Your teams stay ticked for next time.","Obaveštenja su isključena. Izabrane ekipe ostaju zapamćene."));renderAlertState();renderAppCard();};
+ var done=function(){PP.on=false;PP.ep=null;PUSH.pfail=false;PUSH.stopped=false;savePushLocal();PUSH.busy=false;setAlertMsg(L("Alerts are off. Your teams stay ticked for next time.","Obaveštenja su isključena. Izabrane ekipe ostaju zapamćene."));renderAlertState();renderAppCard();};
  swReady().then(function(reg){return reg.pushManager.getSubscription();}).then(function(s){
   if(s){ep=s.endpoint;return s.unsubscribe();}
  }).catch(function(){}).then(function(){
@@ -1462,18 +1705,34 @@ function queueAlertSave(){
   }).then(function(){setAlertMsg(L("Saved ✓","Sačuvano ✓"),"ok");},function(){setAlertMsg(L("Couldn't save. Check your connection and try again.","Čuvanje nije uspelo. Proverite vezu i pokušajte ponovo."),"bad");});
  },700);
 }
-/* once per visit: make sure the server still has this phone, with today's language */
-function checkAlertSub(){
- if(PUSH.checked||!PP.on||!pushSupported())return;
- PUSH.checked=true;
- if(pushPerm()!=="granted"){PP.on=false;savePushLocal();renderAppCard();return;}
+/* Once per visit (and again when the app comes back after an hour): is this phone really signed up?
+   The browser can drop its push address, or the push service can call it gone and the server drop it.
+   Then the bell would still say on and nothing would ring. So: ask the server about this address,
+   make a new one if it's gone, sign up again if the server forgot it, and say so plainly if that fails. */
+function checkAlertSub(force){
+ if(!PP.on||!pushSupported())return;
+ if(PUSH.checked&&!force)return;
+ PUSH.checked=Date.now();
+ if(pushPerm()!=="granted"){PP.on=false;PUSH.stopped=true;savePushLocal();renderAppCard();if(alrOpen())renderAlertState();return;}
  swReady().then(function(reg){
   return reg.pushManager.getSubscription().then(function(s){
    if(!s)return pushSubscribe(reg);
-   if(s.endpoint!==PP.ep||PP.lang!==LANG)return pushSend(s);
+   return pushPost("status",{endpoint:s.endpoint}).then(function(st){
+    if(st.status>=500||st.status===0)throw {net:1};
+    if(st.dead)return s.unsubscribe().catch(function(){}).then(function(){return freshSub(reg);}).then(function(s2){return pushSend(s2);});
+    if(!st.known||s.endpoint!==PP.ep||PP.lang!==LANG||Date.now()-PP.sync>864e5)return pushSend(s);
+    PUSH.pfail=false;
+   });
   });
- }).catch(function(){});
+ }).then(function(){clearTimeout(PUSH.retry);renderAppCard();if(alrOpen())renderAlertState();},function(){
+  /* offline is not a failure: try again next time the app opens */
+  if(navigator.onLine===false){PUSH.checked=0;return;}
+  PUSH.pfail=true;renderAppCard();if(alrOpen())renderAlertState();
+  /* one more try a minute later; after that, the next time the app opens */
+  if(!PUSH.retried){PUSH.retried=1;clearTimeout(PUSH.retry);PUSH.retry=setTimeout(function(){checkAlertSub(true);},60000);}
+ });
 }
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&PUSH.checked&&Date.now()-PUSH.checked>36e5)checkAlertSub(true);});
 function teamsByDiv(){
  return DIVS.map(function(dv){
   var seen={},list=[];
@@ -1495,8 +1754,11 @@ function alertState(){
  if(p==="ios-inapp"||p==="android-inapp")return "inapp";
  if(!pushSupported())return "unsupported";
  if(pushPerm()==="denied")return "denied";
+ if(alertsOn()&&PUSH.pfail)return "failed";
  return alertsOn()?"on":"off";
 }
+/* the bell is "on" only when this phone allows alerts and the server really has it */
+function alertsReally(){return alertsOn()&&!PUSH.pfail;}
 function renderAlertState(){
  var el=document.getElementById("alrState");if(!el)return;
  var s=alertState(),h="";
@@ -1513,12 +1775,16 @@ function renderAlertState(){
   h='<div class="instwarn">'+L("This browser can't show alerts. Use Chrome on Android, or the installed app on iPhone.","Ovaj pregledač ne može da prikazuje obaveštenja. Koristite Chrome na Android-u ili instaliranu aplikaciju na iPhone-u.")+'</div>';
  }else if(s==="denied"){
   h='<div class="instwarn">'+L("Alerts are blocked for SNF 27 on this phone. Allow notifications in the browser's site settings (on iPhone: Settings › Notifications › SNF 27), then come back here.","Obaveštenja za SNF 27 su blokirana na ovom telefonu. Dozvolite ih u podešavanjima sajta u pregledaču (na iPhone-u: Podešavanja › Obaveštenja › SNF 27), pa se vratite ovde.")+'</div>';
+ }else if(s==="failed"){
+  h='<div class="instwarn">'+L("Alerts stopped reaching this phone. Tap below to sign it up again.","Obaveštenja više ne stižu na ovaj telefon. Dodirnite ispod da ga ponovo prijavite.")+'</div>'+
+   '<button type="button" class="navbtn instbig" id="alrGo" onclick="retryAlerts()"'+(PUSH.busy?" disabled":"")+'>'+ic("bell")+' '+L("Turn alerts on again","Ponovo uključi obaveštenja")+'</button>';
  }else if(s==="on"){
   h='<div class="instok"><b aria-hidden="true">🔔</b><span>'+L("Alerts are on for this phone.","Obaveštenja su uključena na ovom telefonu.")+'</span></div>'+
    '<div class="alrrow"><button type="button" class="altbtn" onclick="sendTestAlert(this)"'+(PUSH.busy?" disabled":"")+'>'+L("Send a test","Pošalji probno obaveštenje")+'</button>'+
    '<button type="button" class="altbtn" onclick="turnOffAlerts()"'+(PUSH.busy?" disabled":"")+'>'+L("Turn off","Isključi")+'</button></div>';
  }else{
-  h='<button type="button" class="navbtn instbig" id="alrGo" onclick="turnOnAlerts()"'+(PUSH.busy?" disabled":"")+'><span aria-hidden="true">🔔</span> '+L("Turn on alerts","Uključi obaveštenja")+'</button>'+
+  if(PUSH.stopped)h='<div class="instwarn">'+L("Alerts stopped because this phone no longer allows notifications for SNF 27. Turn them on again below.","Obaveštenja su prestala jer ovaj telefon više ne dozvoljava obaveštenja za SNF 27. Ponovo ih uključite ispod.")+'</div>';
+  h+='<button type="button" class="navbtn instbig" id="alrGo" onclick="turnOnAlerts()"'+(PUSH.busy?" disabled":"")+'>'+ic("bell")+' '+L("Turn on alerts","Uključi obaveštenja")+'</button>'+
    '<p class="instnote">'+L("Your phone asks once to allow notifications. Tick your teams below first, or anytime later.","Telefon će jednom tražiti dozvolu za obaveštenja. Ekipe ispod možete izabrati sada ili bilo kada kasnije.")+'</p>';
  }
  h+='<p class="alrmsg'+(PUSH.tone?" "+PUSH.tone:"")+'" id="alrMsg" role="status" aria-live="polite">'+esc(PUSH.msg)+'</p>';
@@ -1537,9 +1803,12 @@ function renderAlerts(){
  var focusSearch=document.activeElement&&document.activeElement.id==="alrQ";
  b.innerHTML='<div id="alrState"></div><div id="alrPick">'+
   '<p class="instkick alrsec">'+L("What to send","Šta da vam šaljemo")+'</p>'+
+  topicRow("remind",L("1 hour before my teams play: gym, address and court","Sat vremena pre utakmica mojih ekipa: sala, adresa i teren"))+
   topicRow("results",L("Final scores for my teams","Konačni rezultati mojih ekipa"))+
-  topicRow("sched",L("Schedule changes and next games for my teams","Izmene rasporeda i sledeće utakmice mojih ekipa"))+
-  topicRow("news",L("Important announcements from the organizers","Važna obaveštenja organizatora"))+
+  topicRow("sched",L("If my teams' games are moved","Ako se utakmice mojih ekipa pomere"))+
+  topicRow("finals",L("Every championship and consolation final, in every division","Sva finala i finala utešnog turnira, u svim kategorijama"))+
+  topicRow("events",L("Ceremonies, parties and gatherings, with shuttle times","Svečanosti, zabave i okupljanja, sa redom vožnje prevoza"))+
+  topicRow("news",L("Announcements and countdown updates from the organizers","Obaveštenja organizatora i novosti pred turnir"))+
   '<p class="instkick alrsec" id="alrCount"></p>'+
   '<input type="search" class="alrsearch" id="alrQ" autocomplete="off" placeholder="'+esc(L("Search teams","Pretražite ekipe"))+'" aria-label="'+esc(L("Search teams","Pretražite ekipe"))+'" value="'+esc(PUSH.q)+'">'+
   '<div class="alrrow" id="alrQuick"></div><div id="alrList"></div></div>';
@@ -1620,11 +1889,11 @@ function installToAlerts(){closeInstall();openAlerts();}
 function installTap(){if(INST.evt){doInstall();return;}openInstall();}
 function renderAppCard(){
  var el=document.getElementById("appCard");if(!el)return;
- var sa=isStandalone()||INST.done,on=alertsOn();
- var h='<div class="apptxt"><b>'+(sa?L("🔔 Score alerts for your teams","🔔 Obaveštenja o rezultatima vaših ekipa"):L("📲 Install the app & get score alerts","📲 Instalirajte aplikaciju i uključite obaveštenja"))+'</b>'+
-  '<span>'+(on?L("Alerts are on. Tap to change your teams.","Obaveštenja su uključena. Dodirnite da biste promenili ekipe."):L("Pick any teams, in any division. Your phone alerts you to every final score, schedule change and announcement.","Izaberite bilo koje ekipe, iz bilo koje kategorije. Telefon vas obaveštava o svakom konačnom rezultatu, izmeni rasporeda i obaveštenju organizatora."))+'</span></div><div class="appbtns">';
- if(!sa)h+='<button type="button" class="navbtn appinst" onclick="installTap()"><span aria-hidden="true">⬇</span> '+L("Install the app","Instaliraj aplikaciju")+'</button>';
- h+='<button type="button" class="'+(sa&&!on?"navbtn":"altbtn")+'" onclick="openAlerts()"><span aria-hidden="true">🔔</span> '+(on?L("My alerts","Moja obaveštenja"):L("Score alerts","Obaveštenja"))+'</button></div>';
+ var sa=isStandalone()||INST.done,on=alertsReally(),stop=(PP.on&&PUSH.pfail)||PUSH.stopped;
+ var h='<div class="apptxt"><b>'+(sa?L("Score alerts for your teams","Obaveštenja o rezultatima vaših ekipa"):L("Install the app & get score alerts","Instalirajte aplikaciju i uključite obaveštenja"))+'</b>'+
+  '<span'+(stop?' class="appstop"':'')+'>'+(stop?L("Alerts stopped reaching this phone. Tap Score alerts to turn them on again.","Obaveštenja više ne stižu na ovaj telefon. Dodirnite Obaveštenja da ih ponovo uključite."):on?L("Alerts are on. Tap to change your teams.","Obaveštenja su uključena. Dodirnite da biste promenili ekipe."):L("Pick any teams, in any division. Your phone tells you an hour before they play, with the gym and court, and gives every final score, plus the finals and the weekend's gatherings.","Izaberite bilo koje ekipe, iz bilo koje kategorije. Telefon vam javlja sat vremena pre utakmice, sa salom i terenom, i šalje svaki konačni rezultat, kao i finala i okupljanja tokom vikenda."))+'</span></div><div class="appbtns">';
+ if(!sa)h+='<button type="button" class="navbtn appinst" onclick="installTap()">'+ic("phone")+L("Install the app","Instaliraj aplikaciju")+'</button>';
+ h+='<button type="button" class="'+((sa&&!on)||stop?"navbtn":"altbtn")+'" onclick="openAlerts()">'+ic("bell")+(on?L("My alerts","Moja obaveštenja"):L("Score alerts","Obaveštenja"))+'</button></div>';
  if(el.innerHTML!==h)el.innerHTML=h;
 }
 document.addEventListener("change",function(e){
@@ -1637,7 +1906,8 @@ document.addEventListener("input",function(e){if(e.target&&e.target.id==="alrQ")
 document.addEventListener("click",function(e){if(e.target&&e.target.id==="alertPop")closeAlerts();});
 window.addEventListener("appinstalled",function(){try{renderAppCard();}catch(e){}});
 /* a new score alert arrived while the app is open: pull the new scores now */
-try{if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.snf==="push"&&window.fetch){try{syncNow();}catch(_){}}});}catch(e){}
+try{if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.snf==="push"&&window.fetch){try{syncNow();}catch(_){}
+ var q=typeof e.data.dir==="string"?e.data.dir.replace(/[<>]/g,"").slice(0,240):"";if(q){try{var p=getPref();if(p)openUrl(urlFor(p,q));else go(q);}catch(_){}}}});}catch(e){}
 /* ================= SHARE (top bar, next to the language flags) ================= */
 const SHARE_URL="https://snf2027.netlify.app/";
 function shareUI(){
@@ -1652,15 +1922,16 @@ function shareApp(){
  }
  copyLink();
 }
-function copyLink(){
- function done(ok){shareToast(ok?t("share_copied"):SHARE_URL);}
+function copyLink(u){
+ u=u||SHARE_URL;
+ function done(ok){shareToast(ok?t("share_copied"):u);}
  try{
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(SHARE_URL).then(function(){done(true);},function(){done(fallbackCopy());});return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){done(true);},function(){done(fallbackCopy(u));});return;}
  }catch(e){}
- done(fallbackCopy());
+ done(fallbackCopy(u));
 }
-function fallbackCopy(){
- try{var ta=document.createElement("textarea");ta.value=SHARE_URL;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=document.execCommand("copy");document.body.removeChild(ta);return !!ok;}catch(e){return false;}
+function fallbackCopy(u){
+ try{var ta=document.createElement("textarea");ta.value=u;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=document.execCommand("copy");document.body.removeChild(ta);return !!ok;}catch(e){return false;}
 }
 var shareTimer=null;
 function shareToast(msg){
@@ -1676,9 +1947,14 @@ function shareToast(msg){
    court names in LOC_ALIAS ({"BOY":"BOYS"}). Courts with no entry show without directions. */
 const LOCS={
  GROUNDS:{code:"GROUNDS",name:"Holy Resurrection Serbian Orthodox Cathedral",addr:"5701 N Redwood Dr, Chicago, IL 60631",door:"Picnic Grounds & Hall",
+   nameSr:"Saborni hram Vaskrsenja Hristovog",doorSr:"Prostor za piknik i sala",
    maps:"Holy Resurrection Serbian Orthodox Cathedral, 5701 N Redwood Dr, Chicago, IL 60631"}
 };
-const LOC_ORDER=Object.keys(LOCS);
+var LOC_ORDER=Object.keys(LOCS);
+/* a place's name and entrance in the reader's language; maps always get the English ones.
+   nameSr / doorSr are optional: a school gym keeps the name that is on its door. */
+function locName(l){return l.nameSr?L(l.name,l.nameSr):l.name;}
+function locDoor(l){return l.doorSr?L(l.door,l.doorSr):l.door;}
 const LOC_ALIAS={};
 
 function urlFor(app,q){
@@ -1735,7 +2011,7 @@ function chip(c){
  const k=baseLoc(c);
  if(!k)return '<span class="chip plain">'+c+'</span>';
  const L=LOCS[k];
- return '<button class="chip" title="'+L.name+' — '+L.door+'" onclick="nav(\''+k+'\')">📍 '+c+'</button>';
+ return '<button class="chip" title="'+L.name+' — '+L.door+'" onclick="nav(\''+k+'\')">'+ic("pin")+' '+c+'</button>';
 }
 
 /* ================= DIVISIONS ================= */
@@ -1747,7 +2023,7 @@ function chip(c){
 const SHEET_ID="1DEODq3212hVNriBTD7nUYRYpOl26dhvp3LvntAfcNGQ";
 /* TEMPLATE: set PRACTICE=false once the real 2027 games are in the sheet. */
 const PRACTICE=true;
-try{if(PRACTICE)document.getElementById("practiceTag").hidden=false;}catch(e){}
+try{if(PRACTICE)document.querySelectorAll("#practiceTag,.pstrip").forEach(function(e){e.hidden=false;});}catch(e){}
 const TOURNEY_START="2027-06-09";  /* auto-refresh starts (the day before the first game) */
 const TOURNEY_END="2027-06-14";    /* auto-refresh stops (the day after the last game) */
 /* countdown, as on snfchicago.com: to midnight Chicago time, June 10 2027 (CDT = UTC-5) */
@@ -1760,10 +2036,48 @@ let SYNCSTATE={when:null,matched:0,fail:false,busy:false,snapshot:false,problems
 const DIVSHORTS={"40 & Over":"40+","Pee Wee A":"PW A","Pee Wee B":"PW B","PW Girls A":"PWG A","PW Girls B":"PWG B"};
 function divShort(n){return DIVSHORTS[n]||n;}
 function slug(s){return "d-"+String(s||"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+/* ----- the clock: every "next game" and "on now" is worked out in Chicago time from
+   COUNTDOWN_AT (day 1) and the sheet's Day and Time columns ----- */
+const DAYNUM={SUN:0,MON:1,TUE:2,WED:3,THU:4,FRI:5,SAT:6};
+const DAYCODES=["SUN","MON","TUE","WED","THU","FRI","SAT"];
+const GAME_MIN=70;                 /* a game counts as "on now" this long after its start time, or until its score is in */
+/* ?rehearse=2027-06-11T13:00 shows the guide as it would look at that Chicago time: later results are hidden */
+var REHEARSE=(function(){try{var m=/[?&]rehearse=(2027-06-\d\dT\d\d:\d\d)/.exec(location.search);return m?Date.parse(m[1]+":00-05:00"):null;}catch(e){return null;}})(),REH0=Date.now();
+function nowMs(){return REHEARSE?REHEARSE+(Date.now()-REH0):Date.now();}
+function startMs(d,t){
+ if(DAYNUM[d]==null||!/\d:\d\d/.test(t||""))return null;
+ var day1=Date.parse(COUNTDOWN_AT),off=(DAYNUM[d]-new Date(day1).getUTCDay()+7)%7;if(off>4)off-=7;
+ return day1+off*86400000+mins(t)*60000;
+}
+function todayCode(){return DAYCODES[new Date(nowMs()-5*3600000).getUTCDay()];}
+/* done: has a result (or was played long enough ago; Wee Wee keeps no score) · now: started, no result yet · late: long over, score not in · next: still to come */
+function gameState(g){
+ if(g.win||g.sa!=null||(PRACTICE&&!REHEARSE))return "done";
+ var s=startMs(g.d,g.t);if(s==null)return "next";
+ var n=nowMs();return n<s?"next":n<s+GAME_MIN*60000?"now":(/^wee wee/i.test(g.div)||n>s+6*3600000)?"done":"late";
+}
+function untilText(ms){
+ var m=Math.ceil((ms-nowMs())/60000);if(m<1||m>=720)return "";
+ var h=Math.floor(m/60),r=m%60;
+ return L("in ","za ")+(h?h+(LANG==="sr-Cyrl"?" ч":" h")+(r?" ":""):"")+(r||!h?r+(LANG==="sr-Cyrl"?" мин":" min"):"");
+}
+/* rehearsal: blank every result, and every team that a result put there, after the chosen time */
+function rehearseCsv(csv){
+ if(!REHEARSE)return csv;
+ var rows=SNFEngine.csvRows(csv),H=rows[0],ix=function(n){return H.indexOf(n);},fed={},later={};
+ var iG=ix("Game"),iD=ix("Day"),iT=ix("Time"),iA=ix("Team A"),iB=ix("Team B"),iW=ix("Winner goes to"),iL=ix("Loser goes to");
+ rows.slice(1).forEach(function(r){
+  var s=startMs(String(r[iD]||"").toUpperCase().slice(0,3),r[iT]);
+  if(s!=null&&s+45*60000>nowMs()){["Score A","Score B","Winner (no score)"].forEach(function(n){if(ix(n)>=0)r[ix(n)]="";});later[r[iG]]=1;}
+  [iW,iL].forEach(function(i){var m=/^([A-Z0-9]+-\d+)\s*\(?\s*([AB])/i.exec(r[i]||"");if(m)fed[m[1].toUpperCase()+m[2].toUpperCase()]=1;});
+ });
+ rows.slice(1).forEach(function(r){if(later[r[iG]]){if(fed[r[iG]+"A"])r[iA]="";if(fed[r[iG]+"B"])r[iB]="";}});
+ return rows.map(function(r){return r.map(function(c){return '"'+String(c==null?"":c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+}
 /* the engine's game, in the shape every screen below reads */
 function viewGame(g){
  var o={id:g.id,d:String(g.day||"").trim().toUpperCase().slice(0,3),t:g.time,c:g.court,a:g.a,b:g.b,
-  sa:g.sa,sb:g.sb,stage:g.stage,win:g.winner?(g.winner===g.a?"a":"b"):null,advBracket:!!(g.advancedA||g.advancedB)};
+  sa:g.sa,sb:g.sb,stage:g.stage,div:g.div,wto:g.wto&&g.wto.kind==="game"?g.wto.id:null,wslot:g.wto&&g.wto.slot||"",win:g.winner?(g.winner===g.a?"a":"b"):null,advBracket:!!(g.advancedA||g.advancedB)};
  if(g.stage==="championship")o.tag="Championship";
  else if(g.stage==="consolation-final")o.tag="Consolation";
  if(!o.a&&!o.b)o.tbd=1;
@@ -1773,9 +2087,15 @@ function rebuild(t){
  TOURN=t;DIVS.length=0;
  t.divisions.forEach(function(dv){
   var teams={};dv.games.forEach(function(g){if(g.a)teams[g.a]=1;if(g.b)teams[g.b]=1;});
-  DIVS.push({id:slug(dv.name),div:dv.name,name:dv.name+" ("+Object.keys(teams).length+")",pool:!dv.hasBracket,games:dv.games.map(viewGame)});
+  DIVS.push({id:slug(dv.name),div:dv.name,name:dv.name,teams:Object.keys(teams).length,/* round robin: no game sends its winner or loser on to another game */
+   pool:!dv.hasBracket||!dv.games.some(function(g){return (g.wto&&g.wto.kind==="game")||(g.lto&&g.lto.kind==="game");}),games:dv.games.map(viewGame)});
  });
- if(!DIVS.some(function(d){return d.id===curDiv;}))curDiv=DIVS.length?DIVS[0].id:"";
+ /* Brackets opens on the followed club's division; while the tournament is on, on today's games in every division */
+ if(curDiv!=="all"&&!DIVS.some(function(d){return d.id===curDiv;})){
+  var mine=DIVS.filter(function(d){return d.games.some(isOurs);})[0];
+  if(!curDiv&&cdState(nowMs()).phase==="live"){curDiv="all";curDay=todayCode();}
+  else curDiv=DIVS.length?(mine||DIVS[0]).id:"";
+ }
 }
 function withResult(divId,g){return g;}
 function stageLabel(g){
@@ -1787,9 +2107,9 @@ function stageLabel(g){
 const DAYNAME={THU:["Thursday","Četvrtak"],FRI:["Friday","Petak"],SAT:["Saturday","Subota"],SUN:["Sunday","Nedelja"]};
 function dayName(d){var n=DAYNAME[d];return n?L(n[0],n[1]):d;}
 function divNote(d){
- var n=d.pool?L("Round robin: the standings decide who plays in the championship game.","Svako sa svakim: tabela odlučuje ko igra utakmicu za titulu.")
+ var n=d.pool&&!finalGame(d,"championship")?L("This division has no bracket: every team plays its scheduled games.","Ova kategorija nema šemu: svaka ekipa igra svoje zakazane utakmice."):d.pool?L("Pool play: the standings decide who plays in the championship game.","Igra se u grupi: tabela odlučuje ko igra utakmicu za titulu.")
             :L("Win and you advance. Lose your opening game and you move to the consolation side, which has its own final.","Pobednik ide dalje. Ekipa koja izgubi prvu utakmicu prelazi u utešnu granu, koja ima svoje finale.");
- return '<div class="divnote">'+n+'</div>';
+ return '<div class="divnote"><b>'+d.teams+' '+plural(d.teams,"team","teams","ekipa","ekipe","ekipa")+' · '+d.games.length+' '+plural(d.games.length,"game","games","utakmica","utakmice","utakmica")+'.</b> '+n+'</div>';
 }
 function noData(){
  return '<div class="card note">'+(SYNCSTATE.busy||!SYNCSTATE.when&&!SYNCSTATE.fail
@@ -1806,7 +2126,7 @@ function standings(d){
  });
  if(!any)return "";
  const rows=Object.keys(t).map(function(k){return {n:k,w:t[k].w,l:t[k].l};}).sort(function(x,y){return y.w-x.w||x.l-y.l;});
- return '<div class="card" style="padding:10px 13px"><b style="font-size:13px">📊 '+L("Standings","Tabela")+'</b>'+
+ return '<div class="card" style="padding:10px 13px"><b style="font-size:13px">'+L("Standings","Tabela")+'</b>'+
   rows.map(function(r,i){return '<div class="trow"><span style="font-weight:800;min-width:18px">'+(i+1)+'.</span><span style="font-weight:600">'+r.n+'</span><span style="margin-left:auto;font-family:var(--disp);font-weight:600;font-size:15px">'+r.w+'–'+r.l+'</span></div>';}).join("")+'</div>';
 }
 
@@ -1818,17 +2138,20 @@ function fetchTab(tab){
     because those columns hold numbers, and every score would be lost. */
  const direct="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&headers=1&sheet="+encodeURIComponent(tab);
  const srcs=["/gs/"+encodeURIComponent(tab),direct];
- function grab(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){if(!t||/^\s*<(!doctype|html)/i.test(t))throw 0;return t;});}
+ function grab(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;
+  /* sw.js marks a copy it had to take from the phone with the time that copy was read */
+  var at=r.headers&&r.headers.get&&r.headers.get("X-SNF-Saved");if(at)SYNCSTATE.savedAt=Date.parse(at)||1;
+  return r.text();}).then(function(t){if(!t||/^\s*<(!doctype|html)/i.test(t))throw 0;return t;});}
  function chain(i){return i>=srcs.length?Promise.reject():grab(srcs[i]).catch(function(){return chain(i+1);});}
  return chain(0);
 }
 function rerender(){
  try{document.body.classList.toggle("nogyms",!hasGymLinks());}catch(e){}
- [renderDivChips,syncSideTog,renderGames,renderOurs,renderFinals,renderSyncStatus,renderCheck].forEach(function(f){try{f();}catch(e){}});
+ [renderDivChips,syncSideTog,renderDayChips,renderGames,renderOurs,renderFinals,renderSyncStatus,renderCheck].forEach(function(f){try{f();}catch(e){}});
  try{if(alrOpen()&&JSON.stringify(teamsByDiv())!==PUSH.sig)renderAlertList();}catch(e){}
 }
 function applyData(gamesCsv,teamsCsv,snapshot){
- var t=SNFEngine.build(gamesCsv,teamsCsv);
+ var t=SNFEngine.build(rehearseCsv(gamesCsv),teamsCsv);
  if(!t.games.length)throw new Error("no games");
  rebuild(t);
  SYNCSTATE.snapshot=!!snapshot;SYNCSTATE.matched=t.games.length;SYNCSTATE.problems=t.problems.length;
@@ -1843,33 +2166,55 @@ function loadSnapshot(){
   applyData(x[0],x[1],true);return true;
  }).catch(function(){return false;});
 }
-function syncNow(){
+var TEAMSCSV={text:"",at:0};
+function syncNow(auto){
  if(SYNCSTATE.busy||!window.fetch)return;
- SYNCSTATE.busy=true;
+ SYNCSTATE.busy=true;SYNCSTATE.savedAt=null;
  document.querySelectorAll(".syncline").forEach(function(e){e.textContent=L("Checking the live SNF sheet…","Proveravamo zvaničnu SNF evidenciju rezultata…");e.className="syncline";});
- Promise.all([fetchTab("Games"),fetchTab("Teams")]).then(function(x){
+ /* the team list hardly changes: the once-a-minute refresh reads it every 10 minutes, everything else reads it fresh */
+ var keep=auto===true&&TEAMSCSV.text&&Date.now()-TEAMSCSV.at<600000;
+ Promise.all([fetchTab("Games"),keep?TEAMSCSV.text:fetchTab("Teams")]).then(function(x){
   SYNCSTATE.busy=false;
+  if(!keep&&!SYNCSTATE.savedAt){TEAMSCSV.text=x[1];TEAMSCSV.at=Date.now();}
   /* a missing header (renamed or deleted column) would blank every score:
      keep what is on screen and list it on ?check instead */
   var probe=SNFEngine.build(x[0],x[1]);
   SYNCSTATE.colProblem=probe.missingColumns&&probe.missingColumns.length?probe.missingColumns:null;
   if(SYNCSTATE.colProblem)throw new Error("missing columns");
-  SYNCSTATE.fail=false;SYNCSTATE.when=new Date();
+  SYNCSTATE.fail=false;SYNCSTATE.stale=SYNCSTATE.savedAt;SYNCSTATE.when=!SYNCSTATE.savedAt?new Date():SYNCSTATE.savedAt>1?new Date(SYNCSTATE.savedAt):null;
   applyData(x[0],x[1],false);
  }).catch(function(){
   SYNCSTATE.busy=false;SYNCSTATE.fail=true;
   [renderSyncStatus,renderGames,renderCheck].forEach(function(f){try{f();}catch(e){}});
  });
 }
+/* the once-a-minute refresh. Only while someone is looking: a phone in a pocket or a tab left
+   open costs nothing, and coming back to it reads the scores at once. */
+var lastAuto=0;
+function autoSync(){
+ if(document.hidden||Date.now()-lastAuto<SYNC_EVERY-2000)return;
+ lastAuto=Date.now();syncNow(true);
+}
+function clockText(d){return d.toLocaleTimeString([],isSr()?{hour:"2-digit",minute:"2-digit",hour12:false}:{hour:"numeric",minute:"2-digit"});}
+/* top-of-page notice, only when the scores on screen may be old */
+function renderNetWarn(){
+ var el=document.getElementById("netWarn");if(!el)return;
+ if(REHEARSE&&!PRACTICE){el.hidden=false;el.textContent=L("Rehearsal view, not live: ","Proba, nije uživo: ")+new Date(nowMs()).toLocaleString(isSr()?"sr-Latn":"en-US",{timeZone:"America/Chicago",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"});return;}
+ var off=typeof navigator!=="undefined"&&navigator.onLine===false,bad=off||SYNCSTATE.fail||SYNCSTATE.stale,at=SYNCSTATE.when;
+ var sameDay=at&&at.toDateString()===new Date().toDateString();
+ el.hidden=!bad;
+ el.textContent=!bad?"":L("No connection to the live scores. ","Nema veze sa rezultatima uživo. ")+(at?L("Showing scores saved at ","Prikazani su rezultati sačuvani u ")+(sameDay?"":at.toLocaleDateString(isSr()?"sr-Latn":"en-US",{month:"numeric",day:"numeric"})+", ")+clockText(at)+".":L("Showing the saved copy.","Prikazana je sačuvana verzija."));
+}
 function renderSyncStatus(){
+ renderNetWarn();
  let txt,cls;
  if(typeof navigator!=="undefined"&&navigator.onLine===false){
   txt=L("Offline — showing last saved scores","Van mreže — prikazani su poslednji sačuvani rezultati");cls="bad";
  }
- else if(SYNCSTATE.fail){txt=L("Live scores unavailable right now — showing last saved data","Rezultati uživo trenutno nisu dostupni — prikazani su poslednji sačuvani podaci");cls="bad";}
+ else if(SYNCSTATE.fail||SYNCSTATE.stale){txt=L("Live scores unavailable right now — showing last saved data","Rezultati uživo trenutno nisu dostupni — prikazani su poslednji sačuvani podaci");cls="bad";}
  else if(!SYNCSTATE.when){txt=L("Showing the saved schedule — connecting to the live sheet…","Prikazan je sačuvani raspored — povezivanje sa rezultatima uživo…");cls="";}
  else{
-  const tm=SYNCSTATE.when.toLocaleTimeString([],isSr()?{hour:"2-digit",minute:"2-digit",hour12:false}:{hour:"numeric",minute:"2-digit"});
+  const tm=clockText(SYNCSTATE.when);
   txt=L("Live from the official SNF sheet ✓ ","Uživo iz zvanične SNF evidencije ✓ ")+tm+" · "+L(SYNCSTATE.matched+" games matched","povezanih utakmica: "+SYNCSTATE.matched);cls="ok";
  }
  document.querySelectorAll(".syncline").forEach(function(e){e.textContent=txt;e.className="syncline "+cls;});
@@ -1904,7 +2249,8 @@ function gameCard(divId,g0){
  }
  else{
   const wa=g.sa!=null?g.sa>g.sb:g.win==="a", wb=g.sb!=null?g.sb>g.sa:g.win==="b";
-  mid='<div class="match">'+sideHtml(g.a,g.sa,wa)+' <span class="vs">'+L("vs","protiv")+'</span> '+sideHtml(g.b,g.sb,wb)+'</div>';
+  const side=function(n,s,w){return '<div class="agt'+(w?' w':'')+'"><span>'+milTimes(n)+'</span>'+(s!=null?'<b>'+s+'</b>':'')+'</div>';};
+  mid='<div style="margin-top:7px">'+side(g.a,g.sa,wa)+side(g.b,g.sb,wb)+'</div>';
  }
  let meta="";
  if(g.moved)meta+='<span class="tag moved">⚠ '+L("UPDATED","AŽURIRANO")+'</span>';
@@ -1913,25 +2259,39 @@ function gameCard(divId,g0){
  if(g.advBracket&&g.sa==null&&!g.win)meta+='<span class="info">↪ '+L("advanced","ide dalje")+'</span>';
  if(g.tag)meta+='<span class="tag '+(champ?"gold":"gray")+'">'+(champ?"🏆 ":"")+tagLabel(g.tag)+'</span>';
  if(g.info)meta+='<span class="info">'+g.info+'</span>';
- if(ours)meta+='<span class="star">⭐ '+FOLLOW+'</span>';
+ const gst=gameState(g);
+ if(gst==="now")meta+='<span class="res now">'+L("On now","U toku")+'</span>';
+ else if(gst==="late")meta+='<span class="info">'+L("Score not in yet","Rezultat još nije upisan")+'</span>';
+ if(ours)meta+='<span class="star">'+FOLLOW+'</span>';
  return '<div class="game'+(champ?" champ":"")+(ours?" ours":"")+'">'+
   '<div class="top"><span class="when"><span class="dtag '+g.d+'">'+tDay(g.d)+'</span>'+fmtTime(g.t)+'</span>'+chip(g.c)+'</div>'+
   mid+(meta?'<div class="meta">'+meta+'</div>':"")+'</div>';
 }
 
-let curDiv="", curDay="ALL", curView="bracket", curSide="champ";
+let curDiv="", curDay="ALL", curView="bracket", curSide="champ", allQ="";
 function renderDivChips(){
- document.getElementById("divChips").innerHTML=DIVS.map(function(d){
+ var el=document.getElementById("divChips");
+ el.innerHTML=(DIVS.length?'<button class="'+(curDiv==="all"?"on":"")+'" onclick="setDiv(\'all\')">'+L("All games","Sve utakmice")+'</button>':'')+DIVS.map(function(d){
   return '<button class="'+(d.id===curDiv?"on":"")+'" onclick="setDiv(\''+d.id+'\')">'+d.name+'</button>';
  }).join("");
+ try{var on=el.querySelector(".on");if(on&&el.scrollWidth>el.clientWidth){var a=on.getBoundingClientRect(),b=el.getBoundingClientRect(),sl=el.scrollLeft+a.left-b.left;el.scrollLeft=sl+a.width>b.width?sl-60:0;}}catch(e){}
 }
-function setDiv(id){curDiv=id;renderDivChips();syncSideTog();renderGames();}
+function setDiv(id){curDiv=id;renderDivChips();syncSideTog();renderDayChips();renderGames();}
+/* one chip for each day that has games */
+function renderDayChips(){
+ var el=document.getElementById("dayChips");if(!el)return;
+ var days=[];DIVS.forEach(function(d){d.games.forEach(function(g){if(g.d&&days.indexOf(g.d)<0)days.push(g.d);});});
+ days.sort(function(a,b){return (DAYO[a]==null?9:DAYO[a])-(DAYO[b]==null?9:DAYO[b]);});
+ if(curDay!=="ALL"&&days.indexOf(curDay)<0)curDay="ALL";
+ el.innerHTML=['ALL'].concat(days).map(function(d){
+  return '<button class="'+(d===curDay?"on":"")+'" data-d="'+d+'" onclick="setDay(\''+d+'\',this)">'+(d==="ALL"?t("br_all_days"):d==="FRI"?t("fri_full"):d==="SAT"?t("sat_full"):dayName(d))+'</button>';
+ }).join("");
+}
 function setSide(sd,btn){curSide=sd;document.querySelectorAll("#sideTog button").forEach(function(b){b.classList.toggle("on",b===btn);});renderGames();}
 function setDay(d,btn){curDay=d;document.querySelectorAll("#dayChips button").forEach(function(b){b.classList.toggle("on",b===btn);});renderGames();}
 function setView(v,btn){
  curView=v;
  document.querySelectorAll("#viewChips button").forEach(function(b){b.classList.toggle("on",b===btn);});
- document.getElementById("dayChips").style.display=(v==="bracket"?"none":"");
  syncSideTog();
  renderGames();
 }
@@ -1942,15 +2302,16 @@ function bbox(divId,g0){
  let rows;
  if(g.a&&g.b){
   const wa=g.sa!=null?g.sa>g.sb:g.win==="a", wb=g.sb!=null?g.sb>g.sa:g.win==="b";
-  rows='<div class="tr'+(wa?' w':'')+'"><span>'+milTimes(g.a)+'</span>'+(g.sa!=null?'<span class="sc">'+g.sa+'</span>':(wa?'<span class="sc">W</span>':(wb?'<span class="sc">L</span>':'')))+'</div>'+
-       '<div class="tr'+(wb?' w':'')+'"><span>'+milTimes(g.b)+'</span>'+(g.sb!=null?'<span class="sc">'+g.sb+'</span>':(wb?'<span class="sc">W</span>':(wa?'<span class="sc">L</span>':'')))+'</div>';
+  rows='<div class="tr'+(wa?' w':'')+'"><span>'+milTimes(g.a)+'</span>'+(g.sa!=null?'<span class="sc">'+g.sa+'</span>':(wa?'<span class="sc">'+L("W","pob.")+'</span>':(wb?'<span class="sc">'+L("L","por.")+'</span>':'')))+'</div>'+
+       '<div class="tr'+(wb?' w':'')+'"><span>'+milTimes(g.b)+'</span>'+(g.sb!=null?'<span class="sc">'+g.sb+'</span>':(wb?'<span class="sc">'+L("W","pob.")+'</span>':(wa?'<span class="sc">'+L("L","por.")+'</span>':'')))+'</div>';
  }else if(g.a){
   rows='<div class="tr'+(g.win==="a"?' w':'')+'"><span>'+milTimes(g.a)+'</span></div><div class="tr tbd">'+L("opponent TBD","protivnik se određuje")+'</div>';
  }else{
   rows='<div class="tr tbd">'+(stageLabel(g)||L("Winners from previous round","Pobednici prethodnog kola"))+' — '+L("TBD","naknadno")+'</div>';
  }
- return '<div class="bx'+(champ?' champ':'')+(ours?' ours':'')+'">'+rows+
-  '<div class="bf"><span><span class="dtag '+g.d+'">'+tDay(g.d)+'</span> '+fmtTime(g.t)+(g.moved?' · ⚠ '+L("UPDATED","AŽURIRANO"):'')+(g.advBracket&&g.sa==null?' · ↪ '+L("advanced","ide dalje"):'')+(g.tag&&g.a?' · '+tagLabel(g.tag):'')+'</span>'+chip(g.c)+'</div></div>';
+ const hot=g.win&&clubOf(g[g.win])===FOLLOW;
+ return '<div class="bx'+(champ?' champ':'')+(ours?' ours':'')+'" id="bx-'+g.id+'"'+(g.wto?' data-next="'+g.wto+'"':'')+(hot?' data-hot="1"':'')+'>'+rows+
+  '<div class="bf"><span><span class="dtag '+g.d+'">'+tDay(g.d)+'</span> '+fmtTime(g.t)+(g.moved?' · ⚠ '+L("UPDATED","AŽURIRANO"):'')+(g.advBracket&&g.sa==null?' · ↪ '+L("advanced","ide dalje"):'')+(gameState(g)==="now"?' · <b style="color:var(--red-t)">'+L("On now","U toku")+'</b>':'')+'</span>'+chip(g.c)+'</div></div>';
 }
 function renderBracket(d){
  const side=(curSide==="consol")?"consol":"champ";
@@ -1963,8 +2324,23 @@ function renderBracket(d){
    cols.push({h:(lead?lead+" · ":"")+dayName(dd),items:list.filter(function(g){return g.d===dd;})});
   });
  };
- if(d.pool){
-  if(side==="consol"){document.getElementById("games").innerHTML=html+'<div class="card note">'+L("This is a round-robin division — there’s no consolation bracket. The standings and the championship game live under <b>🏆 Championship</b>.","Ova kategorija igra po sistemu svako sa svakim — nema utešne grane. Tabela i utakmica za titulu nalaze se pod <b>🏆 Za titulu</b>.")+'</div>';return;}
+ /* one column per round, counted back from the final (null if a game doesn't lead there) */
+ const byRound=function(list,finalName){
+  const by={},depth={};list.forEach(function(g){by[g.id]=g;});
+  const dep=function(g,n){if(depth[g.id]!=null)return depth[g.id];if(n>12)return null;
+   if(!g.wto)return depth[g.id]=(g.stage==="championship"||g.stage==="consolation-final")?0:null;
+   const x=by[g.wto]?dep(by[g.wto],n+1):null;return depth[g.id]=x==null?null:x+1;};
+  if(!list.length||list.some(function(g){return dep(g,0)==null;}))return null;
+  const max=Math.max.apply(null,list.map(function(g){return depth[g.id];})),out=[];
+  const names=[finalName,L("Semifinals","Polufinale"),L("Quarterfinals","Četvrtfinale"),L("Round of 16","Osmina finala"),L("Round of 32","Šesnaestina finala")];
+  for(let i=max;i>=0;i--)out.push({h:names[i]||L("Opening round","Prvo kolo"),items:list.filter(function(g){return depth[g.id]===i;})});
+  return out;
+ };
+ const tree=d.pool?null:side==="champ"?byRound(pick(function(g){return ["opening","pool","winners","championship"].indexOf(g.stage)>=0;}),L("Championship","Finale"))
+  :byRound(pick(function(g){return g.stage==="consolation"||g.stage==="consolation-final";}),L("Consolation final","Utešno finale"));
+ if(tree)cols=tree;
+ else if(d.pool){
+  if(side==="consol"){document.getElementById("games").innerHTML=html+'<div class="card note">'+L("This division plays in a pool, so there’s no consolation bracket. The standings and the championship game live under <b>Championship</b>.","Ova kategorija igra u grupi, pa nema utešne grane. Tabela i utakmica za titulu nalaze se pod <b>Za titulu</b>.")+'</div>';return;}
   html+=standings(d);
   byDay(pick(function(g){return g.stage==="pool";}),"");
   const fin=pick(function(g){return g.stage==="championship";});
@@ -1982,13 +2358,82 @@ function renderBracket(d){
   if(!cols.length){document.getElementById("games").innerHTML=html+'<div class="card note">'+L("No consolation bracket is listed for this division.","Za ovu kategoriju nije navedena utešna grana.")+'</div>';return;}
  }
  cols=cols.filter(function(c){return c.items.length;});
- html+='<div class="hintline">'+L("Swipe sideways to follow the rounds → open boxes fill in as results come in.","Prevucite bočno da pratite kola → prazna polja se popunjavaju kako stižu rezultati.")+gymHint()+'</div>';
- html+='<div class="bwrap"><div class="bboard">'+cols.map(function(c){
-  return '<div class="bcol"><h5>'+c.h+'</h5>'+c.items.slice().sort(cmp).map(function(g){return bbox(d.id,g);}).join("")+'</div>';
+ html+='<div class="hintline">'+L('<span class="swipehint">Swipe sideways to follow the rounds. </span>Open boxes fill in as results come in.','<span class="swipehint">Prevucite bočno da pratite kola. </span>Prazna polja se popunjavaju kako stižu rezultati.')+gymHint()+'</div>';
+ const pos=bracketOrder(cols);
+ html+='<div class="bwrap"><div class="bboard"><svg class="blines" aria-hidden="true"></svg>'+cols.map(function(c){
+  return '<div class="bcol"><h3 class="bh">'+c.h+'</h3><div class="bcells">'+c.items.slice().sort(function(a,b){return pos?pos[a.id]-pos[b.id]:cmp(a,b);}).map(function(g){return bbox(d.id,g);}).join("")+'</div></div>';
  }).join("")+'</div></div>';
  document.getElementById("games").innerHTML=html;
+ drawBracket();
 }
+/* Order each round so a game sits next to the game its winner goes to (null when nothing is linked) */
+function bracketOrder(cols){
+ var all=[],by={},kids={},pos={},n=0,linked=false;
+ cols.forEach(function(c){all=all.concat(c.items);});
+ all.forEach(function(g){by[g.id]=g;});
+ all.forEach(function(g){if(g.wto&&by[g.wto]){linked=true;(kids[g.wto]=kids[g.wto]||[]).push(g);}});
+ if(!linked)return null;
+ function visit(g){
+  if(pos[g.id]!=null)return;pos[g.id]=-1;
+  var k=(kids[g.id]||[]).slice().sort(function(a,b){return a.wslot<b.wslot?-1:a.wslot>b.wslot?1:0;});
+  k.forEach(visit);
+  pos[g.id]=k.length?k.reduce(function(t,x){return t+pos[x.id];},0)/k.length:n++;
+ }
+ all.filter(function(g){return !(g.wto&&by[g.wto]);}).sort(function(a,b){return cmp(b,a);}).forEach(visit);
+ all.forEach(visit);
+ return pos;
+}
+/* The lines between rounds, drawn from where the boxes really are. Red follows the picked team's wins. */
+function drawBracket(){
+ var b=document.querySelector("#games .bboard"),sv=b&&b.querySelector(".blines");if(!sv||!b.offsetWidth)return;
+ var bw=b.parentNode,sh=document.querySelector("#games .swipehint");if(sh)sh.hidden=bw.scrollWidth<=bw.clientWidth+1;   /* the whole bracket fits, as on a computer */
+ var o=b.getBoundingClientRect(),h="",hot="";
+ b.querySelectorAll(".bx[data-next]").forEach(function(x){
+  var y=document.getElementById("bx-"+x.getAttribute("data-next"));if(!y||!b.contains(y))return;
+  var p=x.getBoundingClientRect(),q=y.getBoundingClientRect(),x1=p.right-o.left,x2=q.left-o.left,y1=(p.top+p.bottom)/2-o.top,y2=(q.top+q.bottom)/2-o.top;
+  if(x2<=x1)return;
+  var m=x2-15,d="M"+x1.toFixed(1)+" "+y1.toFixed(1)+"H"+m.toFixed(1)+"V"+y2.toFixed(1)+"H"+x2.toFixed(1);
+  if(x.getAttribute("data-hot"))hot+='<path class="hot" d="'+d+'"/>';else h+='<path d="'+d+'"/>';
+ });
+ sv.setAttribute("width",b.offsetWidth);sv.setAttribute("height",b.offsetHeight);sv.innerHTML=h+hot;
+}
+window.addEventListener("resize",function(){try{drawBracket();}catch(e){}});
+try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){drawBracket();});}catch(e){}
+/* ----- every division at once, by start time ----- */
+function agRow(g){
+ var st=gameState(g),wa=g.win==="a",wb=g.win==="b";
+ function tm(n,s,w){return n?'<div class="agt'+(w?' w':'')+'"><span>'+milTimes(n)+'</span>'+(s!=null?'<b>'+s+'</b>':(w?'<b>'+L("W","pob.")+'</b>':''))+'</div>':'';}
+ var names=g.a||g.b?tm(g.a,g.sa,wa)+tm(g.b,g.sb,wb)+(g.a&&g.b?'':'<div class="agt tbd">'+L("opponent TBD","protivnik se određuje")+'</div>'):'<div class="agt tbd">'+(stageLabel(g)?stageLabel(g)+', ':'')+L("teams TBD","ekipe još nisu poznate")+'</div>';
+ return '<div class="ag'+(isOurs(g)?' ours':'')+'"><span class="agd">'+divShort(g.div)+(g.tag&&(g.a||g.b)?'<br><span class="fintag">'+tagLabel(g.tag)+'</span>':'')+'</span><div>'+names+'</div><div class="agr">'+(st==="now"?'<span class="res now">'+L("On now","U toku")+'</span>':'')+chip(g.c)+'</div></div>';
+}
+function renderAllGames(){
+ var q=allQ.trim().toLowerCase(),list=[],h="",day=null,today=cdState(nowMs()).phase==="live"?todayCode():null;
+ DIVS.forEach(function(d){d.games.forEach(function(g){
+  if(curDay!=="ALL"&&g.d!==curDay)return;
+  if(q&&[g.a,g.b,g.a&&clubOf(g.a),g.b&&clubOf(g.b),g.c,g.div,divShort(g.div)].join(" ").toLowerCase().indexOf(q)<0)return;
+  list.push(g);
+ });});
+ list.sort(cmp);
+ var slots=[];list.forEach(function(g){var k=g.d+g.t,l=slots[slots.length-1];if(!l||l.k!==k)slots.push(l={k:k,d:g.d,t:g.t,g:[]});l.g.push(g);});
+ function slotHtml(x){return '<div class="slot"><h4>'+(x.t?fmtTime(x.t):L("Time to be set","Vreme se određuje"))+'</h4><span>'+x.g.length+' '+plural(x.g.length,"game","games","utakmica","utakmice","utakmica")+'</span></div><div class="slotbox">'+x.g.map(agRow).join("")+'</div>';}
+ var days=[];slots.forEach(function(x){if(days.indexOf(x.d)<0)days.push(x.d);});
+ days.forEach(function(d){
+  var sl=slots.filter(function(x){return x.d===d;});
+  if(days.length>1)h+='<h3 class="dayhd">'+dayName(d)+'</h3>';
+  /* on the day itself, finished start times fold away so the page opens on what's on now */
+  var past=(d===today&&!q)?sl.filter(function(x){return x.g.every(function(g){return gameState(g)==="done";});}):[];
+  if(past.length&&past.length<sl.length){
+   var n=past.reduce(function(a,x){return a+x.g.length;},0);
+   h+='<details class="older"><summary>'+L("Finished today","Završeno danas")+' ('+n+')</summary>'+past.map(slotHtml).join("")+'</details>';
+   sl=sl.filter(function(x){return past.indexOf(x)<0;});
+  }
+  h+=sl.map(slotHtml).join("");
+ });
+ document.getElementById("games").innerHTML=h||'<div class="card note">'+(q?L("No games match that search.","Nijedna utakmica ne odgovara pretrazi."):L("No games on this day.","Tog dana nema utakmica."))+'</div>';
+}
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="allQ"){allQ=e.target.value;renderAllGames();}});
 function renderGames(){
+ if(curDiv==="all"&&DIVS.length){renderAllGames();return;}
  const d=DIVS.find(function(x){return x.id===curDiv;});
  if(!d){document.getElementById("games").innerHTML=noData();return;}
  if(curView==="bracket"){renderBracket(d);return;}
@@ -2009,15 +2454,40 @@ function renderLocs(){
  document.getElementById("locList").innerHTML=LOC_ORDER.map(function(k){
   const Lc=LOCS[k];
   return '<div class="card loc"><div class="top"><span class="lcode">'+Lc.code+'</span>'+
-   '<div><b>'+Lc.name+'</b><div class="addr">'+Lc.addr+'</div><span class="door">🚪 '+Lc.door+'</span></div></div>'+
+   '<div><b>'+locName(Lc)+'</b><div class="addr">'+Lc.addr+'</div>'+(locDoor(Lc)?'<span class="door">'+L("Entrance: ","Ulaz: ")+locDoor(Lc)+'</span>':'')+'</div></div>'+
    (Lc.note?'<div class="lnote">⚠️ '+prose(Lc.note)+'</div>':"")+
-   '<div class="btnrow"><button class="navbtn" onclick="nav(\''+k+'\')">🧭 '+L("Navigate","Navigacija")+'</button>'+
+   '<div class="btnrow"><button class="navbtn" onclick="nav(\''+k+'\')">'+L("Navigate","Navigacija")+'</button>'+
    (Lc.alt?'<button class="altbtn" onclick="nav(\''+Lc.alt+'\')">'+L("GPS backup → ","GPS rezerva → ")+Lc.alt+'</button>':"")+'</div></div>';
  }).join("");
  const sel=document.getElementById("qsel");
- sel.innerHTML=LOC_ORDER.map(function(k){return '<option value="'+k+'">'+LOCS[k].code+' — '+LOCS[k].name+'</option>';}).join("");
+ sel.innerHTML=LOC_ORDER.map(function(k){return '<option value="'+k+'">'+LOCS[k].code+' — '+locName(LOCS[k])+'</option>';}).join("");
 }
-function qHint(){const Lc=LOCS[document.getElementById("qsel").value];if(!Lc)return;document.getElementById("qhint").textContent=L("Enter at: ","Ulaz na: ")+Lc.door+" • "+Lc.addr;}
+function qHint(){const Lc=LOCS[document.getElementById("qsel").value];if(!Lc)return;document.getElementById("qhint").textContent=(locDoor(Lc)?L("Enter at: ","Ulaz: ")+locDoor(Lc)+" • ":"")+Lc.addr;}
+/* The sheet's Places tab (Code | Name | Address | Entrance | Name (Serbian) | Entrance (Serbian)) adds the
+   2027 gyms without a new version of the site. The same tab tells the alerts where each game is. A row with
+   no real address (blank, "TBD") is left out. Read straight from Google once per visit, so it costs the site nothing. */
+var PLACES_READ=0;
+function applyPlaces(text){
+ var rows=SNFEngine.csvRows(text||"");if(!rows.length)return 0;
+ var head=rows[0].map(function(h){return String(h||"").toLowerCase().replace(/[^a-z]/g,"");});
+ var ix=function(n){return head.indexOf(n);};
+ if(ix("code")<0||ix("name")<0||ix("address")<0)return 0;   /* not the Places tab (Google answers with the first tab) */
+ var hold=/^(tbd|tba|tbc|n\/?a|-+|\?+|x+|naknadno|kasnije)$/i,v=function(r,n){var x=ix(n)<0?"":String(r[ix(n)]||"").trim();return hold.test(x)?"":x;};
+ var order=[],n=0;
+ rows.slice(1).forEach(function(r){
+  var code=(v(r,"code").toUpperCase().split(/\s+/)[0]||"").replace(/[^A-Z0-9_-]/g,""),name=v(r,"name"),addr=v(r,"address");
+  if(!code||!name||!addr)return;
+  LOCS[code]={code:code,name:name,addr:addr,door:v(r,"entrance"),nameSr:v(r,"nameserbian"),doorSr:v(r,"entranceserbian"),maps:name+", "+addr};
+  order.push(code);n++;
+ });
+ if(n){LOC_ORDER=order.concat(LOC_ORDER.filter(function(k){return order.indexOf(k)<0;}));try{renderLocs();qHint();rerender();}catch(e){}}
+ return n;
+}
+function readPlaces(){
+ if(PLACES_READ||!window.fetch)return;PLACES_READ=1;
+ fetch("https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&headers=1&sheet=Places",{cache:"no-store"})
+  .then(function(r){if(!r.ok)throw 0;return r.text();}).then(applyPlaces).catch(function(){});
+}
 function qGo(){nav(document.getElementById("qsel").value);}
 
 /* ===== Home: follow a team ===== */
@@ -2040,50 +2510,122 @@ function populateTeamPick(){
  var clubs={};
  DIVS.forEach(function(dv){dv.games.forEach(function(g){[g.a,g.b].forEach(function(t){if(t){var c=clubOf(t);if(c)clubs[c]=1;}});});});
  var list=Object.keys(clubs).sort(function(a,b){return a.localeCompare(b);});
- if(!list.length){pick.innerHTML='<option value="'+FOLLOW+'">'+FOLLOW+'</option>';return;}
+ if(!list.length){pick.innerHTML='<option value="'+esc(FOLLOW)+'">'+esc(FOLLOW)+'</option>';return;}
  if(list.indexOf(FOLLOW)<0)FOLLOW=list.indexOf("HRSOC Chicago")>=0?"HRSOC Chicago":list[0];
  var html=list.map(function(c){return '<option value="'+c+'"'+(c===FOLLOW?" selected":"")+'>'+c+'</option>';}).join("");
  if(pick.innerHTML!==html)pick.innerHTML=html;
  pick.value=FOLLOW;
 }
+/* division filter on Home: one child's games out of a big club. Kept until the team changes. */
+var TDIV=(function(){try{return localStorage.getItem("snfFollowDiv")||"";}catch(e){return "";}})();
+function setTDiv(id){TDIV=id;try{if(id)localStorage.setItem("snfFollowDiv",id);else localStorage.removeItem("snfFollowDiv");}catch(e){}renderTeamView(FOLLOW);}
 function onTeamPick(){
  var pick=document.getElementById("teamPick");
  var club=pick?pick.value:FOLLOW;
- FOLLOW=club;setFollow(club);
- renderTeamView(club);
+ FOLLOW=club;setFollow(club);setTDiv("");
  try{renderGames();}catch(e){}
 }
+function clubGames(club){
+ var rows=[];
+ DIVS.forEach(function(dv){
+  var mine=dv.games.filter(function(g){return (g.a&&clubOf(g.a)===club)||(g.b&&clubOf(g.b)===club);}),names={};
+  mine.forEach(function(g){[g.a,g.b].forEach(function(t){if(t&&clubOf(t)===club)names[t]=1;});});
+  var many=Object.keys(names).length>1;   /* two or more teams of this club in the division: say which one */
+  mine.forEach(function(g){
+   var aMine=g.a&&clubOf(g.a)===club,opp=aMine?g.b:g.a;
+   rows.push({g:g,d:g.d,t:g.t,c:g.c,id:dv.id,dv:divShort(dv.div),me:many?(aMine?g.a:g.b):"",
+    opp:opp?milTimes(shortName(opp)):"",ms:aMine?g.sa:g.sb,os:aMine?g.sb:g.sa,
+    win:g.win?((g.win==="a")===!!aMine):null,tag:g.tag,st:gameState(g)});
+  });
+ });
+ return rows.sort(cmp);
+}
+function vsText(r){return r.opp?L("vs","protiv")+" "+r.opp:L("Opponent TBD","Protivnik se određuje");}
+function subText(r){return '<span>'+r.dv+(r.me?' · '+esc(r.me):'')+'</span>'+(r.tag?'<span class="fintag">'+tagLabel(r.tag)+'</span>':'')+chip(r.c);}
+function resHtml(r){
+ if(r.win==null)return r.st==="now"?'<span class="res now">'+L("On now","U toku")+'</span>':r.st==="late"?'<span class="nosc">'+L("Score not in yet","Rezultat još nije upisan")+'</span>':r.st==="done"?'<span class="nosc">'+L("Played","Odigrano")+'</span>':'';
+ var w=r.win?L("W","Pobeda"):L("L","Poraz");
+ return '<span class="res '+(r.win?"w":"l")+'">'+w+(r.ms!=null&&r.os!=null?" "+r.ms+"–"+r.os:"")+'</span>';
+}
+function gameRow(r){return '<div class="tg"><span class="tgt">'+fmtTime(r.t)+'</span><div class="tgm">'+vsText(r)+'<div class="tgs">'+subText(r)+'</div></div>'+resHtml(r)+'</div>';}
+function byDays(rows){
+ var h="",d=null;
+ rows.forEach(function(r){if(r.d!==d){d=r.d;h+='<h4 class="dayh">'+dayName(d)+'</h4>';}h+=gameRow(r);});
+ return h;
+}
+/* the scoreboard block: what's on now, else the next start time, else how the weekend ended */
+function nextHtml(rows){
+ var now=rows.filter(function(r){return r.st==="now";}),next=rows.filter(function(r){return r.st==="next"&&startMs(r.d,r.t)!=null;}),h="";
+ function block(list,kick,right){
+  return '<div class="nx'+(right===null?' live':'')+'"><div class="nxk">'+(right===null?'<span class="livedot" aria-hidden="true"></span>':'')+'<span>'+kick+'</span>'+(right?'<b>'+right+'</b>':'')+'</div>'+
+   list.slice(0,4).map(function(r){return '<div class="nxg"><div class="nxt">'+fmtTime(r.t)+'<small>'+dayName(r.d)+'</small></div><div class="nxm">'+vsText(r)+'<small>'+subText(r)+'</small></div></div>';}).join("")+
+   (list.length>4?'<div class="nxk" style="margin:4px 0 0">+'+(list.length-4)+' '+L("more at the same time","još u isto vreme")+'</div>':'')+'</div>';
+ }
+ if(now.length)h+=block(now,L("On now","U toku"),null);
+ if(next.length){
+  var s0=startMs(next[0].d,next[0].t),same=next.filter(function(r){return startMs(r.d,r.t)===s0;});
+  var first=!rows.some(function(r){return r.st!=="next";});
+  h+=block(same,first?(same.length>1?L("First games","Prve utakmice"):L("First game","Prva utakmica")):(same.length>1?L("Next games","Sledeće utakmice"):L("Next game","Sledeća utakmica")),untilText(s0));
+ }
+ if(h||!rows.length||rows.some(function(r){return r.st!=="done";}))return h;
+ var won=[],fin=[],con=[];
+ rows.forEach(function(r){
+  if(r.g.stage==="championship")(r.win?won:fin).push(r.dv);
+  else if(r.g.stage==="consolation-final"&&r.win)con.push(r.dv);});
+ function line(em,lab,a){return a.length?'<li>'+em+' <b>'+lab+':</b> '+a.join(", ")+'</li>':'';}
+ if(!won.length&&!fin.length&&!con.length)return "";
+ return '<div class="nx"><div class="nxk"><span>'+(PRACTICE&&!REHEARSE?L("How 2026 ended","Kako se završila 2026."):L("The weekend","Učinak na turniru"))+'</span></div><ul class="nxwins">'+
+  (line("🥇",L("Champions","Prvaci"),won)+line("🥈",L("Runners-up","Drugoplasirani"),fin)+line("🥉",L("Consolation winners","Pobednici utešnog turnira"),con))+'</ul></div>';
+}
 function renderTeamView(club){
- var el=document.getElementById("teamView");if(!el)return;
- if(!DIVS.length){el.innerHTML=noData();return;}
- var rows=[],divs={};
- DIVS.forEach(function(dv){dv.games.forEach(function(g){
-  if(!g.a&&!g.b)return;
-  var aMine=g.a&&clubOf(g.a)===club,bMine=g.b&&clubOf(g.b)===club;
-  if(!aMine&&!bMine)return;
-  var opp=aMine?g.b:g.a,oppD=opp?milTimes(shortName(opp)):L("opponent TBD","protivnik se određuje");
-  divs[dv.id]=1;
-  rows.push({d:g.d,t:g.t,c:g.c,opp:oppD,dv:divShort(dv.div),
-   ms:aMine?g.sa:g.sb,os:aMine?g.sb:g.sa,win:g.win?((g.win==="a")===!!aMine):null,tag:g.tag});
- });});
- rows.sort(cmp);
- var w=0,l=0;
+ var el=document.getElementById("teamView"),hd=document.getElementById("teamHead"),ph=document.getElementById("pickHint");if(!el||!hd)return;
+ if(!DIVS.length){hd.innerHTML="";el.innerHTML=noData();return;}
+ if(ph){ph.hidden=hasFollow()||club!=="HRSOC Chicago";ph.textContent=L("Showing the host team. Pick yours and the app remembers it.","Prikazana je ekipa domaćina. Izaberite svoju i aplikacija će je zapamtiti.");}
+ var every=clubGames(club),divs=[];
+ every.forEach(function(r){if(!divs.some(function(x){return x[0]===r.id;}))divs.push([r.id,r.dv]);});
+ var order={};DIVS.forEach(function(d,i){order[d.id]=i;});divs.sort(function(a,b){return order[a[0]]-order[b[0]];});
+ if(TDIV&&!divs.some(function(x){return x[0]===TDIV;}))TDIV="";
+ var rows=TDIV?every.filter(function(r){return r.id===TDIV;}):every,w=0,l=0;
  rows.forEach(function(r){if(r.win===true)w++;else if(r.win===false)l++;});
- var nd=Object.keys(divs).length, isMine=(club===FOLLOW), accent=isMine?"var(--red-t)":"var(--gold)";
- var head='<div class="card" style="border-left:5px solid '+accent+'"><h3>'+(isMine?"⭐ ":"")+club+'</h3>'+
-  '<div class="coach">'+rows.length+' '+plural(rows.length,"game","games","utakmica","utakmice","utakmica")+' · '+w+'–'+l+' '+L("record","skor")+' · '+nd+' '+plural(nd,"division","divisions","kategorija","kategorije","kategorija")+'</div>'+
-  (gymHint()?'<div class="hintline" style="margin:6px 0 0">'+gymHint().trim()+'</div>':'')+'</div>';
- var body=rows.length?rows.map(function(r){
-  var res="";
-  if(r.ms!=null&&r.os!=null)res=' <span class="scr'+(r.win?' win':'')+'">'+(r.win?"W":"L")+' '+r.ms+'–'+r.os+'</span>';
-  else if(r.win===true)res=' <span class="scr win">W</span>';
-  else if(r.win===false)res=' <span class="scr">L</span>';
-  return '<div class="trow"><span class="when"><span class="dtag '+r.d+'">'+tDay(r.d)+'</span>'+fmtTime(r.t)+'</span>'+
-   '<span style="font-weight:800;color:'+accent+';font-size:12px;min-width:56px">'+r.dv+'</span>'+
-   '<span style="font-size:13px">'+(r.tag?'<b>'+tagLabel(r.tag)+'!</b> ':'')+L("vs","protiv")+' '+r.opp+res+'</span>'+
-   '<span style="margin-left:auto">'+chip(r.c)+'</span></div>';
- }).join(""):'<div class="hintline" style="padding:6px 2px">'+L("No games found for this team yet.","Za ovu ekipu još nema utakmica.")+'</div>';
- el.innerHTML=head+'<div class="card team">'+body+'</div>';
+ var nd=TDIV?1:divs.length,on=clubAlertsOn();
+ var sig='<div class="card thead"><h3 class="sr-only">'+esc(club)+'</h3><div class="thtop"><div class="coach"><b>'+w+'–'+l+' '+L("record","skor")+'</b>'+rows.length+' '+plural(rows.length,"game","games","utakmica","utakmice","utakmica")+(TDIV?'':' · '+nd+' '+plural(nd,"division","divisions","kategorija","kategorije","kategorija"))+'</div>'+
+  '<button type="button" class="icobtn'+(on?' on':'')+'" onclick="alertsForTeam()">'+ic("bell")+'<span class="lbl">'+(on?L("Alerts on","Uključeno"):L("Get alerts","Obaveštenja"))+'</span></button>'+
+  '<button type="button" class="icobtn" onclick="shareTeam()" aria-label="'+esc(L("Share this team's schedule","Podelite raspored ove ekipe"))+'">'+ic("share")+'</button></div>'+
+  (divs.length>1?'<div class="chips" id="tdivChips" role="group" aria-label="'+esc(L("Division","Kategorija"))+'"><button class="'+(TDIV?"":"on")+'" onclick="setTDiv(\'\')">'+L("All","Sve")+'</button>'+divs.map(function(x){return '<button class="'+(x[0]===TDIV?"on":"")+'" onclick="setTDiv(\''+x[0]+'\')">'+x[1]+'</button>';}).join("")+'</div>':'')+
+  nextHtml(rows)+
+  (gymHint()?'<div class="hintline" style="margin:8px 0 0">'+gymHint().trim()+'</div>':'')+'</div>';
+ var old=document.getElementById("tdivChips"),x0=old?old.scrollLeft:0;
+ hd.innerHTML=sig;
+ var nw=document.getElementById("tdivChips");if(nw&&x0)nw.scrollLeft=x0;
+ var done=rows.filter(function(r){return r.st==="done";}),todo=rows.filter(function(r){return r.st!=="done";}),body;
+ if(!rows.length)body='<p class="hintline" style="padding:12px 0 4px;margin:0">'+L("No games found for this team yet.","Za ovu ekipu još nema utakmica.")+'</p>';
+ else if(done.length&&todo.length)body=byDays(todo)+'<details'+(TDIV||done.length<4?' open':'')+'><summary>'+L("Results","Rezultati")+' ('+done.length+')</summary>'+byDays(done)+'</details>';
+ else body=byDays(rows);
+ el.innerHTML='<div class="card tlist">'+body+'</div>';
+}
+/* keep "in 25 min" and "on now" moving while the tournament is on */
+setInterval(function(){try{
+ if(document.hidden||cdState(nowMs()+86400000).phase==="before"||cdState(nowMs()).phase==="done")return;
+ renderTeamView(FOLLOW);
+ if(curDiv==="all"&&document.getElementById("tab-sched").classList.contains("on")&&!document.querySelector("#games details[open]"))renderAllGames();
+}catch(e){}},30000);
+function ic(n){return '<svg class="ni" aria-hidden="true"><use href="#i-'+n+'"/></svg>';}
+/* the picked club's teams (or just the picked division's) as alert keys */
+function clubKeys(){
+ var out=[];teamsByDiv().forEach(function(g){if(TDIV&&slug(g.div)!==TDIV)return;g.teams.forEach(function(t){if(clubOf(t)===FOLLOW)out.push(g.div+"|"+t);});});return out;
+}
+function clubAlertsOn(){var k=clubKeys();return k.length>0&&alertsOn()&&k.every(isFollowed);}
+/* one tap from the team card: tick its teams, then open the alerts sheet to turn alerts on or change them */
+function alertsForTeam(){
+ var add=clubKeys().filter(function(k){return !isFollowed(k);});
+ add.forEach(function(k){setFollowed(k,true);});
+ if(add.length)queueAlertSave();
+ openAlerts();renderAppCard();
+}
+function shareTeam(){
+ var u=SHARE_URL+"?team="+encodeURIComponent(FOLLOW),title=FOLLOW+" · "+t("share_title"),text=L(FOLLOW+" at SNF Chicago 2027: games, results and gyms",FOLLOW+" na SNF turniru u Čikagu 2027: utakmice, rezultati i sale");
+ if(navigator.share){navigator.share({title:title,text:text,url:u}).catch(function(e){if(e&&e.name!=="AbortError")copyLink(u);});return;}
+ copyLink(u);
 }
 
 /* ================= CHAMPIONS LIST ================= */
@@ -2163,11 +2705,15 @@ function medalCount(){
 function hasConsol(d){return !!d&&d.games.some(function(g){return g.stage==="consolation"||g.stage==="consolation-final";});}
 function syncSideTog(){
  var d=DIVS.find(function(x){return x.id===curDiv;});
- var show=(curView==="bracket"&&hasConsol(d));
+ var all=curDiv==="all",vr=document.getElementById("viewChips"),fr=document.getElementById("findRow"),dc=document.getElementById("dayChips");
+ if(vr)vr.style.display=all?"none":"";
+ if(fr)fr.hidden=!all;
+ if(dc)dc.style.display=(all||curView!=="bracket")?"":"none";
+ var show=(!all&&curView==="bracket"&&hasConsol(d));
  var st=document.getElementById("sideTog");if(st)st.style.display=show?"":"none";
  if(!show){curSide="champ";document.querySelectorAll("#sideTog button").forEach(function(b,i){b.classList.toggle("on",i===0);});}
 }
-function navBtn(court){var k=LOCS[court]?court:baseLoc(court);return k?'<button class="chip" onclick="nav(\''+k+'\')">📍 '+L("Navigate","Navigacija")+'</button>':'';}
+function navBtn(court){var k=LOCS[court]?court:baseLoc(court);return k?'<button class="chip" onclick="nav(\''+k+'\')">'+ic("pin")+' '+L("Navigate","Navigacija")+'</button>':'';}
 function renderFinals(){
  var fl=document.getElementById("finalsList");if(!fl)return;
  /* championship games grouped by court, each court in time order */
@@ -2183,19 +2729,20 @@ function renderFinals(){
     const fin=r.finalist?withCity(shortName(r.finalist)):null;
     const hasS=(r.cs!=null&&r.fs!=null);
     const sc=hasS?'<span class="fscore">'+r.cs+'–'+r.fs+'</span>':'';
-    const wW=(champ&&fin&&!hasS)?'<span class="wlb w">W</span>':'';
-    const wL=(champ&&fin&&!hasS)?'<span class="wlb l">L</span>':'';
+    const ns=(champ&&fin&&!hasS)?'<span class="nosc">'+L("score not posted","rezultat nije objavljen")+'</span>':'';
     let champHtml;
-    if(champ&&fin)champHtml='<span class="fchamp"><span class="fcwin">🏆 '+champ+wW+'</span><span class="fcfin">'+L("def.","pobeda nad")+' '+fin+wL+'</span>'+sc+'</span>';
+    if(champ&&fin)champHtml='<span class="fchamp"><span class="fcwin">🏆 '+champ+'</span>'+sc+'<span class="fcfin">'+L("def.","pobeda nad")+' '+fin+'</span>'+ns+'</span>';
     else if(champ)champHtml='<span class="fchamp"><span class="fcwin">🏆 '+champ+'</span><span class="fcfin">'+L("champion","prvak")+'</span></span>';
+    else if(f.g.a&&f.g.b)champHtml='<span class="fchamp">'+withCity(shortName(f.g.a))+' '+L("vs","protiv")+' '+withCity(shortName(f.g.b))+(gameState(f.g)==="now"?' <span class="res now">'+L("On now","U toku")+'</span>':'')+'</span>';
+    else if(f.g.a||f.g.b)champHtml='<span class="fchamp">'+withCity(shortName(f.g.a||f.g.b))+' <span class="fctbd">'+L("waits for an opponent","čeka protivnika")+'</span></span>';
     else champHtml='<span class="fchamp fctbd">'+L("to be decided","još nije odlučeno")+'</span>';
-    return '<div class="frow"><b class="t">'+(fins.some(function(x){return x.g.d!==f.g.d;})?tDay(f.g.d)+' ':'')+fmtTime(f.g.t)+'</b><span class="flabel">'+(isSr()?L("Championship","Finale")+": "+f.d.div:f.d.div+" Championship")+'</span>'+champHtml+'</div>';
+    return '<div class="frow"><b class="t">'+tDay(f.g.d)+' '+fmtTime(f.g.t)+'</b><span class="flabel">'+f.d.div+'</span>'+champHtml+'</div>';
    }).join("")+'</div></div>';
  }).join(""):'<div class="card note">'+L("The championship games appear here once the schedule is set.","Utakmice za titulu pojaviće se ovde kada raspored bude objavljen.")+'</div>';
  var ce=document.getElementById("consoChamps");
  if(ce){
   var cc=consoCats();
-  ce.innerHTML=!cc.length?'':'<div class="conso-head">🩹 '+L("Consolation Champions","Pobednici utešnog turnira")+'</div>'+
+  ce.innerHTML=!cc.length?'':'<div class="conso-head">'+L("Consolation Champions","Pobednici utešnog turnira")+'</div>'+
    '<div class="conso-sub">'+L("Each of these divisions runs a consolation side to its own final.","Svaka od ovih kategorija ima i utešni turnir sa sopstvenim finalom.")+'</div>'+
    cc.map(function(c){
     var r=consoFinalOf(c[0])||{};
@@ -2203,10 +2750,9 @@ function renderFinals(){
     var fin=r.finalist?withCity(shortName(r.finalist)):null;
     var hasS=(r.cs!=null&&r.fs!=null);
     var sc=hasS?' <span class="fscore">'+r.cs+'–'+r.fs+'</span>':'';
-    var bW=(win&&fin&&!hasS)?'<span class="wlb w">W</span>':'';
-    var bL=(win&&fin&&!hasS)?'<span class="wlb l">L</span>':'';
+    var ns=(win&&fin&&!hasS)?' · '+L("score not posted","rezultat nije objavljen"):'';
     var body;
-    if(win&&fin)      body='<div class="conso-win">🏅 '+win+bW+sc+'</div><div class="conso-beat">'+L("def.","pobeda nad")+' '+fin+bL+'</div>';
+    if(win&&fin)      body='<div class="conso-win">🏅 '+win+sc+'</div><div class="conso-beat">'+L("def.","pobeda nad")+' '+fin+ns+'</div>';
     else if(win)      body='<div class="conso-win">🏅 '+win+'</div><div class="conso-beat">'+L("consolation champion","pobednik utešnog turnira")+'</div>';
     else if(r.pending&&r.pending.length===2) body='<div class="conso-win conso-pend">'+withCity(shortName(r.pending[0]))+' '+L("vs","protiv")+' '+withCity(shortName(r.pending[1]))+'</div><div class="conso-beat">'+L("consolation final","utešno finale")+'</div>';
     else if(r.pending&&r.pending.length===1) body='<div class="conso-win conso-pend">'+withCity(shortName(r.pending[0]))+'</div><div class="conso-beat">'+L("in the final · awaiting opponent","u finalu · čeka se protivnik")+'</div>';
@@ -2219,8 +2765,8 @@ function renderFinals(){
  if(me){
   var rows=medalCount();
   me.innerHTML=!rows.length?'':'<div class="conso-head" style="margin-top:18px">🏅 '+L("Medal Count","Tabela medalja")+'</div>'+
-   '<div class="conso-sub">'+L("Every final counted — 🥇 champion · 🥈 runner-up · 🥉 consolation winner. Medals for teams from the same club add together.","Uračunata su sva finala — 🥇 prvak · 🥈 drugoplasirani · 🥉 pobednik utešnog turnira. Medalje ekipa istog kluba se sabiraju.")+'</div>'+
-   '<table class="medal"><thead><tr><th class="ml">'+L("Team","Ekipa")+'</th><th>🥇</th><th>🥈</th><th>🥉</th><th>'+L("Tot","Uk.")+'</th></tr></thead><tbody>'+
+   '<div class="conso-sub">'+L("Every final counted: 🥇 champion · 🥈 runner-up · 🥉 consolation winner. Medals for teams from the same club add together.","Uračunata su sva finala: 🥇 prvak · 🥈 drugoplasirani · 🥉 pobednik utešnog turnira. Medalje ekipa istog kluba se sabiraju.")+'</div>'+
+   '<table class="medal"><thead><tr><th class="ml">'+L("Team","Ekipa")+'</th><th><span role="img" aria-label="'+L("Champion","Prvak")+'">🥇</span></th><th><span role="img" aria-label="'+L("Runner-up","Drugoplasirani")+'">🥈</span></th><th><span role="img" aria-label="'+L("Consolation winner","Pobednik utešnog turnira")+'">🥉</span></th><th>'+L("Tot","Uk.")+'</th></tr></thead><tbody>'+
    rows.map(function(r){return '<tr><td class="ml mteam">'+r.name+'</td><td>'+(r.g||'·')+'</td><td>'+(r.s||'·')+'</td><td>'+(r.b||'·')+'</td><td class="mtot">'+r.tot+'</td></tr>';}).join("")+
    '</tbody></table>';
  }
@@ -2239,7 +2785,20 @@ function renderRoutes(){
  }).join(""):"";
 }
 
-function showTab(id,btn){
+/* each tab has its own address (#brackets), so a refresh, a shared link and the phone's Back button all work */
+try{window.history.scrollRestoration="manual";}catch(e){}
+const TABHASH={ours:"",sched:"brackets",finals:"finals",gyms:"gyms",social:"picnic",shuttle:"shuttles",rules:"rules"};
+function curTab(){var x=document.querySelector("section.tab.on");return x?x.id.slice(4):"ours";}
+function tabFromHash(){var h=location.hash.replace("#","");if(!h)return "ours";for(var k in TABHASH)if(TABHASH[k]===h)return k;return null;}
+function tabAddress(id){
+ try{
+  if(tabFromHash()===id)return;
+  var u=location.pathname+location.search+(TABHASH[id]?"#"+TABHASH[id]:""),inTab=window.history.state&&window.history.state.snfTab;
+  if(id==="ours"&&inTab){window.history.back();return;}
+  window.history[inTab||id==="ours"?"replaceState":"pushState"](id==="ours"?null:{snfTab:id},"",u);
+ }catch(e){}
+}
+function showTab(id,btn,fromHistory){
  var btns=Array.prototype.slice.call(document.querySelectorAll(".tabs button"));
  var from=btns.findIndex(function(b){return b.classList.contains("on");});
  var to=btn?btns.indexOf(btn):-1;
@@ -2253,8 +2812,11 @@ function showTab(id,btn){
   if(el){void el.offsetWidth;el.classList.add(dir);}   /* restart the animation */
  }
  btns.forEach(function(b){b.classList.toggle("on",b===btn);});
- /* bring the new tab's content into view: tab bar at the top of the screen */
- try{var anc=document.getElementById("tabsAnchor"),y=anc?anc.getBoundingClientRect().top+(window.scrollY||0):0;if(btn&&Math.abs((window.scrollY||0)-y)>2)window.scrollTo({top:y});}catch(e){}
+ document.body.classList.toggle("inner",id!=="ours");
+ try{document.getElementById("moreBtn").classList.toggle("on",id==="social"||id==="shuttle"||id==="rules");}catch(e){}
+ if(!fromHistory)tabAddress(id);
+ try{if((window.scrollY||0)>2)window.scrollTo({top:0});}catch(e){}
+ if(id==="sched")try{drawBracket();renderDivChips();}catch(e){}
  try{if(btn&&btn.scrollIntoView)btn.scrollIntoView({inline:"center",block:"nearest",behavior:(window.RM&&window.RM()?"auto":"smooth")});}catch(e){}
  try{var ae=document.activeElement;if(btn&&ae&&ae.closest&&ae.closest(".tabs"))btn.focus({preventScroll:true});}catch(e){}
 }
@@ -2292,7 +2854,7 @@ function showTab(id,btn){
   if(e.touches.length!==1){armed=false;return;}
   var t=e.touches[0];
   if(document.getElementById("sheet")&&document.getElementById("sheet").classList.contains("on")){armed=false;return;}
-  if(webOpen()||instOpen()){armed=false;return;}
+  if(webOpen()||instOpen()||alrOpen()||moreOpen()){armed=false;return;}
   if(e.target.closest&&e.target.closest("select,input,textarea,a,summary")){armed=false;return;}
   x0=t.clientX;y0=t.clientY;t0=Date.now();armed=true;
  },{passive:true});
@@ -2318,7 +2880,7 @@ I18N.skip={en:"Skip to content",sr:"Preskoči na sadržaj"};
  var LANGNAME={"en":["English","en"],"sr-Latn":["Srpski (latinica)","sr-Latn"],"sr-Cyrl":["Српски (ћирилица)","sr-Cyrl"]};
  function once(){
   var nav=document.querySelector(".tabs .wrap");
-  if(nav){nav.setAttribute("role","tablist");nav.setAttribute("aria-label","Sections");}
+  if(nav){nav.setAttribute("role","tablist");nav.setAttribute("aria-label",L("Sections","Odeljci"));}
   document.querySelectorAll(".tabs button").forEach(function(b){
    var m=(b.getAttribute("onclick")||"").match(/showTab\('([^']+)'/);if(!m)return;
    b.setAttribute("role","tab");b.id="tabbtn-"+m[1];b.setAttribute("aria-controls","tab-"+m[1]);
@@ -2378,7 +2940,7 @@ function cdState(now){
 function pad2(n){return (n<10?"0":"")+n;}
 function renderCountdown(now){
  var el=document.getElementById("cdown");if(!el)return;
- var st=cdState(now==null?Date.now():now);
+ var st=cdState(now==null?nowMs():now);
  var kick='<div class="cdkick">'+t("top_dates")+' · '+t("top_city")+'</div>';
  el.className="cdown"+(st.phase==="before"?"":" "+st.phase);
  if(st.phase==="before"){
@@ -2399,15 +2961,44 @@ function renderCountdown(now){
 function tickCountdown(){
  var el=document.getElementById("cdown");if(!el)return;
  if(document.hidden)return;
- var st=cdState(Date.now());
+ var st=cdState(nowMs());
  if(st.phase!=="before"||!el.querySelector("[data-cd]")){if(el.className!=="cdown "+st.phase)renderCountdown();return;}
  el.querySelectorAll("[data-cd]").forEach(function(n){var k=n.getAttribute("data-cd");n.textContent=k==="d"?st.d:pad2(st[k]);});
 }
 function goTab(id){
  var b=document.getElementById("tabbtn-"+id)||document.querySelector('.tabs button[onclick*="\''+id+'\'"]');
  if(b)showTab(id,b);
- try{var a=document.getElementById("tabsAnchor");if(a)window.scrollTo({top:a.getBoundingClientRect().top+(window.scrollY||0),behavior:(window.RM&&window.RM()?"auto":"smooth")});}catch(e){}
 }
+/* ----- More: what doesn't fit in the phone's tab bar ----- */
+var MORE_RET=null;
+function moreOpen(){var p=document.getElementById("morePop");return !!(p&&!p.hidden);}
+function openMore(){
+ var p=document.getElementById("morePop");if(!p||moreOpen())return;
+ MORE_RET=document.activeElement;p.hidden=false;p.classList.add("on");
+ document.documentElement.classList.add("noscroll");
+ Array.prototype.forEach.call(document.body.children,function(el){if(el!==p&&el.tagName!=="SCRIPT")el.setAttribute("inert","");});
+ try{setTimeout(function(){var f=p.querySelector(".morelist button");if(f)f.focus();},30);}catch(e){}
+}
+function closeMore(keep){
+ var p=document.getElementById("morePop");if(!p||p.hidden)return;
+ p.classList.remove("on");p.hidden=true;
+ document.documentElement.classList.remove("noscroll");
+ Array.prototype.forEach.call(document.body.children,function(el){el.removeAttribute("inert");});
+ if(!keep&&MORE_RET&&MORE_RET.focus){try{MORE_RET.focus({preventScroll:true});}catch(e){}}
+ MORE_RET=null;
+}
+function moreGo(x){
+ closeMore(x!=="share");
+ if(x==="lodges")openLodges();else if(x==="alerts")openAlerts();else if(x==="install")openInstall();else if(x==="share")shareApp();else goTab(x);
+}
+document.addEventListener("click",function(e){if(e.target&&e.target.id==="morePop")closeMore();});
+/* Back closes an open sheet first, then goes from any tab to Home */
+window.addEventListener("popstate",function(e){
+ if(webOpen()||(e.state&&e.state.snfWeb))return;
+ closeMore(true);closeAlerts(true);closeInstall();closeSheet();
+ var id=tabFromHash();if(!id||id===curTab())return;
+ var b=document.getElementById("tabbtn-"+id);if(b)showTab(id,b,true);
+});
 /* ================= HERO VIDEO (from snfchicago.com) =================
    Muted, looping backdrop that plays as soon as the page opens and keeps
    playing until the person taps Pause (WCAG 2.2.2). If the phone blocks
@@ -2467,6 +3058,8 @@ function vidResume(){
 }
 function initVid(){
  var v=vidEl();if(!v)return;
+ /* a phone in data-saver mode keeps the still photo until the person taps Play */
+ try{if(navigator.connection&&navigator.connection.saveData){v.removeAttribute("autoplay");VID.user="pause";v.pause();}}catch(e){}
  ["play","pause","playing","ended","emptied"].forEach(function(t){v.addEventListener(t,vidUI);});
  v.addEventListener("timeupdate",function(){vidTick();vidUI();});
  playVid();
@@ -2507,13 +3100,28 @@ try{
   try{history.replaceState(null,"",location.pathname+(location.hash||""));}catch(e){}
   if(!isStandalone())openInstall();
  }
- /* a tapped alert opens /?from=push: keep the address plain */
- if(/[?&]from=push(&|$)/.test(location.search)){try{history.replaceState(null,"",location.pathname+(location.hash||""));}catch(e){}}
+ /* a tapped alert opens /?from=push: keep the address plain. A game or gathering reminder also
+    carries &dir=<place, address>: show the directions choice (Google, Waze, Apple) for it. */
+ if(/[?&]from=push(&|$)/.test(location.search)){
+  var dirQ="";try{var dm=/[?&]dir=([^&#]*)/.exec(location.search);dirQ=dm?decodeURIComponent(dm[1].replace(/\+/g," ")).replace(/[<>]/g,"").slice(0,240):"";}catch(e){}
+  try{history.replaceState(null,"",location.pathname+(location.hash||""));}catch(e){}
+  if(dirQ)setTimeout(function(){try{SHEET_RETURN=null;var p=getPref();if(p){location.href=urlFor(p,dirQ);}else go(dirQ);}catch(e){}},300);
+ }
 }catch(e){}
 try{renderAppCard();setTimeout(checkAlertSub,4000);}catch(e){}
+/* keep a shared team link's address plain, and open on the tab in the address */
+try{
+ if(/[?&]team=/.test(location.search))window.history.replaceState(window.history.state,"",location.pathname+(location.hash||""));
+ var t0=tabFromHash();
+ if(t0&&t0!=="ours"){
+  /* a link straight to a tab still gets Home behind it, for Back */
+  if(!(window.history.state&&window.history.state.snfTab)){var h0=location.hash;window.history.replaceState(null,"",location.pathname+location.search);window.history.pushState({snfTab:t0},"",location.pathname+location.search+h0);}
+  showTab(t0,document.getElementById("tabbtn-"+t0),true);
+ }
+}catch(e){}
 document.addEventListener("keydown",function(e){
- if(e.key==="Escape"){if(alrOpen()){closeAlerts();return;}if(instOpen()){closeInstall();return;}if(webOpen()){closeWeb();return;}closeSheet();return;}
- if(instOpen()||alrOpen())return;
+ if(e.key==="Escape"){if(moreOpen()){closeMore();return;}if(alrOpen()){closeAlerts();return;}if(instOpen()){closeInstall();return;}if(webOpen()){closeWeb();return;}closeSheet();return;}
+ if(instOpen()||alrOpen()||moreOpen())return;
  if(webOpen()){
   /* keep Tab inside the pop-up */
   if(e.key==="Tab"){
@@ -2549,18 +3157,21 @@ document.addEventListener("keydown",function(e){
 });
 if(window.fetch){
  /* the saved schedule first (instant, works offline), then the live sheet */
- loadSnapshot().then(function(){syncNow();});
+ loadSnapshot().then(function(){syncNow();readPlaces();});
  /* if the live sheet doesn't answer on a cold load, retry a few times quickly */
  var tries=0;
  var kick=setInterval(function(){
-  if(SYNCSTATE.when||tries>=4){clearInterval(kick);return;}
+  if((SYNCSTATE.when&&!SYNCSTATE.stale)||tries>=4){clearInterval(kick);return;}
   tries++;
   if(!SYNCSTATE.busy)syncNow();
  },7000);
  /* refresh every minute only while the tournament is on; outside those dates
     one sync per page load (plus the Refresh button) is enough */
  var now=Date.now();
- if(now>=Date.parse(TOURNEY_START)&&now<Date.parse(TOURNEY_END))setInterval(syncNow,SYNC_EVERY);
+ if(now>=Date.parse(TOURNEY_START)&&now<Date.parse(TOURNEY_END)){
+  lastAuto=now;setInterval(autoSync,SYNC_EVERY);
+  document.addEventListener("visibilitychange",autoSync);
+ }
 }
 
 /* ================= OFFLINE SUPPORT =================
