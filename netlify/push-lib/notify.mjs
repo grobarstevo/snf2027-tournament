@@ -25,7 +25,7 @@ export const TOURNEY_END = "2027-06-14";
 
 export const LANGS = ["en", "sr-Latn", "sr-Cyrl"];
 /* remind: 1 hour before a followed team's game. results: its final score. sched: a moved game.
-   finals: every championship and consolation final, in every division, for anyone who follows a team.
+   finals: every championship and consolation final, in every division (no team needed).
    events: ceremonies and gatherings (Events tab). news: organizer announcements. All on by default. */
 export const TOPICS = ["remind", "results", "sched", "finals", "events", "news"];
 
@@ -152,7 +152,7 @@ const W = {
   match_b:     ["{a} vs {b} · {when}", "{a} – {b} · {when}"],
   test_t:      ["🔔 SNF 27 alerts are on", "🔔 SNF 27 obaveštenja su uključena"],
   test_b:      ["You're following {n}. Results show up here as soon as they're entered.", "Broj praćenih ekipa: {n}. Rezultati stižu ovde čim se upišu."],
-  test_none:   ["Announcements are on. Pick teams in the app to get their results too.", "Obaveštenja organizatora su uključena. Izaberite ekipe u aplikaciji da biste dobijali i njihove rezultate."],
+  test_none:   ["Announcements, finals and gatherings are on. Pick teams in the app to get their game reminders and scores too.", "Obaveštenja organizatora, finala i okupljanja su uključena. Izaberite ekipe u aplikaciji da biste dobijali i podsetnike za njihove utakmice i rezultate."],
   more_t:      ["🏀 {n} updates for your teams", "🏀 Novosti za vaše ekipe: {n}"],
   news_t:      ["📣 SNF Chicago 2027", "📣 SNF Čikago 2027"],
   rem1_t:      ["⏰ {t} plays at {time} · {div}", "⏰ {t} igra u {time} · {div}"],
@@ -226,6 +226,10 @@ export function eventMessage(ev, lang, followed) {
      Events: Date | Start | End | Event (English) | Event (Serbian) | Place |
              Details (English) | Details (Serbian) | Shuttle (English) | Shuttle (Serbian)
              Place is a Code from the Places tab.
+     Updates: Send date | Send time | Title (English) | Message (English) |
+             Title (Serbian) | Message (Serbian) | Approved
+             The countdown updates to everyone with announcements on. A row goes out
+             only when Approved says Yes and nothing in it is still a gap in [brackets].
    Nothing is guessed: a game or event without a real date, time and place
    (with its address) gets no reminder, and is listed in `held` instead.
    ========================================================================== */
@@ -287,8 +291,8 @@ const clock = (min, lang) => {
 const dayKey = d => String(d || "").trim().toUpperCase().slice(0, 3);
 const placeCode = c => (String(c || "").trim().toUpperCase().split(/\s+/)[0] || "").replace(/[^A-Z0-9_-]/g, "");
 
-export function parseInfo(daysCsv, placesCsv, eventsCsv) {
-  const info = { days: {}, places: { GROUNDS }, events: [], problems: [], tabs: { days: false, places: false, events: false } };
+export function parseInfo(daysCsv, placesCsv, eventsCsv, updatesCsv) {
+  const info = { days: {}, places: { GROUNDS }, events: [], updates: [], problems: [], tabs: { days: false, places: false, events: false, updates: false } };
   const prob = (tabName, row, msg) => info.problems.push({ tab: tabName, row, message: msg });
   const days = tab(daysCsv, ["day", "date"]);
   if (days) {
@@ -324,6 +328,26 @@ export function parseInfo(daysCsv, placesCsv, eventsCsv) {
       info.events.push({ id: "e" + r._row + "-" + date + "-" + start, row: r._row, date, start, end, place: code,
         title: { en: en || sr, sr: sr || en }, details: { en: val(r.detailsenglish), sr: val(r.detailsserbian) || val(r.detailsenglish) },
         shuttle: { en: val(r.shuttleenglish), sr: val(r.shuttleserbian) || val(r.shuttleenglish) }, srMissing: !sr });
+    });
+  }
+  const ups = tab(updatesCsv, ["senddate", "messageenglish", "approved"]);
+  if (ups) {
+    info.tabs.updates = true;
+    ups.forEach(r => {
+      const txt = k => String(r[k] == null ? "" : r[k]).trim();
+      const ten = txt("titleenglish"), men = txt("messageenglish"), tsr = txt("titleserbian"), msr = txt("messageserbian");
+      if (!men && !msr) return;
+      const ok = /^(yes|y|da|x|✓|✔|true|approved|odobreno)$/i.test(txt("approved"));
+      const date = parseDate(r.senddate), t = val(r.sendtime) ? parseTime(r.sendtime) : 18 * 60;
+      const gap = /\[[^\]]*\]/.test([ten, men, tsr, msr].join(" "));
+      const label = (ten || men).slice(0, 40);
+      if (!ok) { info.updates.push({ row: r._row, date, start: t, approved: false, gap }); return; }
+      const miss = [];
+      if (!date) miss.push("Send date"); if (t < 0) miss.push("Send time"); if (!men) miss.push("Message (English)");
+      if (miss.length) { prob("Updates", r._row, label + ": approved, but missing " + miss.join(", ") + ", so it won't go out"); return; }
+      if (gap) { prob("Updates", r._row, label + ": approved, but still has a gap in [brackets], so it won't go out"); return; }
+      info.updates.push({ row: r._row, date, start: t, approved: true,
+        title: { en: ten, sr: tsr || ten }, body: { en: men, sr: msr || men }, srMissing: !msr });
     });
   }
   return info;
@@ -364,6 +388,15 @@ export function dueReminders(cur, info, now, sent) {
     events.push({ kind: "remind", key, id, div: g.div, a: g.a, b: g.b, day: g.day, time: g.time, court: g.court, at: w.at, start: w.start,
       stage: g.stage, final: !!FINAL_STAGES[g.stage], place: w.place,
       keys: [g.a, g.b].filter(Boolean).map(t => followKey(g.div, t)) });
+  });
+  /* countdown updates: approved rows go out at their send time (or within 6 hours after, if a check was missed) */
+  (info.updates || []).forEach(u => {
+    if (!u.approved) return;
+    const at = chicagoMs(u.date, u.start);
+    if (at == null || now < at || now >= at + 6 * 3600000) return;
+    const key = "u|" + u.date + "|" + u.start + "|" + u.row;
+    if (sent[key]) return;
+    events.push({ kind: "news", key, at, title: u.title, body: u.body, row: u.row });
   });
   info.events.forEach(e => {
     const at = chicagoMs(e.date, e.start);
@@ -444,8 +477,8 @@ export function messagesFor(sub, events) {
     covered.add(ev.id);
     out.push(Object.assign(remindMessage(ev, lang, f), { kind: "remind", urgency: "high", ttl: 45 * 60 }));
   });
-  /* 2. finals in every division, for anyone who follows a team: one alert per start time */
-  if (topics.finals && follows.size) {
+  /* 2. finals in every division, for everyone with alerts on: one alert per start time */
+  if (topics.finals) {
     const groups = {};
     events.forEach(ev => { if (ev.kind === "remind" && ev.final && !covered.has(ev.id)) (groups[ev.at] = groups[ev.at] || []).push(ev); });
     Object.keys(groups).sort().forEach(at => {
@@ -464,7 +497,7 @@ export function messagesFor(sub, events) {
     out.push(Object.assign(eventMessage(ev, lang, f), { kind: "result", urgency: "high", ttl: 6 * 3600 }));
   });
   /* 4. new champions anywhere (not a correction), together in one alert when several are decided at once */
-  if (topics.finals && follows.size) {
+  if (topics.finals) {
     const champs = events.filter(ev => ev.kind === "result" && FINAL_STAGES[ev.stage] && !ev.corrected && !done.has(ev.id));
     if (champs.length === 1) out.push(Object.assign(eventMessage(champs[0], lang, []), { kind: "result", urgency: "high", ttl: 6 * 3600 }));
     else if (champs.length > 1) out.push(Object.assign(championsMessage(champs, lang), { kind: "result", urgency: "high", ttl: 6 * 3600 }));

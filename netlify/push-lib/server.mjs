@@ -5,8 +5,8 @@
      subs/<sha256 of endpoint>  {sub, follows, topics, lang, dev, created, updated}
      dead/<sha256 of endpoint>  a push address the phone's push service said is gone (404/410):
                                 never signed up again, so the app makes a fresh one
-     state/info                 the Days, Places and Events tabs (read every 10 minutes)
-     state/reminded             reminders already sent, so none goes out twice
+     state/info                 the Days, Places, Events and Updates tabs (read every 10 minutes)
+     state/reminded             reminders and countdown updates already sent, so none goes out twice
      state/vapid                the VAPID key pair, made once on first use
      state/secret               a random secret the functions use to call each other
      state/last                 the last snapshot of the sheet (for diffs)
@@ -144,14 +144,14 @@ async function fetchTab(tab) {
   return t;
 }
 
-/* The Days, Places and Events tabs change rarely: read them every 10 minutes and keep a copy.
+/* The Days, Places, Events and Updates tabs change rarely: read them every 10 minutes and keep a copy.
    A tab that isn't there yet just means no reminders for what it would describe. */
 async function readInfo(force) {
   const s = store(), old = await s.get("state/info", { type: "json" });
   if (!force && old && old.at && Date.now() - old.at < 10 * 60000) return old;
   const get = tab => fetchTab(tab).catch(() => "");
-  const [d, p, e] = await Promise.all([get("Days"), get("Places"), get("Events")]);
-  const info = Object.assign(parseInfo(d, p, e), { at: Date.now() });
+  const [d, p, e, u] = await Promise.all([get("Days"), get("Places"), get("Events"), get("Updates")]);
+  const info = Object.assign(parseInfo(d, p, e, u), { at: Date.now() });
   await s.setJSON("state/info", info);
   return info;
 }

@@ -168,7 +168,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ❌ " + m); 
   ok(fin && fin.title === "🏆 3 finals at 1:00 PM" && fin.body.split("\n").length === 3 && !/Pee Wee A/.test(fin.body), "the other three 1:00 PM finals come in one alert, without the team's own game");
   ok(fin && /Int Boys consolation final: St Lazarus vs Hamilton Eagles 2 · Test Middle School, court MIDDLE/.test(fin.body), "each final named with its gym and court");
   ok(ms.length === 2, "two alerts in all, nothing doubled");
-  ok(N.messagesFor({ follows: [], lang: "en" }, r.events).length === 0, "no team followed: no finals");
+  ok(N.messagesFor({ follows: [], lang: "en" }, r.events).length === 1 && N.messagesFor({ follows: [], lang: "en" }, r.events)[0].title === "🏆 4 finals at 1:00 PM", "no team picked: all the finals still come (on by default)");
   ok(N.messagesFor(Object.assign({}, pwFan, { topics: { finals: false } }), r.events).every(x => x.kind !== "finals"), "finals switched off");
   ok(N.messagesFor(Object.assign({}, pwFan, { topics: { remind: false } }), r.events).filter(x => x.kind === "finals")[0].body.split("\n").length === 4, "reminders switched off: the team's final shows with the others");
   const srm = N.messagesFor(Object.assign({}, pwFan, { lang: "sr-Latn" }), r.events);
@@ -202,7 +202,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ❌ " + m); 
   const dr = N.diff(live, done3);
   ms = N.messagesFor({ follows: ["Sr Men|Chicago Stars"], lang: "en" }, dr.events);
   ok(ms.length === 1 && /New champions: 3 finals decided/.test(ms[0].title) && ms[0].body.split("\n").length === 3, "three finals decided at once: one alert naming all three");
-  ok(N.messagesFor({ follows: [], lang: "en" }, dr.events).length === 0, "no team followed: no champions alert");
+  ok(N.messagesFor({ follows: [], lang: "en" }, dr.events).length === 1, "no team picked: the champions alert still comes");
   const fanPB = { follows: ["Pee Wee B|Plum Serbs"], lang: "en" };
   ms = N.messagesFor(fanPB, dr.events);
   ok(ms.length === 2 && ms.some(x => x.kind === "result" && /Final · Pee Wee B|consolation champions/.test(x.title)) && ms.some(x => /New champions: 2 finals decided/.test(x.title)), "a fan's own final comes on its own, the other two together");
@@ -218,6 +218,28 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ❌ " + m); 
   ok(N.messagesFor({ follows: [], topics: { events: false }, lang: "en" }, rev).length === 0, "gatherings switched off");
   const fri = N.dueReminders(live, info, Date.parse("2027-06-11T22:10:00Z"), {}).events.find(e => e.kind === "event");
   ok(fri && N.messagesFor({ follows: [], lang: "en" }, [fri])[0].title === "🎉 Friday night entertainment · 6:00 PM–12:00 AM", "Friday 6 PM to midnight");
+
+  /* countdown updates (Updates tab): only approved rows with no [gaps], once, at their send time */
+  const UPD = '"Send date","Send time","Title (English)","Message (English)","Title (Serbian)","Message (Serbian)","Approved"\n' +
+    '"1/17/2027","6:00 PM","Test update","Looking forward to hosting you.","Test novosti","Radujemo se vašem dolasku.","Yes"\n' +
+    '"2/14/2027","","Menu","The menu: [MENU]","Meni","Meni: [MENI]","Yes"\n' +
+    '"3/14/2027","","Not yet","Draft text","Nacrt","Nacrt teksta",""\n' +
+    '"4/11/2027","10:00 AM","No Serbian","English only","","","yes"';
+  const ui = N.parseInfo("", "", "", UPD);
+  ok(ui.tabs.updates && ui.updates.filter(u => u.approved).length === 2, "Updates tab: two rows ready (approved, no gaps)");
+  ok(ui.problems.some(p => p.tab === "Updates" && p.row === 3 && /gap/.test(p.message)), "an approved row that still has a [gap] is held back and listed");
+  const noSnap = { games: {} };
+  let ur = N.dueReminders(noSnap, ui, Date.parse("2027-01-18T00:05:00Z"), {});   /* Jan 17, 6:05 PM in Chicago */
+  ok(ur.events.length === 1 && ur.events[0].kind === "news" && ur.events[0].row === 2, "the January 17 update goes at 6:00 PM Chicago time");
+  ok(N.dueReminders(noSnap, ui, Date.parse("2027-01-17T23:55:00Z"), {}).events.length === 0, "not before its time");
+  ok(N.dueReminders(noSnap, ui, Date.parse("2027-01-18T07:00:00Z"), {}).events.length === 0, "not when more than 6 hours late (a row added after its date)");
+  ok(N.dueReminders(noSnap, ui, Date.parse("2027-01-18T00:05:00Z"), { [ur.events[0].key]: 1 }).events.length === 0, "never twice");
+  ms = N.messagesFor({ follows: [], lang: "sr-Cyrl" }, ur.events);
+  ok(ms.length === 1 && ms[0].title === "Тест новости" && ms[0].body === "Радујемо се вашем доласку.", "reaches phones with no team too, in their language");
+  ok(N.messagesFor({ follows: [], topics: { news: false }, lang: "en" }, ur.events).length === 0, "announcements switched off: no updates");
+  ok(N.dueReminders(noSnap, ui, Date.parse("2027-02-15T00:05:00Z"), {}).events.length === 0 && N.dueReminders(noSnap, ui, Date.parse("2027-03-15T00:05:00Z"), {}).events.length === 0, "rows with a gap, or not approved, never go out");
+  ur = N.dueReminders(noSnap, ui, Date.parse("2027-04-11T15:01:00Z"), {});
+  ok(ur.events.length === 1 && N.messagesFor({ lang: "sr-Latn" }, ur.events)[0].body === "English only", "no Serbian text: Serbian phones get the English");
 
   /* phones that are gone */
   ok(N.cleanPrefs({ dev: "iPhone app" }).dev === "iPhone app" && N.cleanPrefs({ dev: "<b>x" }).dev === "Other", "device label: only plain known names");

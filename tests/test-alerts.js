@@ -164,6 +164,15 @@ const posts = (calls, a) => calls.filter(c => c[0] === "/api/push/" + a);
     ok(!run("alrOpen()") && !document.documentElement.classList.contains("noscroll"), "sheet closes cleanly");
   }
 
+  /* 3b. no team picked: turning alerts on still works, with every topic on */
+  {
+    const { document, run, calls } = boot();
+    run("openAlerts()"); run("turnOnAlerts()"); await settle();
+    const sub = posts(calls, "subscribe")[0];
+    ok(sub && sub[1].follows.length === 0 && Object.keys(sub[1].topics).length === 6 && Object.values(sub[1].topics).every(Boolean), "no team picked: signs up with all six topics on");
+    ok(posts(calls, "test").length === 1 && run("alertsOn()") && /Alerts are on/.test(txt(document.getElementById("alrState"))), "and the test alert goes, alerts say on");
+  }
+
   /* 4. the other phones and answers */
   {
     const { document, run } = boot({ ua: UA.iphone });

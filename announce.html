@@ -103,7 +103,7 @@ button:disabled{opacity:.5;cursor:default}
   if(c.ok===false)return "problem: "+(c.error||"unknown");
   var t=c.games+" games, "+(c.bulk?"took the sheet as the new starting point ("+c.bulk+"), no score alerts":c.events+" new update(s)"+(c.events?" sent to followers":""));
   if(c.reminders)t+=" · "+c.reminders+" reminder(s) for games or gatherings starting in about an hour";
-  if(c.tabs)t+="\nSheet tabs for reminders: Days "+(c.tabs.days?"✓":"missing")+", Places "+(c.tabs.places?"✓":"missing")+", Events "+(c.tabs.events?"✓":"missing");
+  if(c.tabs)t+="\nSheet tabs for reminders: Days "+(c.tabs.days?"✓":"missing")+", Places "+(c.tabs.places?"✓":"missing")+", Events "+(c.tabs.events?"✓":"missing")+", Updates "+(c.tabs.updates?"✓":"missing");
   if(c.held)t+="\nNo reminder possible for "+c.held+" game(s) yet. For example: "+(c.heldSample||[]).map(function(h){return h.id+" (needs "+h.miss.join(", ")+")";}).join("; ");
   if(c.infoProblems&&c.infoProblems.length)t+="\nTo fix in the sheet:\n"+c.infoProblems.map(function(p){return "  "+p.tab+" row "+p.row+": "+p.message;}).join("\n");
   return t;
