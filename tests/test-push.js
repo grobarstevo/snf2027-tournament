@@ -59,12 +59,15 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ❌ " + m); 
   ok(N.messagesFor(Object.assign({}, fan, { topics: { results: false, sched: true, news: true } }), d.events).filter(x => x.kind === "result").length === 0, "results switched off: no result notification");
   ok(N.messagesFor({ follows: ["Jr Boys|40 & Over"], lang: "en" }, d.events).length === 0, "a follow key from another division doesn't match");
 
-  /* 5. Serbian */
-  const sr = N.messagesFor(Object.assign({}, fan, { lang: "sr-Latn" }), d.events)[0];
+  /* 5. Serbian wording (kept for later use); game alerts go out in English for everyone (Dec 30) */
+  const enOnly = N.messagesFor(Object.assign({}, fan, { lang: "sr-Latn" }), d.events)[0];
+  ok(/^🏀 Final · 40 & Over/.test(enOnly.title) && N.messagesFor(Object.assign({}, fan, { lang: "sr-Cyrl" }), d.events)[0].title === enOnly.title, "final score alerts are in English on every phone");
+  const resEv = d.events.find(e => e.kind === "result");
+  const sr = N.eventMessage(resEv, "sr-Latn", ["HRSOC Athletics"]);
   ok(/Konačan rezultat · 40 & Over/.test(sr.title), "Serbian Latin title: Konačan rezultat");
   ok(/HRSOC Athletics – Tesla Cleveland 43:36/.test(sr.body), "Serbian score style: HRSOC Athletics – Tesla Cleveland 43:36");
   ok(/Sledeća utakmica \(HRSOC Athletics\): (PET|SUB|NED) \d\d:\d\d/.test(sr.body), "Serbian next game with Serbian day and 24-hour time: " + sr.body.split("\n")[1]);
-  const cy = N.messagesFor(Object.assign({}, fan, { lang: "sr-Cyrl" }), d.events)[0];
+  const cy = N.eventMessage(resEv, "sr-Cyrl", ["HRSOC Athletics"]);
   ok(/Коначан резултат · 40 & Over/.test(cy.title), "Cyrillic title, division name stays Latin");
   ok(/HRSOC Athletics – Tesla Cleveland 43:36/.test(cy.body), "Cyrillic keeps team names in Latin");
   ok(/Следећа утакмица \(HRSOC Athletics\): (ПЕТ|СУБ|НЕД)/.test(cy.body), "Cyrillic day names");
@@ -97,14 +100,15 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ❌ " + m); 
     const sm = N.messagesFor({ follows: [g.div + "|" + g.a], lang: "en" }, d.events)[0];
     ok(sm && /Schedule change/.test(sm.title) && /now .*9:15 PM.*\(was /.test(sm.body), "schedule change says now and was");
     ok(N.messagesFor({ follows: [g.div + "|" + g.a], topics: { sched: false }, lang: "en" }, d.events).length === 0, "schedule topic off: nothing");
-    const ss = N.messagesFor({ follows: [g.div + "|" + g.a], lang: "sr-Latn" }, d.events)[0];
+    const ss = N.eventMessage(d.events.find(e => e.kind === "sched"), "sr-Latn", [g.a]);
     ok(ss && /Izmena rasporeda/.test(ss.title) && /sada .*21:15.*\(ranije /.test(ss.body), "Serbian schedule change with 24-hour time");
   } else ok(true);
 
   /* 8. announcements */
   const news = { kind: "news", at: 1, title: { en: "Opening ceremony", sr: "Svečano otvaranje" }, body: { en: "Starts at 6 PM in the gym.", sr: "Počinje u 18 časova u sali." } };
   ok(N.messagesFor({ follows: [], lang: "en" }, [news])[0].title === "Opening ceremony", "announcements reach people with no teams picked");
-  ok(N.messagesFor({ follows: [], lang: "sr-Cyrl" }, [news])[0].title === "Свечано отварање", "announcement in Cyrillic");
+  const nb = N.messagesFor({ follows: [], lang: "sr-Cyrl" }, [news])[0];
+  ok(nb.title === "Opening ceremony" && nb.body === "Starts at 6 PM in the gym.\n\nSvečano otvaranje\nPočinje u 18 časova u sali." && nb.url === "/?from=push&note=1", "announcements: English, then Serbian in Latin letters, on every phone");
   ok(N.messagesFor({ follows: [], topics: { news: false }, lang: "en" }, [news]).length === 0, "announcements switched off: nothing");
 
   /* 9. many results at once become one summary */
@@ -171,10 +175,13 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ❌ " + m); 
   ok(N.messagesFor({ follows: [], lang: "en" }, r.events).length === 1 && N.messagesFor({ follows: [], lang: "en" }, r.events)[0].title === "🏆 4 finals at 1:00 PM", "no team picked: all the finals still come (on by default)");
   ok(N.messagesFor(Object.assign({}, pwFan, { topics: { finals: false } }), r.events).every(x => x.kind !== "finals"), "finals switched off");
   ok(N.messagesFor(Object.assign({}, pwFan, { topics: { remind: false } }), r.events).filter(x => x.kind === "finals")[0].body.split("\n").length === 4, "reminders switched off: the team's final shows with the others");
-  const srm = N.messagesFor(Object.assign({}, pwFan, { lang: "sr-Latn" }), r.events);
+  const srm0 = N.messagesFor(Object.assign({}, pwFan, { lang: "sr-Latn" }), r.events);
+  ok(srm0[0].title === "⏰ HRSOC Athletics – Blue plays at 1:00 PM · Pee Wee A" && srm0[1].title === "🏆 3 finals at 1:00 PM", "game reminders and finals are in English on every phone");
+  const remEv = r.events.find(e => e.kind === "remind" && e.id === "PA-21"), finEvs = r.events.filter(e => e.kind === "remind" && e.final && e.id !== "PA-21");
+  const srm = [N.remindMessage(remEv, "sr-Latn", ["HRSOC Athletics – Blue"]), N.finalsMessage(finEvs.sort((x, y) => x.div.localeCompare(y.div) || (x.stage === "championship" ? -1 : 1)), "sr-Latn")];
   ok(srm[0].title === "⏰ HRSOC Athletics – Blue igra u 13:00 · Pee Wee A" && /^Protivnik: Serbian Eagles\nTest Boys Club, teren BOY 1\n/.test(srm[0].body) && /Dodirnite za uputstva do sale\./.test(srm[0].body), "Serbian reminder, 24-hour time");
   ok(srm[1].title === "🏆 3 finala u 13:00" && /Int Boys, finale utešnog turnira: St Lazarus – Hamilton Eagles 2/.test(srm[1].body), "Serbian finals alert");
-  const crm = N.messagesFor(Object.assign({}, pwFan, { lang: "sr-Cyrl" }), r.events);
+  const crm = [N.remindMessage(remEv, "sr-Cyrl", ["HRSOC Athletics – Blue"])];
   ok(/^⏰ HRSOC Athletics – Blue игра у 13:00 · Pee Wee A$/.test(crm[0].title) && /Противник: Serbian Eagles/.test(crm[0].body) && /теренеон|терен BOY 1/.test(crm[0].body), "Cyrillic reminder keeps team and gym names as typed");
 
   /* only one final at a time: its own alert */
@@ -214,7 +221,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ❌ " + m); 
   ms = N.messagesFor({ follows: [], lang: "en" }, rev);
   ok(ms.length === 1 && ms[0].title === "🎉 Welcome party · 7:00 PM–11:00 PM" && /Holy Resurrection Serbian Orthodox Cathedral\n5701 N Redwood Dr, Chicago, IL 60631\nMusic and food for all teams\n🚌 Shuttles leave the hotels at 6:30 PM/.test(ms[0].body), "gathering alert: place, address, details and shuttle");
   ms = N.messagesFor({ follows: [], lang: "sr-Cyrl" }, rev);
-  ok(/^🎉 Вечер добродошлице · 19:00–23:00$/.test(ms[0].title) && /Саборни храм Васкрсења Христовог/.test(ms[0].body) && /🚌 Превоз полази од хотела у 18:30/.test(ms[0].body), "gathering alert in Cyrillic");
+  ok(ms[0].title === "🎉 Welcome party · 7:00 PM–11:00 PM" && /Tap for directions\.\n\nVečer dobrodošlice · 19:00–23:00\nSaborni hram Vaskrsenja Hristovog\nMuzika i hrana za sve ekipe\n🚌 Prevoz polazi od hotela u 18:30$/.test(ms[0].body), "gathering alert in Cyrillic");
   ok(N.messagesFor({ follows: [], topics: { events: false }, lang: "en" }, rev).length === 0, "gatherings switched off");
   const fri = N.dueReminders(live, info, Date.parse("2027-06-11T22:10:00Z"), {}).events.find(e => e.kind === "event");
   ok(fri && N.messagesFor({ follows: [], lang: "en" }, [fri])[0].title === "🎉 Friday night entertainment · 6:00 PM–12:00 AM", "Friday 6 PM to midnight");
@@ -235,7 +242,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ❌ " + m); 
   ok(N.dueReminders(noSnap, ui, Date.parse("2027-01-18T07:00:00Z"), {}).events.length === 0, "not when more than 6 hours late (a row added after its date)");
   ok(N.dueReminders(noSnap, ui, Date.parse("2027-01-18T00:05:00Z"), { [ur.events[0].key]: 1 }).events.length === 0, "never twice");
   ms = N.messagesFor({ follows: [], lang: "sr-Cyrl" }, ur.events);
-  ok(ms.length === 1 && ms[0].title === "Тест новости" && ms[0].body === "Радујемо се вашем доласку.", "reaches phones with no team too, in their language");
+  ok(ms.length === 1 && ms[0].title === "Test update" && ms[0].body === "Looking forward to hosting you.\n\nTest novosti\nRadujemo se vašem dolasku.", "reaches phones with no team too, English then Serbian");
   ok(N.messagesFor({ follows: [], topics: { news: false }, lang: "en" }, ur.events).length === 0, "announcements switched off: no updates");
   ok(N.dueReminders(noSnap, ui, Date.parse("2027-02-15T00:05:00Z"), {}).events.length === 0 && N.dueReminders(noSnap, ui, Date.parse("2027-03-15T00:05:00Z"), {}).events.length === 0, "rows with a gap, or not approved, never go out");
   ur = N.dueReminders(noSnap, ui, Date.parse("2027-04-11T15:01:00Z"), {});
@@ -252,7 +259,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ❌ " + m); 
   let fr = N.dueReminders(noSnap, fi, Date.parse("2027-02-15T00:05:00Z"), {});   /* Feb 14: approved but has a gap */
   ok(fr.events.length === 1 && fr.events[0].factKey && fr.events[0].factRow === 2, "an update with a gap: the first approved fact goes instead");
   ms = N.messagesFor({ lang: "sr-Latn" }, fr.events);
-  ok(ms[0].title === "🏀 SNF Čikago 2027: da li ste znali?" && /Da li ste znali\? Činjenica jedan\.$/.test(ms[0].body), "in Serbian, with the friendly opening");
+  ok(ms[0].title === "🏀 SNF Chicago 2027: did you know?" && /Did you know\? Fact one\.\n\nSNF Čikago 2027: da li ste znali\?\nRadujemo se vašem dolasku u Čikago\. Da li ste znali\? Činjenica jedan\.$/.test(ms[0].body), "a fact in English, then Serbian, with the friendly opening");
   const sentF = { [fr.events[0].key]: 1, [fr.events[0].factKey]: 1 };
   fr = N.dueReminders(noSnap, fi, Date.parse("2027-03-15T00:05:00Z"), sentF);   /* Mar 14: not approved */
   ok(fr.events.length === 1 && fr.events[0].factRow === 5 && N.messagesFor({ lang: "sr-Cyrl" }, fr.events)[0].body === "Looking forward to hosting you in Chicago. Did you know? Fact two." && N.messagesFor({ lang: "sr-Cyrl" }, fr.events)[0].title === "🏀 SNF Chicago 2027: did you know?", "next date: the next fact, never the same one twice (no Serbian: English)");
@@ -286,7 +293,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ❌ " + m); 
   ok(/Good luck to all teams!\n\nToday: Welcome party at 7:00 PM, Holy Resurrection Serbian Orthodox Cathedral\./.test(wm.body), "today's gathering is added: " + wm.body.split("\n").pop());
   ok(/News: Extra shuttle added from the hotels\. English only news\./.test(wm.body) && !/Not yet approved/.test(wm.body), "approved news rides along, unapproved stays out");
   wm = N.messagesFor({ lang: "sr-Cyrl" }, wr.events)[0];
-  ok(/Данас: Вечер добродошлице у 19:00/.test(wm.body) && /Вести: Додат је још један превоз од хотела\. English only news\./.test(wm.body), "in Cyrillic, with English-only news kept as written");
+  ok(/\n\nPrvi dan\nSrećno svim ekipama!\n\nDanas: Večer dobrodošlice u 19:00, Saborni hram Vaskrsenja Hristovog\.\n\nVesti: Dodat je još jedan prevoz od hotela\.$/.test(wm.body), "Serbian part in Latin letters; English-only news only in the English part");
   const wsent = {}; wr.events.forEach(e => { wsent[e.key] = 1; wsent[e.dayKey] = 1; e.newsKeys.forEach(k => { wsent[k] = 1; }); });
   ok(N.dueReminders(noSnap, wk, Date.parse("2027-06-11T00:05:00Z"), wsent).events.length === 0, "a second row on the same day never goes");
   wr = N.dueReminders(noSnap, wk, Date.parse("2027-06-11T13:05:00Z"), wsent);
@@ -305,6 +312,14 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ❌ " + m); 
   wm = N.messagesFor({ lang: "en" }, wr.events)[0];
   ok(/What's changed: Friday night entertainment: now June 11 at 7:00 PM, Holy Resurrection Serbian Orthodox Cathedral\. New: Farewell dinner, June 12 at 9:00 PM, Test High School\. Test High School: the entrance is now Door 3\./.test(wm.body), "changes in plain words: " + wm.body.split("\n").pop());
   ok(/Izmene: Petak uveče: zabava: sada 11\. jun u 19:00/.test(N.messagesFor({ lang: "sr-Latn" }, wr.events)[0].body), "and in Serbian");
+
+  /* a news line typed in only one language goes only in that language's part */
+  const NEWS1 = '"News (English)","News (Serbian)","Approved"\n"","Samo na srpskom.","Yes"';
+  const wk1 = N.parseInfo(DAYS, PLACES, "", DUP, "", NEWS1);
+  const w1 = N.dueReminders(noSnap, wk1, Date.parse("2027-06-10T13:05:00Z"), {});
+  const m1 = N.messagesFor({ lang: "en" }, w1.events)[0];
+  ok(/Srećno svim ekipama!\n\nVesti: Samo na srpskom\.$/.test(m1.body) && !/News:/.test(m1.body), "Serbian-only news: in the Serbian part only");
+  ok(m1.body.length <= 2400, "message kept to a size phones take");
 
   /* phones that are gone */
   ok(N.cleanPrefs({ dev: "iPhone app" }).dev === "iPhone app" && N.cleanPrefs({ dev: "<b>x" }).dev === "Other", "device label: only plain known names");

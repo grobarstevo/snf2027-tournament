@@ -75,7 +75,7 @@ const posts = (calls, a) => calls.filter(c => c[0] === "/api/push/" + a);
   ok(/addEventListener\('push'/.test(sw) && /showNotification/.test(sw), "service worker shows push alerts");
   ok(/addEventListener\('notificationclick'/.test(sw) && /openWindow/.test(sw), "tapping an alert opens the guide");
   ok(/url\.pathname\.indexOf\('\/api\/'\) === 0\) return/.test(sw), "service worker leaves /api/ alone");
-  ok(/const VER\s*=\s*'snf27-v19'/.test(sw), "service worker version bumped");
+  ok(/const VER\s*=\s*'snf27-v20'/.test(sw), "service worker version bumped");
   ok(/small bell in the address bar/.test(rd("index.html")) && /if\(!asked\)return;/.test(rd("index.html")), "a permission question that never comes doesn't leave the button stuck");
 
   /* 2. Home card: Install button + Score alerts */
@@ -171,6 +171,17 @@ const posts = (calls, a) => calls.filter(c => c[0] === "/api/push/" + a);
     const sub = posts(calls, "subscribe")[0];
     ok(sub && sub[1].follows.length === 0 && Object.keys(sub[1].topics).length === 6 && Object.values(sub[1].topics).every(Boolean), "no team picked: signs up with all six topics on");
     ok(posts(calls, "test").length === 1 && run("alertsOn()") && /Alerts are on/.test(txt(document.getElementById("alrState"))), "and the test alert goes, alerts say on");
+  }
+
+  /* 3c. a tapped update shows its whole text, from the phone's own cache, never from the address */
+  {
+    const { document, run } = boot();
+    run("openNote('🏀 Game day!', 'English text.\\n\\nSrpski tekst.')");
+    const np = document.getElementById("notePop");
+    ok(np && !np.hidden && txt(document.getElementById("noteTitle")) === "🏀 Game day!" && /English text\.[\s\S]*Srpski tekst\./.test(txt(document.getElementById("noteBody"))), "a tapped update opens with its whole text");
+    run("closeNote()");
+    ok(np.hidden, "and closes");
+    ok(/caches\.open\("snf-notes"\)/.test(fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8")) && !/[?&]b=/.test(fs.readFileSync(path.join(__dirname, "..", "sw.js"), "utf8")), "the text comes from the phone's cache, not the address");
   }
 
   /* 4. the other phones and answers */

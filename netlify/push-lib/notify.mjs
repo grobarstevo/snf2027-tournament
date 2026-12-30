@@ -395,10 +395,10 @@ export function parseInfo(daysCsv, placesCsv, eventsCsv, updatesCsv, factsCsv, n
     info.tabs.news = true;
     nw.forEach(r => {
       const en = String(r.newsenglish == null ? "" : r.newsenglish).trim(), sr = String(r.newsserbian == null ? "" : r.newsserbian).trim();
-      if (!en) return;
+      if (!en && !sr) return;
       if (!/^(yes|y|da|x|✓|✔|true|approved|odobreno)$/i.test(String(r.approved || "").trim())) return;
-      if (/\[[^\]]*\]/.test(en + " " + sr)) { prob("News", r._row, en.slice(0, 40) + ": approved, but still has a gap in [brackets], so it won't go out"); return; }
-      info.news.push({ row: r._row, key: "n|" + hashText(en), en, sr });
+      if (/\[[^\]]*\]/.test(en + " " + sr)) { prob("News", r._row, (en || sr).slice(0, 40) + ": approved, but still has a gap in [brackets], so it won't go out"); return; }
+      info.news.push({ row: r._row, key: "n|" + hashText(en || sr), en, sr });
     });
   }
   return info;
@@ -461,7 +461,9 @@ export function updateExtras(info, changes, news, today, after) {
       if (changes.length > 4) lines.push(W.ch_more[i]);
       L.push(W.changed_h[i] + " " + lines.join(" "));
     }
-    if (news.length) L.push(W.news_h[i] + " " + news.map(n => i ? (n.sr || KEEP(n.en)) : n.en).join(" "));
+    /* a line typed in one language goes only in that language's part of the message */
+    const nl = news.map(n => i ? n.sr : n.en).filter(Boolean);
+    if (nl.length) L.push(W.news_h[i] + " " + nl.join(" "));
   });
   return ex;
 }
@@ -602,8 +604,34 @@ export function eventRemindMessage(ev, lang) {
 }
 
 /* ---------- which notifications one subscriber gets for one batch ---------- */
+/* Stevo's rule (Dec 30): game reminders, final scores, finals and champions are in English for
+   everyone; updates, daily messages, news, facts and gatherings carry English and then Serbian
+   (Latin script) in one message, whatever language the phone picked. */
+const SR_ONLY_TEXT = t => String(t || "").replace(/^[^A-Za-zČĆŽŠĐčćžšđ0-9"„]+/, "");
+const MAX_BODY = 2400;
+function capBody(b) { return b.length > MAX_BODY ? b.slice(0, MAX_BODY - 1).replace(/\s+\S*$/, "") + "…" : b; }
+function bothNews(ev) {
+  const en = eventMessage(ev, "en");
+  const hasSr = !!(ev.body && ev.body.sr);
+  const srExtra = ev.extra ? ev.extra.sr : [];
+  let sr = "";
+  if (hasSr) sr = SR_ONLY_TEXT(ev.title && ev.title.sr) + "\n" + eventMessage(ev, "sr-Latn").body;
+  else if (srExtra.length) sr = srExtra.join("\n\n");
+  return { title: en.title, body: capBody(en.body + (sr ? "\n\n" + sr : "")), tag: en.tag, url: "/?from=push&note=1" };
+}
+function bothEvent(ev) {
+  const en = eventRemindMessage(ev, "en");
+  if (ev.srMissing) return en;
+  const time = clock(ev.start, "sr-Latn") + (ev.end >= 0 ? "–" + clock(ev.end, "sr-Latn") : "");
+  const p = ev.placeInfo, lines = [SR_ONLY_TEXT(say("ev_t", { title: ev.title.sr, time }, "sr-Latn")), pname(p, "sr-Latn")];
+  if (pdoor(p, "sr-Latn")) lines.push(say("door_b", { door: pdoor(p, "sr-Latn") }, "sr-Latn"));
+  if (ev.details && ev.details.sr) lines.push(ev.details.sr);
+  if (ev.shuttle && ev.shuttle.sr) lines.push(say("shuttle_b", { s: ev.shuttle.sr }, "sr-Latn"));
+  return Object.assign({}, en, { body: capBody(en.body + "\n\n" + lines.join("\n")) });
+}
+
 export function messagesFor(sub, events) {
-  const lang = LANGS.indexOf(sub.lang) >= 0 ? sub.lang : "en";
+  const lang = "en";   /* game alerts: English for everyone (see above) */
   const topics = {}; TOPICS.forEach(t => { topics[t] = !(sub.topics && sub.topics[t] === false); });
   const follows = new Set(sub.follows || []);
   const out = [];
@@ -646,11 +674,11 @@ export function messagesFor(sub, events) {
   }
   /* 5. ceremonies and gatherings */
   events.forEach(ev => {
-    if (ev.kind === "event" && topics.events) out.push(Object.assign(eventRemindMessage(ev, lang), { kind: "event", urgency: "high", ttl: 3600 }));
+    if (ev.kind === "event" && topics.events) out.push(Object.assign(bothEvent(ev), { kind: "event", urgency: "high", ttl: 3600 }));
   });
   /* 6. announcements, and moved games (a game reminded in this batch already shows its new time) */
   events.forEach(ev => {
-    if (ev.kind === "news") { if (topics.news) out.push(Object.assign(eventMessage(ev, lang), { kind: "news", urgency: "high", ttl: 24 * 3600 })); return; }
+    if (ev.kind === "news") { if (topics.news) out.push(Object.assign(bothNews(ev), { kind: "news", urgency: "high", ttl: 24 * 3600 })); return; }
     if (ev.kind !== "sched" || !topics.sched) return;
     const f = mine(ev); if (!f.length || covered.has(ev.id)) return;
     out.push(Object.assign(eventMessage(ev, lang, f), { kind: ev.kind, urgency: "normal", ttl: 6 * 3600 }));

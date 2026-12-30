@@ -19,7 +19,7 @@
    BUMP `VER` whenever you deploy a new index.html. That wipes the old cache
    on every visitor's phone and pulls the new files down.
    ========================================================================== */
-const VER   = 'snf27-v19';
+const VER   = 'snf27-v20';
 const CACHE = 'snf-cache-' + VER;
 
 /* Files that make up the app. Everything here is saved on first visit. */
@@ -59,7 +59,7 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (k) {
-        if (k !== CACHE) return caches.delete(k);   // drop old versions
+        if (k !== CACHE && k !== 'snf-notes') return caches.delete(k);   // drop old versions
       }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -169,22 +169,29 @@ self.addEventListener('push', function (e) {
 /* tapping an alert opens the guide (or brings the open one to the front) */
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
-  const url = new URL((e.notification.data && e.notification.data.url) || './', self.location.origin).href;
-  e.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
+  let url = new URL((e.notification.data && e.notification.data.url) || './', self.location.origin).href;
+  /* an update or daily message: the guide shows the whole text (a phone may cut it short) */
+  /* kept in this phone's own cache, never in the address, so a link can't show made-up text */
+  let note = null, keep = Promise.resolve();
+  if (/[?&]note=1(&|$)/.test(url)) {
+    note = { t: String(e.notification.title || '').slice(0, 200), b: String(e.notification.body || '').slice(0, 2500) };
+    const nid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    url += '&nid=' + nid;
+    keep = caches.open('snf-notes').then(function (c) { return c.put('./__note/' + nid, new Response(JSON.stringify(note), { headers: { 'content-type': 'application/json' } })); }).catch(function () {});
+  }
+  e.waitUntil(keep.then(function () { return self.clients.matchAll({ type: 'window', includeUncontrolled: true }); }).then(function (cs) {
       for (let i = 0; i < cs.length; i++) {
         const c = cs[i];
         if (c.url.indexOf(self.location.origin) === 0 && 'focus' in c) {
           /* a game reminder carries the gym's address: the open guide shows the directions choice */
           let dir = '';
           try { dir = new URL(url).searchParams.get('dir') || ''; } catch (_) {}
-          c.postMessage({ snf: 'push', dir: dir });
+          c.postMessage({ snf: 'push', dir: dir, note: note });
           return c.focus();
         }
       }
       return self.clients.openWindow ? self.clients.openWindow(url) : null;
-    })
-  );
+    }));
 });
 
 /* the browser replaced this phone's push address by itself: move the teams and topics to the new

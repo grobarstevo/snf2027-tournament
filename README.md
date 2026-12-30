@@ -73,6 +73,8 @@ How it works:
 
 **Tournament week** (Updates tab, "Days from start"): leave Send date blank and write a number of days from the first date on the Days tab (-6 … 0 … 2), or Last / Last+1 for the last date and the day after. The whole week moves by itself when the Days tab changes; with no dates there, those rows wait. Never more than one update a day: if two rows land on the same date, only the first goes.
 
+**Languages** (Stevo, Dec 30): game reminders, final scores, finals and new champions are in English on every phone. Updates, daily messages, facts, news and gatherings carry English first and then Serbian in Latin letters, in one message, whatever language the phone picked; a row or news line with no Serbian goes in English only. A tapped update opens the guide with the whole text (the service worker keeps it in the phone's own cache), since phones cut long alerts short.
+
 **What rides along with every update:** today's gatherings from the Events tab (those still to come), "What's changed" since the last update (a new, moved or removed event; a new address or entrance in the Places tab; a change counts only when two sheet reads 10 minutes apart both show it), and approved lines from the News tab (News (English), News (Serbian), Approved; each line goes once). If an update's own text isn't ready and no fact is left, a short "latest news" message goes only when there is something of these to say.
 
 | Facts | Fact (English), Fact (Serbian), Approved, Source | The 2023 champions…, …, Yes, nba.com/… |
@@ -104,7 +106,7 @@ Everything below is marked `TEMPLATE` in `index.html`.
 | Hotels and shuttles | `ROUTES`, `HOTEL_CITY` | Empty; the tab links to snfchicago.com/lodging until routes are set. |
 | Picnic and food, rules | `I18N` keys `soc_soon`, `rules_note` | Placeholders; the Picnic tab links to snfchicago.com/weekend-schedule. |
 | Saved copy | `data/games.csv`, `data/teams.csv` | 2026 games. Replace with a CSV download of the 2027 Games and Teams tabs. |
-| Offline cache | `VER` in `sw.js` | `snf27-v19`. Bump it on every deploy so phones pick up the new version. |
+| Offline cache | `VER` in `sw.js` | `snf27-v20`. Bump it on every deploy so phones pick up the new version. |
 
 ## Tests
 

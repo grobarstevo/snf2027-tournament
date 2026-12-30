@@ -282,6 +282,8 @@ details.tsched .trow:first-of-type{border-top:1px dashed var(--dash);margin-top:
 .welcome,.sponsor{padding:18px 16px}
 /* ---------- SNF lodge history ---------- */
 .lodgecard{padding:18px 16px}
+.notetitle{font-size:18px;font-weight:800;color:var(--navy);margin:6px 0 0;line-height:1.3}
+.notebody{white-space:pre-line;font-size:15px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
 .snfhist{background:#f6f8fb;border-left:3px solid var(--navy);border-radius:6px;padding:10px 12px;margin:4px 0 12px}
 .snfhist h3{font-size:14px;font-weight:800;color:var(--navy);margin:0 0 6px}
 .snfhist p{font-size:13.5px;line-height:1.6;color:#4a5766;margin:0 0 8px}
@@ -994,6 +996,16 @@ body.inner .hero,body.inner .ticker{display:none}
     </div>
     <div class="instbody alr" id="alrBody"></div>
     <button type="button" class="instlater" id="alrDone" onclick="closeAlerts()">Done</button>
+  </div>
+</div>
+<div class="instpop" id="notePop" role="dialog" aria-modal="true" aria-labelledby="noteTitle" hidden>
+  <div class="instbox">
+    <div class="insthead">
+      <div class="insttop"><span></span><button type="button" class="instx" id="noteClose" onclick="closeNote()" aria-label="Close">✕</button></div>
+      <h2 id="noteTitle" class="notetitle"></h2>
+    </div>
+    <div class="instbody notebody" id="noteBody"></div>
+    <button type="button" class="instlater" id="noteDone" onclick="closeNote()">OK</button>
   </div>
 </div>
 <script src="engine.js"></script>
@@ -1882,6 +1894,26 @@ function closeAlerts(keep){
  if(!keep&&PUSH.ret&&PUSH.ret.focus){try{PUSH.ret.focus({preventScroll:true});}catch(e){}}
  PUSH.ret=null;
 }
+/* a tapped update or daily message: show its whole text, English and Serbian (phones cut long alerts short) */
+function noteOpen(){var p=document.getElementById("notePop");return !!(p&&!p.hidden);}
+function openNote(t,b){
+ var p=document.getElementById("notePop");if(!p)return;
+ t=String(t||"").slice(0,200);b=String(b||"").slice(0,2500);if(!b)return;
+ if(alrOpen())closeAlerts(true);if(instOpen())closeInstall();
+ document.getElementById("noteTitle").textContent=t;document.getElementById("noteBody").textContent=b;
+ PUSH.ret=document.activeElement;p.hidden=false;p.classList.add("on");
+ document.documentElement.classList.add("noscroll");
+ Array.prototype.forEach.call(document.body.children,function(el){if(el!==p&&el.tagName!=="SCRIPT")el.setAttribute("inert","");});
+ try{setTimeout(function(){var g=document.getElementById("noteDone");if(g)g.focus();},30);}catch(e){}
+}
+function closeNote(){
+ var p=document.getElementById("notePop");if(!p||p.hidden)return;
+ p.classList.remove("on");p.hidden=true;
+ if(!webOpen()&&!instOpen()&&!alrOpen())document.documentElement.classList.remove("noscroll");
+ Array.prototype.forEach.call(document.body.children,function(el){el.removeAttribute("inert");});
+ if(PUSH.ret&&PUSH.ret.focus){try{PUSH.ret.focus({preventScroll:true});}catch(e){}}
+ PUSH.ret=null;
+}
 function alertsToInstall(){closeAlerts(true);openInstall();}
 function installToAlerts(){closeInstall();openAlerts();}
 /* Home card: one tap to install (Android/desktop Chrome hand over their own
@@ -1907,6 +1939,7 @@ document.addEventListener("click",function(e){if(e.target&&e.target.id==="alertP
 window.addEventListener("appinstalled",function(){try{renderAppCard();}catch(e){}});
 /* a new score alert arrived while the app is open: pull the new scores now */
 try{if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.snf==="push"&&window.fetch){try{syncNow();}catch(_){}
+ var nt=e.data.note;if(nt&&typeof nt.b==="string"){try{openNote(nt.t,nt.b);}catch(_){}}
  var q=typeof e.data.dir==="string"?e.data.dir.replace(/[<>]/g,"").slice(0,240):"";if(q){try{var p=getPref();if(p)openUrl(urlFor(p,q));else go(q);}catch(_){}}}});}catch(e){}
 /* ================= SHARE (top bar, next to the language flags) ================= */
 const SHARE_URL="https://snf2027.netlify.app/";
@@ -3104,6 +3137,9 @@ try{
     carries &dir=<place, address>: show the directions choice (Google, Waze, Apple) for it. */
  if(/[?&]from=push(&|$)/.test(location.search)){
   var dirQ="";try{var dm=/[?&]dir=([^&#]*)/.exec(location.search);dirQ=dm?decodeURIComponent(dm[1].replace(/\+/g," ")).replace(/[<>]/g,"").slice(0,240):"";}catch(e){}
+  /* the tapped message's text waits in this phone's own cache (the service worker put it there) */
+  var nidM=/[?&]nid=([a-z0-9]{6,20})(&|$)/.exec(location.search);
+  if(nidM&&window.caches){var nk="./__note/"+nidM[1];caches.open("snf-notes").then(function(c){return c.match(nk).then(function(r){if(!r)return;c.delete(nk);return r.json().then(function(n){setTimeout(function(){try{openNote(n.t,n.b);}catch(e){}},300);});});}).catch(function(){});}
   try{history.replaceState(null,"",location.pathname+(location.hash||""));}catch(e){}
   if(dirQ)setTimeout(function(){try{SHEET_RETURN=null;var p=getPref();if(p){location.href=urlFor(p,dirQ);}else go(dirQ);}catch(e){}},300);
  }
@@ -3120,7 +3156,7 @@ try{
  }
 }catch(e){}
 document.addEventListener("keydown",function(e){
- if(e.key==="Escape"){if(moreOpen()){closeMore();return;}if(alrOpen()){closeAlerts();return;}if(instOpen()){closeInstall();return;}if(webOpen()){closeWeb();return;}closeSheet();return;}
+ if(e.key==="Escape"){if(noteOpen()){closeNote();return;}if(moreOpen()){closeMore();return;}if(alrOpen()){closeAlerts();return;}if(instOpen()){closeInstall();return;}if(webOpen()){closeWeb();return;}closeSheet();return;}
  if(instOpen()||alrOpen()||moreOpen())return;
  if(webOpen()){
   /* keep Tab inside the pop-up */
