@@ -82,6 +82,20 @@ a{color:var(--red-d)}
 .langpick button.on{background:var(--navy);color:#fff}
 .sharebtn{display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:6px;width:34px;height:34px;background:#fff;border:1px solid var(--line);border-radius:6px;color:var(--navy);cursor:pointer;padding:0}
 .sharebtn svg{width:17px;height:17px;display:block}
+.bellbtn{position:relative;overflow:visible}
+.nbub{position:absolute;top:-7px;right:-7px;box-sizing:border-box;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#fff;color:var(--red,#C8102E);font-weight:800;font-size:12.5px;line-height:16px;font-variant-numeric:lining-nums tabular-nums;text-align:center;border:2px solid var(--red,#C8102E);pointer-events:none}
+.ibhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 6px}
+.ibhead b{font-size:15px;color:var(--navy)}
+.ibl{list-style:none;margin:0 0 6px;padding:0;max-height:46vh;overflow:auto;border-top:1px solid var(--line)}
+.ibi{position:relative;display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:#5a6676;font:inherit;padding:10px 6px 10px 24px;min-height:44px;cursor:pointer}
+.ibi:hover{background:#f6f8fb}
+.ibi b{display:block;font-weight:500;overflow-wrap:anywhere;font-size:15px}
+.ibi .ibt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.4;white-space:pre-line}
+.ibi small{display:block;font-size:12.5px;margin-top:3px}
+.ibi.new{color:var(--ink)}.ibi.new b{font-weight:800}
+.ibi.new::before{content:"";position:absolute;left:6px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--red,#C8102E)}
+.ibhow{font-size:12.5px;color:#5a6676;margin:0 0 12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sharetoast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);background:var(--navy);color:#fff;font-size:13px;font-weight:700;padding:9px 14px;border-radius:6px;box-shadow:0 6px 18px rgba(9,18,35,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:95;max-width:calc(100% - 28px);text-align:center}
 .sharetoast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:400px){.brandbar .wrap{gap:8px}.langpick button{padding:4px 6px}.sharebtn{margin-left:4px;width:32px}}
@@ -717,6 +731,7 @@ body.inner .hero,body.inner .ticker{display:none}
       <button type="button" data-lang="sr-Cyrl" onclick="setLang('sr-Cyrl')"><svg viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#C6363C"/><rect y="4" width="18" height="4" fill="#0C4076"/><rect y="8" width="18" height="4" fill="#fff"/></svg>СР</button>
   </div>
   <button type="button" id="shareBtn" class="sharebtn" onclick="shareApp()" aria-label="Share this app" title="Share this app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></button>
+  <button type="button" id="bellBtn" class="sharebtn bellbtn" onclick="openAlerts()" aria-label="Alerts" title="Alerts"><svg class="ni" aria-hidden="true"><use href="#i-bell"/></svg></button>
 </div></div>
 <div class="flag"></div>
 <header class="hero">
@@ -1201,7 +1216,7 @@ function srName(s){if(LANG!=="sr-Cyrl"||!s)return s;return toCyrillic(String(s).
 function coachLine(s){if(!isSr()||!s)return s;var out=String(s).replace(/^\s*Coaches\s*:/i,"Treneri:").replace(/^\s*Coach\s*:/i,"Trener:");return LANG==="sr-Cyrl"?toCyrillic(out.replace(/ic\b/g,"ić")):out;}
 /* Shuttle route colour names (data is UPPERCASE). */
 function routeName(n){if(!isSr()||!n)return n;var m={"RED SHUTTLE":"CRVENI PREVOZ","BLUE SHUTTLE":"PLAVI PREVOZ","WHITE SHUTTLE":"BELI PREVOZ","GOLD SHUTTLE":"ZLATNI PREVOZ"};var s=m[String(n).toUpperCase()]||n;return LANG==="sr-Cyrl"?toCyrillic(s):s;}
-function setLang(l){LANG=l;try{localStorage.setItem("snfLang",l);}catch(e){}applyLang();try{if(alertsOn()&&PP.lang!==LANG){PUSH.msg="";queueAlertSave();}}catch(e){}}
+function setLang(l){LANG=l;try{localStorage.setItem("snfLang",l);}catch(e){}applyLang();try{ibDraw();}catch(e){}try{if(alertsOn()&&PP.lang!==LANG){PUSH.msg="";queueAlertSave();}}catch(e){}}
 function applyLang(){
  try{document.documentElement.lang=(LANG==="sr-Cyrl"?"sr-Cyrl":LANG==="sr-Latn"?"sr-Latn":"en");}catch(e){}
  try{document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(I18N[k])el.innerHTML=t(k);});}catch(e){}
@@ -1813,7 +1828,7 @@ function renderAlerts(){
  var sb=document.getElementById("alrSub");if(sb)sb.textContent=L("Follow as many teams as you like, in any division. Your choices stay on this phone: no account, no email.","Pratite koliko god ekipa želite, iz bilo koje kategorije. Izbor ostaje na ovom telefonu: bez naloga i bez e-pošte.");
  var dn=document.getElementById("alrDone");if(dn)dn.textContent=L("Done","Gotovo");
  var focusSearch=document.activeElement&&document.activeElement.id==="alrQ";
- b.innerHTML='<div id="alrState"></div><div id="alrPick">'+
+ b.innerHTML='<div id="ibx">'+ibHtml()+'</div><div id="alrState"></div><div id="alrPick">'+
   '<p class="instkick alrsec">'+L("What to send","Šta da vam šaljemo")+'</p>'+
   topicRow("remind",L("1 hour before my teams play: gym, address and court","Sat vremena pre utakmica mojih ekipa: sala, adresa i teren"))+
   topicRow("results",L("Final scores for my teams","Konačni rezultati mojih ekipa"))+
@@ -1914,6 +1929,62 @@ function closeNote(){
  if(PUSH.ret&&PUSH.ret.focus){try{PUSH.ret.focus({preventScroll:true});}catch(e){}}
  PUSH.ret=null;
 }
+/* ---- the bell's number and this phone's list of alerts (Dec 30, like the HRSOC app) ----
+   The service worker keeps the list in this phone's own cache (sw.js): what this phone was sent, newest first.
+   Opening one, here or from the phone's screen, marks it read; Mark all read clears the rest; swiping one
+   off the screen leaves it unread. Each phone keeps its own count and starts at zero. */
+var IB={last:0,items:[]};
+function ibUnread(){var n=0;IB.items.forEach(function(x){if(!x.r)n++;});return n;}
+function ibLoad(){
+ if(!window.caches)return Promise.resolve(IB);
+ return caches.open("snf-notes").then(function(c){return c.match("./__inbox");}).then(function(r){return r?r.json():null;})
+  .then(function(j){if(j&&Array.isArray(j.items))IB=j;ibDraw();return IB;}).catch(function(){return IB;});
+}
+function ibSave(){
+ if(!window.caches)return Promise.resolve();
+ return caches.open("snf-notes").then(function(c){return c.put("./__inbox",new Response(JSON.stringify(IB),{headers:{"content-type":"application/json"}}));}).catch(function(){});
+}
+function ibDraw(){
+ var n=ibUnread(),b=document.getElementById("bellBtn");
+ if(b){var o=b.querySelector(".nbub");if(o)o.remove();if(n)b.insertAdjacentHTML("beforeend",'<span class="nbub" aria-hidden="true">'+(n>99?"99+":n)+'</span>');
+  var lab=L("Alerts","Obaveštenja")+(n?", "+L("{n} unread","Nepročitano: {n}").replace("{n}",n):"");b.setAttribute("aria-label",lab);b.title=lab;}
+ var l=document.getElementById("ibx");if(l)l.innerHTML=ibHtml();
+ try{if(navigator.setAppBadge)(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(function(){});}catch(e){}
+}
+function ibWhen(at){
+ try{var d=new Date(at);return d.toLocaleString(LANG==="en"?"en-US":"sr-Latn-RS",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",hour12:LANG==="en"});}catch(e){return "";}
+}
+function ibHtml(){
+ if(!IB.items.length)return "";
+ var n=ibUnread(),h='<div class="ibhead"><b role="status">'+(n?esc(L("{n} unread","Nepročitano: {n}").replace("{n}",n)):esc(L("Nothing unread","Nema nepročitanih")))+'</b>'+
+  (n?'<button type="button" class="altbtn" onclick="ibReadAll()">'+esc(L("Mark all read","Sve pročitano"))+'</button>':"")+'</div><ul class="ibl">';
+ IB.items.forEach(function(x){
+  h+='<li><button type="button" class="ibi'+(x.r?"":" new")+'" onclick="ibOpen('+Number(x.i)+')">'+(x.r?"":'<span class="vh">'+esc(L("Unread","Nepročitano"))+': </span>')+
+   '<b>'+esc(x.t)+'</b>'+(x.b?'<span class="ibt">'+esc(x.b)+'</span>':"")+'<small>'+esc(ibWhen(x.at))+'</small></button></li>';
+ });
+ return h+'</ul><p class="ibhow">'+esc(L("Open an alert to clear it. Swiping it off your screen leaves it here. Each device keeps its own count.","Otvorite obaveštenje i ono više neće biti nepročitano. Ako ga samo sklonite sa ekrana, ostaje ovde. Svaki uređaj broji za sebe."))+'</p>';
+}
+/* ids: these alerts; all: everything now in the list. Also off the phone's own screen, so its dot goes too. */
+function ibRead(ids,all){
+ IB.items.forEach(function(x){if(all||ids.indexOf(x.i)>=0)x.r=1;});
+ ibDraw();ibSave();
+ try{navigator.serviceWorker.getRegistration().then(function(g){return g&&g.getNotifications?g.getNotifications():[];}).then(function(a){a.forEach(function(m){var i=m.data&&Number(m.data.i);if(all||(i&&ids.indexOf(i)>=0))m.close();});}).catch(function(){});}catch(e){}
+}
+function ibReadAll(){ibRead([],true);var g=document.getElementById("alrDone");if(g)g.focus();}
+/* opening one from the list does what tapping it on the phone's screen does */
+function ibOpen(i){
+ var x=null;IB.items.forEach(function(y){if(y.i===i)x=y;});if(!x)return;
+ ibRead([i]);ibShow(x);
+}
+function ibShow(x){
+ var u=String(x.u||""),dm=/[?&]dir=([^&#]*)/.exec(u),dir="";
+ try{dir=dm?decodeURIComponent(dm[1].replace(/\+/g," ")).replace(/[<>]/g,"").slice(0,240):"";}catch(e){}
+ if(dir){closeAlerts(true);try{var p=getPref();if(p)openUrl(urlFor(p,dir));else go(dir);}catch(e){}return;}
+ var hm=/#([a-z]+)$/.exec(u),tab=null;if(hm)for(var k in TABHASH)if(TABHASH[k]===hm[1]&&hm[1])tab=k;
+ if(tab&&!/[?&]note=1/.test(u)){closeAlerts(true);goTab(tab);return;}
+ openNote(x.t,x.b);
+}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")ibLoad();});
 function alertsToInstall(){closeAlerts(true);openInstall();}
 function installToAlerts(){closeInstall();openAlerts();}
 /* Home card: one tap to install (Android/desktop Chrome hand over their own
@@ -1939,7 +2010,7 @@ document.addEventListener("click",function(e){if(e.target&&e.target.id==="alertP
 window.addEventListener("appinstalled",function(){try{renderAppCard();}catch(e){}});
 /* a new score alert arrived while the app is open: pull the new scores now */
 try{if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.snf==="push"&&window.fetch){try{syncNow();}catch(_){}
- var nt=e.data.note;if(nt&&typeof nt.b==="string"){try{openNote(nt.t,nt.b);}catch(_){}}
+ if(e.data.inbox){var wi=Number(e.data.i)||0;ibLoad().then(function(){if(!wi||e.data.dir)return;var x=null;IB.items.forEach(function(y){if(y.i===wi)x=y;});if(x&&/[?&]note=1/.test(x.u))openNote(x.t,x.b);});}
  var q=typeof e.data.dir==="string"?e.data.dir.replace(/[<>]/g,"").slice(0,240):"";if(q){try{var p=getPref();if(p)openUrl(urlFor(p,q));else go(q);}catch(_){}}}});}catch(e){}
 /* ================= SHARE (top bar, next to the language flags) ================= */
 const SHARE_URL="https://snf2027.netlify.app/";
@@ -3137,14 +3208,14 @@ try{
     carries &dir=<place, address>: show the directions choice (Google, Waze, Apple) for it. */
  if(/[?&]from=push(&|$)/.test(location.search)){
   var dirQ="";try{var dm=/[?&]dir=([^&#]*)/.exec(location.search);dirQ=dm?decodeURIComponent(dm[1].replace(/\+/g," ")).replace(/[<>]/g,"").slice(0,240):"";}catch(e){}
-  /* the tapped message's text waits in this phone's own cache (the service worker put it there) */
-  var nidM=/[?&]nid=([a-z0-9]{6,20})(&|$)/.exec(location.search);
-  if(nidM&&window.caches){var nk="./__note/"+nidM[1];caches.open("snf-notes").then(function(c){return c.match(nk).then(function(r){if(!r)return;c.delete(nk);return r.json().then(function(n){setTimeout(function(){try{openNote(n.t,n.b);}catch(e){}},300);});});}).catch(function(){});}
+  /* a tapped update or daily message: its whole text, from this phone's own list (never from the address) */
+  var tapI=/[?&]i=(\d{1,9})(&|$)/.exec(location.search);
+  if(tapI&&!dirQ){var ti=Number(tapI[1]);ibLoad().then(function(){var x=null;IB.items.forEach(function(y){if(y.i===ti)x=y;});if(x&&/[?&]note=1/.test(x.u))setTimeout(function(){try{openNote(x.t,x.b);}catch(e){}},300);});}
   try{history.replaceState(null,"",location.pathname+(location.hash||""));}catch(e){}
   if(dirQ)setTimeout(function(){try{SHEET_RETURN=null;var p=getPref();if(p){location.href=urlFor(p,dirQ);}else go(dirQ);}catch(e){}},300);
  }
 }catch(e){}
-try{renderAppCard();setTimeout(checkAlertSub,4000);}catch(e){}
+try{renderAppCard();setTimeout(checkAlertSub,4000);ibLoad();}catch(e){}
 /* keep a shared team link's address plain, and open on the tab in the address */
 try{
  if(/[?&]team=/.test(location.search))window.history.replaceState(window.history.state,"",location.pathname+(location.hash||""));

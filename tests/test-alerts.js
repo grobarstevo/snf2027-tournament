@@ -75,7 +75,7 @@ const posts = (calls, a) => calls.filter(c => c[0] === "/api/push/" + a);
   ok(/addEventListener\('push'/.test(sw) && /showNotification/.test(sw), "service worker shows push alerts");
   ok(/addEventListener\('notificationclick'/.test(sw) && /openWindow/.test(sw), "tapping an alert opens the guide");
   ok(/url\.pathname\.indexOf\('\/api\/'\) === 0\) return/.test(sw), "service worker leaves /api/ alone");
-  ok(/const VER\s*=\s*'snf27-v20'/.test(sw), "service worker version bumped");
+  ok(/const VER\s*=\s*'snf27-v21'/.test(sw), "service worker version bumped");
   ok(/small bell in the address bar/.test(rd("index.html")) && /if\(!asked\)return;/.test(rd("index.html")), "a permission question that never comes doesn't leave the button stuck");
 
   /* 2. Home card: Install button + Score alerts */
@@ -181,7 +181,49 @@ const posts = (calls, a) => calls.filter(c => c[0] === "/api/push/" + a);
     ok(np && !np.hidden && txt(document.getElementById("noteTitle")) === "🏀 Game day!" && /English text\.[\s\S]*Srpski tekst\./.test(txt(document.getElementById("noteBody"))), "a tapped update opens with its whole text");
     run("closeNote()");
     ok(np.hidden, "and closes");
-    ok(/caches\.open\("snf-notes"\)/.test(fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8")) && !/[?&]b=/.test(fs.readFileSync(path.join(__dirname, "..", "sw.js"), "utf8")), "the text comes from the phone's cache, not the address");
+    ok(/caches\.open\("snf-notes"\)/.test(fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8")) && !/[?&]b=/.test(fs.readFileSync(path.join(__dirname, "..", "sw.js"), "utf8")), "the text comes from the phone's own list, not the address");
+  }
+
+  /* 3d. the bell's number and this phone's list (sw.js keeps it, the guide shows it) */
+  {
+    const store = {}, shown = [], told = [], badge = [];
+    let L = {};
+    class Res { constructor(t) { this.t = t; } json() { return Promise.resolve(JSON.parse(this.t)); } }
+    const cacheObj = { match: async k => (store[k] ? new Res(store[k]) : undefined), put: async (k, r) => { store[k] = r.t; } };
+    const sb = { self: { addEventListener: (t, f) => L[t] = f, location: { origin: "https://x" }, navigator: { setAppBadge: async n => badge.push(n), clearAppBadge: async () => badge.push(0) },
+        registration: { showNotification: async (t, o) => shown.push({ t, o }) },
+        clients: { matchAll: async () => [{ url: "https://x/", focus: () => 1, postMessage: m => told.push(m) }], openWindow: async u => told.push({ open: u }) } },
+      caches: { open: async () => cacheObj }, Response: function (t) { this.t = t; }, URL, Promise, console, setTimeout, fetch: async () => ({}) };
+    vm.createContext(sb); vm.runInContext(sw, sb);
+    const push = d => { let p; L.push({ data: { json: () => d }, waitUntil: x => p = x }); return p; };
+    await push({ title: "🏀 Final · 40 & Over", body: "HRSOC 43, Tesla 36", tag: "r-1", url: "/?from=push" });
+    await push({ title: "Game day!", body: "Good luck.\n\nSrećno.", tag: "news-1", url: "/?from=push&note=1" });
+    let ib = JSON.parse(store["./__inbox"]);
+    ok(ib.items.length === 2 && ib.items[0].t === "Game day!" && badge[badge.length - 1] === 2 && shown[1].o.data.i === 2, "each alert goes in this phone's list, newest first; the icon shows 2");
+    await push({ title: "✏️ Score corrected", body: "HRSOC 44, Tesla 36", tag: "r-1", url: "/?from=push" });
+    ib = JSON.parse(store["./__inbox"]);
+    ok(ib.items.length === 2 && ib.items[0].t === "✏️ Score corrected" && !ib.items.some(x => x.b === "HRSOC 43, Tesla 36"), "a corrected score takes the old one's place");
+    let p; L.notificationclick({ notification: { close() {}, data: { url: "/?from=push&note=1", i: 2 } }, waitUntil: x => p = x }); await p;
+    ib = JSON.parse(store["./__inbox"]);
+    ok(ib.items.find(x => x.i === 2).r === 1 && badge[badge.length - 1] === 1 && told.some(m => m.i === 2 && m.inbox), "tapping an alert on the phone's screen marks it read; the icon shows 1");
+    ok(!L.notificationclose, "swiping an alert away doesn't mark it read");
+    /* the guide's bell and list */
+    const { document, run } = boot();
+    run("IB=" + JSON.stringify(ib) + ";ibDraw()");
+    const bub = document.querySelector("#bellBtn .nbub");
+    ok(bub && txt(bub) === "1" && /1 unread/.test(document.getElementById("bellBtn").getAttribute("aria-label")), "the bell shows 1, and says so to screen readers");
+    run("openAlerts()");
+    const items = document.querySelectorAll("#ibx .ibi");
+    ok(items.length === 2 && items[0].classList.contains("new") && !items[1].classList.contains("new") && /Mark all read/.test(txt(document.getElementById("ibx"))), "the alerts sheet lists them, unread first in bold, with Mark all read");
+    run("ibOpen(" + ib.items[0].i + ")");
+    ok(!document.querySelector("#bellBtn .nbub") && run("ibUnread()") === 0, "opening one from the list clears it");
+    run("IB.items.forEach(function(x){x.r=0});ibDraw();ibReadAll()");
+    ok(run("ibUnread()") === 0 && /Nothing unread/.test(txt(document.getElementById("ibx"))), "Mark all read clears the rest");
+    run("closeNote();closeAlerts();ibShow(IB.items[1])");
+    ok(!document.getElementById("notePop").hidden && /Srećno/.test(txt(document.getElementById("noteBody"))), "an update opens with its whole text, both languages");
+    run("closeNote();setLang('sr-Latn');IB.items[0].r=0;ibDraw()");
+    ok(/Nepročitano: 1/.test(document.getElementById("bellBtn").getAttribute("aria-label")), "the bell's words follow the language picked");
+    run("setLang('en')");
   }
 
   /* 4. the other phones and answers */
