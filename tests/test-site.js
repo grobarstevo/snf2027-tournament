@@ -309,7 +309,7 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     const card = document.getElementById("lodgeHistory");
     ok(card && card.previousElementSibling === document.getElementById("sponsor") && card.closest("#tab-ours"), "Lodge History card sits right under the sponsor card on Home");
     const nums = [...document.querySelectorAll("#lodgeList .lodge .pnum")].map(e => +e.textContent.replace("#", ""));
-    ok(nums.length === 79 && nums.every((n, i) => !i || n > nums[i - 1]), "79 lodges, in lodge-number order (" + nums.join(",") + ")");
+    ok(nums.length === 90 && nums.every((n, i) => !i || n > nums[i - 1]), "90 lodges, in lodge-number order (" + nums.join(",") + ")");
     ok([2, 4, 8, 19, 20, 57, 59, 66, 67, 68, 69, 76, 78, 85, 87, 91, 112, 113, 125, 138, 142, 163, 174, 179, 192, 211, 241, 248, 252].every(n => nums.includes(n)), "the 29 lodges added from the sheet are listed");
     ok([22, 29, 101, 116, 144, 176].every(n => nums.includes(n)), "the six sheet-confirmed lodges are listed");
     { const nm = n => { const li = [...document.querySelectorAll("#lodgeList .lodge")].find(l => l.querySelector(".pnum").textContent === "#" + n); return li ? txt(li) : ""; }; ok(/Djurdjevdanski Uranak/.test(nm(171)) && /St\. Nicholas/.test(nm(231)) && /Serbian Cultural Society “Lovchen”/.test(nm(57)) && /Svetozar Miletich/.test(nm(101)) && /Ostrog/.test(nm(144)), "new lodge names show (171, 231, 57, 101, 144)"); }
@@ -324,9 +324,11 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
     ok([86, 124, 195].every(n => nums.includes(n)), "the cathedral's lodges 086, 124 and 195 are listed");
     ok([36, 52].every(n => nums.includes(n)), "lodges 36 Butte and 52 Lackawanna are listed");
     ok([64, 74, 88, 129, 137, 141, 151, 166, 237, 242].every(n => nums.includes(n)), "the ten lodges added Dec 29 are listed");
-    ok([15, 79, 108, 1, 208, 25, 118].every(n => !nums.includes(n)), "older sheet rows not yet added stay out");
+    ok([1, 15, 25, 75, 79, 95, 108, 109, 118, 208, 210].every(n => nums.includes(n)), "the eleven older sheet lodges are listed");
+    { const li = n => txt([...document.querySelectorAll("#lodgeList .lodge")].find(l => l.querySelector(".pnum").textContent === "#" + n));
+      ok([15, 108].every(n => /Cathedral · Parma, OH/.test(li(n))) && /Church · Broadview Heights, OH/.test(li(79)), "Cleveland's two St. Sava parishes are kept apart"); }
     ok([...document.querySelectorAll("#lodgeList .lodge")].filter(li => li.querySelector(".pnum").textContent !== "#57").every(li => { const b = li.querySelector(".laddr"); return b && b.textContent.trim().length > 10; }), "every lodge but 57 (its Alaska church burned down in 1937) shows a church address");
-    ok(/nearest Serbian church/.test(txt(card)) && /See all 79 lodges/.test(txt(card)), "intro and lodge count");
+    ok(/nearest Serbian church/.test(txt(card)) && /See all 90 lodges/.test(txt(card)), "intro and lodge count");
     const hrs = [...document.querySelectorAll("#lodgeList .lodge")].find(li => /#195/.test(txt(li)));
     ok(hrs && /Holy Resurrection Serbian Orthodox Cathedral/.test(txt(hrs)) && /5701 N\. Redwood Drive, Chicago, IL 60631/.test(txt(hrs)), "Lodge 195: Holy Resurrection, 5701 N. Redwood Drive");
     ok(document.querySelector('footer a[href="#lodgeHistory"]'), "footer links to SNF Lodge History");
