@@ -67,9 +67,13 @@ How it works:
 | Days | Day, Date | Fri, 6/11/2027 (one row for each Day used on the Games tab, plus Thu for gatherings) |
 | Places | Code, Name, Address, Entrance, Name (Serbian), Entrance (Serbian) | WHS, Washington High School, 1 Main St, Chicago, IL 60631, Door 8 |
 | Events | Date, Start, End, Event (English), Event (Serbian), Place, Details (English), Details (Serbian), Shuttle (English), Shuttle (Serbian) | 6/10/2027, 7:00 PM, 11:00 PM, Welcome party, Večer dobrodošlice, GROUNDS, … |
-| Updates | Send date, Send time, Title (English), Message (English), Title (Serbian), Message (Serbian), Approved | 1/17/2027, 6:00 PM, … , Yes |
+| Updates | Send date, Send time, Title (English), Message (English), Title (Serbian), Message (Serbian), Approved, Days from start | 1/17/2027, 6:00 PM, … , Yes, (blank) |
 
 **Countdown updates** (Updates tab): each row goes to every phone with announcements on, at its send date and time (Chicago; 6:00 PM when the time is blank), once. A row goes out only when Approved says Yes and nothing in it is still a gap in [square brackets]; an approved row with a gap is listed on the organizer page instead. If a check is missed, a row still goes out up to 6 hours late, never later, so rows added for past dates stay quiet. Serbian columns blank: Serbian phones get the English text.
+
+**Tournament week** (Updates tab, "Days from start"): leave Send date blank and write a number of days from the first date on the Days tab (-6 … 0 … 2), or Last / Last+1 for the last date and the day after. The whole week moves by itself when the Days tab changes; with no dates there, those rows wait. Never more than one update a day: if two rows land on the same date, only the first goes.
+
+**What rides along with every update:** today's gatherings from the Events tab (those still to come), "What's changed" since the last update (a new, moved or removed event; a new address or entrance in the Places tab; a change counts only when two sheet reads 10 minutes apart both show it), and approved lines from the News tab (News (English), News (Serbian), Approved; each line goes once). If an update's own text isn't ready and no fact is left, a short "latest news" message goes only when there is something of these to say.
 
 | Facts | Fact (English), Fact (Serbian), Approved, Source | The 2023 champions…, …, Yes, nba.com/… |
 

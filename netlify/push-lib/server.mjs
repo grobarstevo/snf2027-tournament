@@ -5,7 +5,9 @@
      subs/<sha256 of endpoint>  {sub, follows, topics, lang, dev, created, updated}
      dead/<sha256 of endpoint>  a push address the phone's push service said is gone (404/410):
                                 never signed up again, so the app makes a fresh one
-     state/info                 the Days, Places, Events, Updates and Facts tabs (read every 10 minutes)
+     state/info                 the Days, Places, Events, Updates, Facts and News tabs (read every 10 minutes)
+     state/infoBase             Events and Places as they were at the last update (for "What's changed")
+     state/infoPrev             the sheet read before the current one
      state/reminded             reminders, countdown updates and facts already sent, so none goes out twice
      state/vapid                the VAPID key pair, made once on first use
      state/secret               a random secret the functions use to call each other
@@ -19,7 +21,7 @@
 import { getStore } from "@netlify/blobs";
 import * as webpush from "web-push";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
-import { SHEET_ID, buildTournament, snapshot, diff, messagesFor, testMessage, parseInfo, dueReminders } from "./notify.mjs";
+import { SHEET_ID, buildTournament, snapshot, diff, messagesFor, testMessage, parseInfo, dueReminders, infoSnap } from "./notify.mjs";
 
 export const SUBJECT = "https://snf2027.netlify.app";
 const STORE = "snf-push";
@@ -150,8 +152,9 @@ async function readInfo(force) {
   const s = store(), old = await s.get("state/info", { type: "json" });
   if (!force && old && old.at && Date.now() - old.at < 10 * 60000) return old;
   const get = tab => fetchTab(tab).catch(() => "");
-  const [d, p, e, u, f] = await Promise.all([get("Days"), get("Places"), get("Events"), get("Updates"), get("Facts")]);
-  const info = Object.assign(parseInfo(d, p, e, u, f), { at: Date.now() });
+  const [d, p, e, u, f, n] = await Promise.all([get("Days"), get("Places"), get("Events"), get("Updates"), get("Facts"), get("News")]);
+  const info = Object.assign(parseInfo(d, p, e, u, f, n), { at: Date.now() });
+  if (old) await s.setJSON("state/infoPrev", infoSnap(old));   /* the read before: a change must show in two reads in a row */
   await s.setJSON("state/info", info);
   return info;
 }
@@ -174,13 +177,23 @@ export async function checkSheet(origin, opts) {
     /* reminders: games and gatherings starting in about an hour */
     const info = await readInfo(!!opts.reset);
     const sent = (await s.get("state/reminded", { type: "json" })) || {};
-    const r = dueReminders(cur, info, Date.now(), sent);
+    /* base: the Events and Places tabs as they were when the last update went out */
+    let base = await s.get("state/infoBase", { type: "json" });
+    if (!base && !opts.reset) { base = infoSnap(info); await s.setJSON("state/infoBase", base); }
+    const prev = await s.get("state/infoPrev", { type: "json" });
+    const r = dueReminders(cur, info, Date.now(), sent, { base, prev });
     const events = d.events.concat(opts.reset ? [] : r.events);
     if (r.events.length && !opts.reset) {
       /* facts that went out are kept for good, so none is sent twice; the rest is kept 3 days */
-      const keep = {}; Object.keys(sent).forEach(k => { if (k.startsWith("f|") || Date.now() - sent[k] < 3 * 864e5) keep[k] = sent[k]; });
-      r.events.forEach(e => { keep[e.key] = Date.now(); if (e.factKey) keep[e.factKey] = Date.now(); });   /* marked before sending, so a retry can't send twice */
+      const keep = {}; Object.keys(sent).forEach(k => { if (k.startsWith("f|") || k.startsWith("n|") || Date.now() - sent[k] < 3 * 864e5) keep[k] = sent[k]; });
+      let upd = false;
+      r.events.forEach(e => {   /* marked before sending, so a retry can't send twice */
+        keep[e.key] = Date.now(); if (e.factKey) keep[e.factKey] = Date.now();
+        if (e.dayKey) { keep[e.dayKey] = Date.now(); upd = true; }
+        (e.newsKeys || []).forEach(k => { keep[k] = Date.now(); });
+      });
       await s.setJSON("state/reminded", keep);
+      if (upd) await s.setJSON("state/infoBase", infoSnap(info));   /* the next update reports changes from here */
     }
     result = { ok: true, games: tour.games.length, events: events.length, reminders: opts.reset ? 0 : r.events.length,
       bulk: d.bulk || "", found: d.found || 0, held: r.held.length, heldSample: r.held.slice(0, 5),

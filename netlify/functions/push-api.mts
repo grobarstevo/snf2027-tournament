@@ -13,7 +13,7 @@
      POST /api/push/check        check the sheet now (or start over with reset)   */
 import type { Config, Context } from "@netlify/functions";
 import { store, subId, vapidKeys, sendOne, queueJob, checkSheet, allSubIds, recentLog, sameSecret, markDead, isDead } from "../push-lib/server.mjs";
-import { cleanSubscription, cleanPrefs, testMessage, buildTournament, snapshot, diff, parseInfo, dueReminders, messagesFor } from "../push-lib/notify.mjs";
+import { cleanSubscription, cleanPrefs, testMessage, buildTournament, snapshot, diff, parseInfo, dueReminders, messagesFor, infoSnap } from "../push-lib/notify.mjs";
 
 const json = (o: unknown, status = 200) => Response.json(o, { status, headers: { "cache-control": "no-store" } });
 
@@ -91,9 +91,12 @@ export default async (req: Request, context: Context) => {
     if (!txt(body.games) || !txt(body.teams) || isNaN(at)) return json({ ok: false, error: "needs games, teams and at" }, 400);
     const cur = snapshot(buildTournament(txt(body.games), txt(body.teams)));
     const prev = txt(body.before) ? snapshot(buildTournament(txt(body.before), txt(body.teams))) : null;
-    const info = parseInfo(txt(body.days), txt(body.places), txt(body.events), txt(body.updates), txt(body.facts));
+    const info = parseInfo(txt(body.days), txt(body.places), txt(body.events), txt(body.updates), txt(body.facts), txt(body.news));
+    /* eventsBefore / placesBefore: the tabs as they were at the last update, to show "What's changed" */
+    const base = (txt(body.eventsBefore) || txt(body.placesBefore))
+      ? infoSnap(parseInfo(txt(body.days), txt(body.placesBefore) || txt(body.places), txt(body.eventsBefore) || txt(body.events))) : null;
     const d = prev ? diff(prev, cur) : { events: [] as any[], bulk: "" };
-    const r = dueReminders(cur, info, at, {});
+    const r = dueReminders(cur, info, at, {}, { base });
     const events = d.events.concat(r.events);
     const who = Array.isArray(body.phones) ? body.phones.slice(0, 6) : [{ follows: [], lang: "en" }];
     const phones = who.map((p: any) => {

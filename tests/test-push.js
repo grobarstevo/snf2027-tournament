@@ -262,9 +262,49 @@ const ok = (c, m) => { if (c) pass++; else { fail++; console.log("  ❌ " + m); 
   ok(N.dueReminders(noSnap, fi, Date.parse("2027-01-18T00:05:00Z"), {}).events[0].factKey === undefined, "a ready update goes as written, no fact");
   const two = N.parseInfo("", "", "", UPD.replace('"4/11/2027","10:00 AM","No Serbian","English only","","","yes"', '"2/14/2027","","Same day","Also [GAP]","","",""'), FX);
   fr = N.dueReminders(noSnap, two, Date.parse("2027-02-15T00:05:00Z"), {});
-  ok(fr.events.length === 2 && fr.events[0].factKey !== fr.events[1].factKey, "two rows at the same time: two different facts");
+  ok(fr.events.length === 1, "two rows on the same day: only one message goes");
 
   ok(N.toCyrillic("reklamu za Taco Bell, igrala za UCLA, prvi tim ACC") === "рекламу за Taco Bell, играла за UCLA, први тим ACC", "Cyrillic keeps Taco Bell, UCLA and ACC in Latin letters");
+
+  /* tournament week: daily messages that count from the first day, one a day, with today's
+     gatherings, what changed in the sheet, and approved news */
+  const DUP = '"Send date","Send time","Days from start","Title (English)","Message (English)","Title (Serbian)","Message (Serbian)","Approved"\n' +
+    '"","8:00 AM","-1","Almost here","Tomorrow it starts.","Skoro je tu","Sutra počinje.","Yes"\n' +
+    '"","8:00 AM","0","Day one","Good luck to all teams!","Prvi dan","Srećno svim ekipama!","Yes"\n' +
+    '"6/10/2027","6:00 PM","","Same day","A second one the same day.","","","Yes"\n' +
+    '"","8:00 AM","1","Day two","[DAY TWO NEWS]","Drugi dan","[VESTI]",""\n' +
+    '"","8:00 AM","Last","Finals day","Text","Dan finala","Tekst","Yes"\n' +
+    '"","10:00 AM","Last+1","Thank you","Safe travels home!","Hvala","Srećan put kući!","Yes"';
+  const NEWS = '"News (English)","News (Serbian)","Approved"\n"Extra shuttle added from the hotels.","Dodat je još jedan prevoz od hotela.","Yes"\n"Not yet approved.","Još nije odobreno.",""\n"English only news.","","Yes"';
+  const wk = N.parseInfo(DAYS, PLACES, EVENTS, DUP, "", NEWS);
+  ok(wk.updates.filter(u => u.approved).map(u => u.date).join(",") === "2027-06-09,2027-06-10,2027-06-10,2027-06-12,2027-06-13", "Days from start: counted from the first date on the Days tab; Last and Last+1 from the last date");
+  ok(N.parseInfo(DAYS.replace("6/10/2027", "6/17/2027").replace("6/11/2027", "6/18/2027").replace("6/12/2027", "6/19/2027"), PLACES, EVENTS, DUP).updates[0].date === "2027-06-16", "new dates on the Days tab move the whole week");
+  ok(N.parseInfo("", PLACES, EVENTS, DUP).updates.length === 1, "no dates yet: the week's messages wait (only the row with its own date stays)");
+  let wr = N.dueReminders(noSnap, wk, Date.parse("2027-06-10T13:05:00Z"), {});   /* day one, 8:05 AM Chicago */
+  ok(wr.events.length === 1 && wr.events[0].title.en === "Day one", "day one at 8 AM");
+  let wm = N.messagesFor({ lang: "en" }, wr.events)[0];
+  ok(/Good luck to all teams!\n\nToday: Welcome party at 7:00 PM, Holy Resurrection Serbian Orthodox Cathedral\./.test(wm.body), "today's gathering is added: " + wm.body.split("\n").pop());
+  ok(/News: Extra shuttle added from the hotels\. English only news\./.test(wm.body) && !/Not yet approved/.test(wm.body), "approved news rides along, unapproved stays out");
+  wm = N.messagesFor({ lang: "sr-Cyrl" }, wr.events)[0];
+  ok(/Данас: Вечер добродошлице у 19:00/.test(wm.body) && /Вести: Додат је још један превоз од хотела\. English only news\./.test(wm.body), "in Cyrillic, with English-only news kept as written");
+  const wsent = {}; wr.events.forEach(e => { wsent[e.key] = 1; wsent[e.dayKey] = 1; e.newsKeys.forEach(k => { wsent[k] = 1; }); });
+  ok(N.dueReminders(noSnap, wk, Date.parse("2027-06-11T00:05:00Z"), wsent).events.length === 0, "a second row on the same day never goes");
+  wr = N.dueReminders(noSnap, wk, Date.parse("2027-06-11T13:05:00Z"), wsent);
+  ok(wr.events.length === 1 && wr.events[0].title.en === "📣 SNF Chicago 2027: latest news" && /Today: Friday night entertainment at 6:00 PM/.test(N.messagesFor({ lang: "en" }, wr.events)[0].body), "day two isn't ready and no fact is left: a short message with today's gatherings goes");
+  ok(N.dueReminders(noSnap, N.parseInfo(DAYS, PLACES, "", DUP), Date.parse("2027-06-11T13:05:00Z"), wsent).events.length === 0, "not ready, no fact, nothing today, nothing new: nothing goes");
+  /* what changed since the last update */
+  const snapB = N.infoSnap(N.parseInfo(DAYS, PLACES, EVENTS));
+  const EV2 = EVENTS.replace('"6/11/2027","6:00 PM"', '"6/11/2027","7:00 PM"') + '\n"6/12/2027","9:00 PM","","Farewell dinner","Oproštajna večera","WHS","","","",""';
+  const PL2 = PLACES.replace('"Door 8"', '"Door 3"');
+  const snapA = N.parseInfo(DAYS, PL2, EV2, DUP, "", NEWS);
+  let ch = N.infoChanges(snapB, N.infoSnap(snapA), N.infoSnap(snapA));
+  ok(ch.length === 3 && ch.some(c => c.kind === "moved") && ch.some(c => c.kind === "new") && ch.some(c => c.kind === "door"), "changes found: a moved time, a new event, a new entrance");
+  ok(N.infoChanges(snapB, N.infoSnap(snapA), snapB).length === 0, "a change seen in only one read (still being typed) waits");
+  wr = N.dueReminders(noSnap, snapA, Date.parse("2027-06-11T13:05:00Z"), wsent, { base: snapB, prev: N.infoSnap(snapA) });
+  ok(wr.events.length === 1 && wr.events[0].title.en === "📣 SNF Chicago 2027: latest news", "day two not ready, but something changed: a short news message goes");
+  wm = N.messagesFor({ lang: "en" }, wr.events)[0];
+  ok(/What's changed: Friday night entertainment: now June 11 at 7:00 PM, Holy Resurrection Serbian Orthodox Cathedral\. New: Farewell dinner, June 12 at 9:00 PM, Test High School\. Test High School: the entrance is now Door 3\./.test(wm.body), "changes in plain words: " + wm.body.split("\n").pop());
+  ok(/Izmene: Petak uveče: zabava: sada 11\. jun u 19:00/.test(N.messagesFor({ lang: "sr-Latn" }, wr.events)[0].body), "and in Serbian");
 
   /* phones that are gone */
   ok(N.cleanPrefs({ dev: "iPhone app" }).dev === "iPhone app" && N.cleanPrefs({ dev: "<b>x" }).dev === "Other", "device label: only plain known names");

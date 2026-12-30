@@ -112,7 +112,7 @@ const CYR = [["Lj","Љ"],["LJ","Љ"],["lj","љ"],["Nj","Њ"],["NJ","Њ"],["nj","
  ["a","а"],["b","б"],["v","в"],["g","г"],["d","д"],["đ","ђ"],["e","е"],["ž","ж"],["z","з"],["i","и"],["j","ј"],
  ["k","к"],["l","л"],["m","м"],["n","н"],["o","о"],["p","п"],["r","р"],["s","с"],["t","т"],["ć","ћ"],["u","у"],
  ["f","ф"],["h","х"],["c","ц"],["č","ч"],["š","ш"]];
-const KEEP_LAT = /(https?:\/\/[^\s<]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|app)\b|\b(?:Pee Wee(?: [AB])?(?: Girls)?|Wee Wee|Junior Girls|Junior|Sr Men|Intermediate|Int|Over|WHS|AUX|Main|GO|HRSOC|Taco Bell|UCLA|ACC|LSU)\b|\b[A-Za-z]*[WwQqXxYy][A-Za-z]*\b)/;
+const KEEP_LAT = /(\u2063[^\u2063]*\u2063|https?:\/\/[^\s<]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|app)\b|\b(?:Pee Wee(?: [AB])?(?: Girls)?|Wee Wee|Junior Girls|Junior|Sr Men|Intermediate|Int|Over|WHS|AUX|Main|GO|HRSOC|Taco Bell|UCLA|ACC|LSU)\b|\b[A-Za-z]*[WwQqXxYy][A-Za-z]*\b)/;
 function translitRaw(s) { let out = s; CYR.forEach(m => { out = out.split(m[0]).join(m[1]); }); return out; }
 export function toCyrillic(text) { const parts = String(text).split(KEEP_LAT); for (let i = 0; i < parts.length; i += 2) parts[i] = translitRaw(parts[i]); return parts.join(""); }
 
@@ -155,6 +155,17 @@ const W = {
   test_none:   ["Announcements, finals and gatherings are on. Pick teams in the app to get their game reminders and scores too.", "Obaveštenja organizatora, finala i okupljanja su uključena. Izaberite ekipe u aplikaciji da biste dobijali i podsetnike za njihove utakmice i rezultate."],
   more_t:      ["🏀 {n} updates for your teams", "🏀 Novosti za vaše ekipe: {n}"],
   fact_t:      ["🏀 SNF Chicago 2027: did you know?", "🏀 SNF Čikago 2027: da li ste znali?"],
+  latest_t:    ["📣 SNF Chicago 2027: latest news", "📣 SNF Čikago 2027: najnovije vesti"],
+  today_h:     ["Today:", "Danas:"],
+  today_l:     ["{title} at {time}, {place}", "{title} u {time}, {place}"],
+  changed_h:   ["What's changed:", "Izmene:"],
+  ch_new:      ["New: {title}, {date} at {time}, {place}.", "Novo: {title}, {date} u {time}, {place}."],
+  ch_moved:    ["{title}: now {date} at {time}, {place}.", "{title}: sada {date} u {time}, {place}."],
+  ch_gone:     ["{title} is no longer on the schedule.", "{title} više nije na programu."],
+  ch_addr:     ["{place}: the address is now {addr}.", "{place}: nova adresa je {addr}."],
+  ch_door:     ["{place}: the entrance is now {door}.", "{place}: novi ulaz je {door}."],
+  ch_more:     ["More changes are in the app.", "Ostale izmene su u aplikaciji."],
+  news_h:      ["News:", "Vesti:"],
   fact_b:      ["Looking forward to hosting you in Chicago. Did you know?", "Radujemo se vašem dolasku u Čikago. Da li ste znali?"],
   news_t:      ["📣 SNF Chicago 2027", "📣 SNF Čikago 2027"],
   rem1_t:      ["⏰ {t} plays at {time} · {div}", "⏰ {t} igra u {time} · {div}"],
@@ -213,9 +224,10 @@ export function eventMessage(ev, lang, followed) {
     /* no Serbian text: Serbian phones get the English as written (never spelled in Cyrillic) */
     const english = lang !== "en" && ev.body && !ev.body.sr;
     const pick = (o) => o && (lang === "en" || english ? o.en : o.sr);
-    const conv = (s) => lang === "sr-Cyrl" && !english ? toCyrillic(s) : s;
+    const conv = (s) => (lang === "sr-Cyrl" && !english ? toCyrillic(s) : s).replace(/\u2063/g, "");
     const title = pick(ev.title) ? conv(pick(ev.title)) : say("news_t", {}, english ? "en" : lang);
-    return { title, body: conv(pick(ev.body) || ev.body.en || ""), tag: "news-" + (ev.at || "") };
+    const extra = ev.extra ? (lang === "en" || english ? ev.extra.en : ev.extra.sr) : [];
+    return { title, body: conv([pick(ev.body) || ev.body.en || ""].concat(extra).join("\n\n")), tag: "news-" + (ev.at || "") };
   }
   return null;
 }
@@ -299,8 +311,8 @@ const clock = (min, lang) => {
 const dayKey = d => String(d || "").trim().toUpperCase().slice(0, 3);
 const placeCode = c => (String(c || "").trim().toUpperCase().split(/\s+/)[0] || "").replace(/[^A-Z0-9_-]/g, "");
 
-export function parseInfo(daysCsv, placesCsv, eventsCsv, updatesCsv, factsCsv) {
-  const info = { days: {}, places: { GROUNDS }, events: [], updates: [], facts: [], problems: [], tabs: { days: false, places: false, events: false, updates: false, facts: false } };
+export function parseInfo(daysCsv, placesCsv, eventsCsv, updatesCsv, factsCsv, newsCsv) {
+  const info = { days: {}, places: { GROUNDS }, events: [], updates: [], facts: [], news: [], problems: [], tabs: { days: false, places: false, events: false, updates: false, facts: false, news: false } };
   const prob = (tabName, row, msg) => info.problems.push({ tab: tabName, row, message: msg });
   const days = tab(daysCsv, ["day", "date"]);
   if (days) {
@@ -346,7 +358,14 @@ export function parseInfo(daysCsv, placesCsv, eventsCsv, updatesCsv, factsCsv) {
       const ten = txt("titleenglish"), men = txt("messageenglish"), tsr = txt("titleserbian"), msr = txt("messageserbian");
       if (!men && !msr) return;
       const ok = /^(yes|y|da|x|✓|✔|true|approved|odobreno)$/i.test(txt("approved"));
-      const date = parseDate(r.senddate), t = val(r.sendtime) ? parseTime(r.sendtime) : 18 * 60;
+      /* "Days from start" (e.g. -3, 0, 2) counts from the first date on the Days tab, so the
+         tournament-week messages move by themselves when the dates are set. A Send date wins. */
+      /* "Last" (or "Last+1", "Last-1") counts from the last date instead, e.g. finals day and the day after */
+      const ds = txt("daysfromstart").replace(/−/g, "-").replace(/\s+/g, "");
+      const mS = /^([+-]?\d{1,2})$/.exec(ds), mE = /^last([+-]\d{1,2})?$/i.exec(ds);
+      const rel = mS && firstDay(info) ? addDays(firstDay(info), +mS[1]) : mE && lastDay(info) ? addDays(lastDay(info), +(mE[1] || 0)) : "";
+      const date = parseDate(r.senddate) || rel,
+        t = val(r.sendtime) ? parseTime(r.sendtime) : 18 * 60;
       const gap = /\[[^\]]*\]/.test([ten, men, tsr, msr].join(" "));
       const label = (ten || men).slice(0, 40);
       /* a row that isn't ready still holds its date: a fact goes out then instead */
@@ -371,8 +390,82 @@ export function parseInfo(daysCsv, placesCsv, eventsCsv, updatesCsv, factsCsv) {
       info.facts.push({ row: r._row, key: "f|" + hashText(en), en, sr });
     });
   }
+  const nw = tab(newsCsv, ["newsenglish", "approved"]);
+  if (nw) {
+    info.tabs.news = true;
+    nw.forEach(r => {
+      const en = String(r.newsenglish == null ? "" : r.newsenglish).trim(), sr = String(r.newsserbian == null ? "" : r.newsserbian).trim();
+      if (!en) return;
+      if (!/^(yes|y|da|x|✓|✔|true|approved|odobreno)$/i.test(String(r.approved || "").trim())) return;
+      if (/\[[^\]]*\]/.test(en + " " + sr)) { prob("News", r._row, en.slice(0, 40) + ": approved, but still has a gap in [brackets], so it won't go out"); return; }
+      info.news.push({ row: r._row, key: "n|" + hashText(en), en, sr });
+    });
+  }
   return info;
 }
+
+/* the first tournament day: the earliest date on the Days tab */
+export function firstDay(info) { const d = Object.values(info.days || {}).sort(); return d[0] || ""; }
+export function lastDay(info) { const d = Object.values(info.days || {}).sort(); return d[d.length - 1] || ""; }
+function addDays(iso, n) { const t = Date.parse(iso + "T12:00:00Z") + n * 864e5; return new Date(t).toISOString().slice(0, 10); }
+
+/* What an update message adds from the sheet: today's gatherings, what changed in the
+   Events and Places tabs since the last update went out, and approved lines from the News tab.
+   base: the tabs as they were at the last update. prev: the read before this one; a change
+   counts only once two reads in a row show it, so a row someone is still typing stays out. */
+export function infoSnap(info) {
+  const ev = {}, pl = {};
+  (info.events || []).forEach(e => { ev[e.title.en.toLowerCase()] = { title: e.title, date: e.date, start: e.start, place: e.place }; });
+  Object.keys(info.places || {}).forEach(c => { const p = info.places[c]; pl[c] = { name: p.name, nameSr: p.nameSr || "", addr: p.addr, door: p.door || "", doorSr: p.doorSr || "" }; });
+  return { ev, pl };
+}
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+export function infoChanges(base, cur, prev) {
+  const out = [];
+  if (!base || !cur) return out;
+  prev = prev || cur;
+  Object.keys(cur.ev).forEach(k => {
+    const e = cur.ev[k], b = base.ev[k];
+    if (!same(e, prev.ev[k])) return;
+    if (!b) out.push({ kind: "new", e });
+    else if (b.date !== e.date || b.start !== e.start || b.place !== e.place) out.push({ kind: "moved", e });
+  });
+  Object.keys(base.ev).forEach(k => { if (!cur.ev[k] && !prev.ev[k]) out.push({ kind: "gone", e: base.ev[k] }); });
+  Object.keys(cur.pl).forEach(c => {
+    const p = cur.pl[c], b = base.pl[c];
+    if (!b || !same(p, prev.pl[c])) return;
+    if (b.addr !== p.addr) out.push({ kind: "addr", p });
+    if (b.door !== p.door && p.door) out.push({ kind: "door", p });
+  });
+  return out;
+}
+const MONTH_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const MONTH_SR = ["januar", "februar", "mart", "april", "maj", "jun", "jul", "avgust", "septembar", "oktobar", "novembar", "decembar"];
+function dateTxt(iso, i) { const [, m, d] = iso.split("-").map(Number); return i ? d + ". " + MONTH_SR[m - 1] : MONTH_EN[m - 1] + " " + d; }
+/* Latin text a Serbian phone keeps as written (English with no Serbian given) */
+const KEEP = t => "\u2063" + t + "\u2063";
+export function updateExtras(info, changes, news, today, after) {
+  const ex = { en: [], sr: [] };
+  const plName = (code, i) => { const p = info.places[code]; return p ? (i && p.nameSr ? p.nameSr : p.name) : code; };
+  const todays = (info.events || []).filter(e => e.date === today && e.start >= after).sort((a, b) => a.start - b.start);
+  [0, 1].forEach(i => {
+    const L = i ? ex.sr : ex.en, lang = i ? "sr-Latn" : "en";
+    if (todays.length) L.push(W.today_h[i] + " " + todays.map(e => fillW("today_l", i, { title: i ? e.title.sr : e.title.en, time: clock(e.start, lang), place: plName(e.place, i) })).join("; ") + ".");
+    if (changes.length) {
+      const lines = changes.slice(0, 4).map(c => {
+        if (c.kind === "addr") return fillW("ch_addr", i, { place: i && c.p.nameSr ? c.p.nameSr : c.p.name, addr: c.p.addr });
+        if (c.kind === "door") return fillW("ch_door", i, { place: i && c.p.nameSr ? c.p.nameSr : c.p.name, door: i && c.p.doorSr ? c.p.doorSr : c.p.door });
+        const v = { title: i ? c.e.title.sr : c.e.title.en, date: dateTxt(c.e.date, i), time: clock(c.e.start, lang), place: plName(c.e.place, i) };
+        return fillW(c.kind === "new" ? "ch_new" : c.kind === "moved" ? "ch_moved" : "ch_gone", i, v);
+      });
+      if (changes.length > 4) lines.push(W.ch_more[i]);
+      L.push(W.changed_h[i] + " " + lines.join(" "));
+    }
+    if (news.length) L.push(W.news_h[i] + " " + news.map(n => i ? (n.sr || KEEP(n.en)) : n.en).join(" "));
+  });
+  return ex;
+}
+function fillW(key, i, vars) { return W[key][i].replace(/\{(\w+)\}/g, (_, k) => String(vars[k] == null ? "" : vars[k])); }
 
 /* a short, steady id for a fact's English text, so moving rows doesn't resend it */
 function hashText(t) {
@@ -395,8 +488,8 @@ export function gameWhen(g, info) {
 
 /* Games and events whose reminder is due now and hasn't gone out.
    sent: {key: time} of reminders already sent. A moved game has a new key. */
-export function dueReminders(cur, info, now, sent) {
-  sent = sent || {};
+export function dueReminders(cur, info, now, sent, ctx) {
+  sent = sent || {}; ctx = ctx || {};
   const events = [], held = [];
   const due = at => at != null && now >= at - REMIND_BEFORE * 60000 && now < at - REMIND_LATEST * 60000;
   Object.keys(cur.games).forEach(id => {
@@ -418,19 +511,34 @@ export function dueReminders(cur, info, now, sent) {
   });
   /* countdown updates: approved rows go out at their send time (or within 6 hours after, if a check was missed).
      A row that isn't ready sends the next unused approved fact instead; with none left, nothing goes. */
-  const usedFacts = {};
+  const usedFacts = {}, usedDays = {};
   (info.updates || []).forEach(u => {
     const at = chicagoMs(u.date, u.start);
     if (at == null || now < at || now >= at + 6 * 3600000) return;
     const key = "u|" + u.date + "|" + u.start + "|" + u.row;
     if (sent[key]) return;
-    if (u.approved) { events.push({ kind: "news", key, at, title: u.title, body: u.body, row: u.row }); return; }
+    /* never two of these on one day: the first row for a date wins */
+    const dayK = "d|" + u.date;
+    if (sent[dayK] || usedDays[dayK]) return;
+    /* the latest from the sheet rides along: today's gatherings, changes, approved news */
+    const news = (info.news || []).filter(n => !sent[n.key]);
+    const changes = infoChanges(ctx.base, infoSnap(info), ctx.prev);
+    const extra = updateExtras(info, changes, news, u.date, u.start);
+    const add = { extra, newsKeys: news.map(n => n.key), dayKey: dayK, changes: changes.length };
+    if (u.approved) { usedDays[dayK] = 1; events.push(Object.assign({ kind: "news", key, at, title: u.title, body: u.body, row: u.row }, add)); return; }
     const f = (info.facts || []).find(x => !sent[x.key] && !usedFacts[x.key]);
-    if (!f) return;
-    usedFacts[f.key] = 1;
-    events.push({ kind: "news", key, factKey: f.key, at, row: u.row, factRow: f.row,
-      title: { en: W.fact_t[0], sr: W.fact_t[1] },
-      body: { en: W.fact_b[0] + " " + f.en, sr: f.sr ? W.fact_b[1] + " " + f.sr : "" } });
+    if (f) {
+      usedFacts[f.key] = 1; usedDays[dayK] = 1;
+      events.push(Object.assign({ kind: "news", key, factKey: f.key, at, row: u.row, factRow: f.row,
+        title: { en: W.fact_t[0], sr: W.fact_t[1] },
+        body: { en: W.fact_b[0] + " " + f.en, sr: f.sr ? W.fact_b[1] + " " + f.sr : "" } }, add));
+      return;
+    }
+    /* no text ready and no fact left: send only if the sheet has something new to say */
+    if (!extra.en.length) return;
+    usedDays[dayK] = 1;
+    events.push(Object.assign({ kind: "news", key, at, row: u.row, title: { en: W.latest_t[0], sr: W.latest_t[1] },
+      body: { en: W.fact_b[0].replace(" Did you know?", ""), sr: W.fact_b[1].replace(" Da li ste znali?", "") } }, add));
   });
   info.events.forEach(e => {
     const at = chicagoMs(e.date, e.start);
