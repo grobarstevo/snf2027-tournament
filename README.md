@@ -4,6 +4,19 @@ The site for the 87th SNF basketball tournament, hosted by HRSOC at Holy Resurre
 
 **What it's for:** players, families and visiting lodges use it to follow brackets and live scores, find the gyms, and get score alerts on their phones during the tournament. It's a community project for a church-hosted event: free to use, with no ads and nothing for sale. The sponsorship links go to the host committee's official site.
 
+## Use this for your own tournament
+
+The app isn't tied to one event. Teams, divisions, brackets and scores all come from a Google Sheet, so a church, club, school or league can run its own tournament with it for free.
+
+1. **Fork this repo.**
+2. **Make your sheet.** Create a Google Sheet with a Games tab and a Teams tab that use the same columns as `data/games.csv` and `data/teams.csv`, and share it so anyone with the link can view. Divisions and brackets build themselves from the Games tab.
+3. **Point the app at it.** Put your sheet's ID in `index.html`, `_redirects` and `netlify/push-lib/notify.mjs`, and your dates in the places listed under "Before the tournament" below.
+4. **Make it yours.** Change the event name, wording and rules in `index.html` (the `I18N` list holds every text in each language), and replace the logo, photo and video, which aren't covered by this license. See [NOTICE](NOTICE).
+5. **Deploy it on Netlify.** Connect your fork as a new project. There's no build step; Netlify installs the two libraries the score alerts use.
+6. **Check it.** Run `npm install` and `npm test`. The tests that check SNF details, like the dates and the logo, need updating to match yours. Open your site with `?check` to see any sheet row it can't use.
+
+Questions, bug reports and improvements are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## What's in the repo
 
 | File | What it is |
@@ -77,7 +90,7 @@ How it works:
 
 **Languages** (Stevo, Dec 30): game reminders, final scores, finals and new champions are in English on every phone. Updates, daily messages, facts, news and gatherings carry English first and then Serbian in Latin letters, in one message, whatever language the phone picked; a row or news line with no Serbian goes in English only. A tapped update opens the guide with the whole text (the service worker keeps it in the phone's own cache), since phones cut long alerts short.
 
-**The bell** (Dec 30, like the HRSOC app): a bell next to the share button shows how many alerts this phone hasn't opened, and the app's icon shows the same number where the phone allows it (iPhone, Windows, Mac; Android shows its own dot). The service worker keeps the list in the phone's own cache: newest first, at most 40, for 30 days; a corrected score replaces the old one. Opening an alert, from the phone's screen or from the list in the Score alerts sheet, marks it read; Mark all read clears the rest; swiping it away doesn't. Each phone starts at zero. (bell-demo.html is a temporary page for pictures; delete it with alerts-test.html before the merge.)
+**The bell** (Dec 30, like the HRSOC app): a bell next to the share button shows how many alerts this phone hasn't opened, and the app's icon shows the same number where the phone allows it (iPhone, Windows, Mac; Android shows its own dot). The service worker keeps the list in the phone's own cache: newest first, at most 40, for 30 days; a corrected score replaces the old one. Opening an alert, from the phone's screen or from the list in the Score alerts sheet, marks it read; Mark all read clears the rest; swiping it away doesn't. Each phone starts at zero.
 
 **What rides along with every update:** today's gatherings from the Events tab (those still to come), "What's changed" since the last update (a new, moved or removed event; a new address or entrance in the Places tab; a change counts only when two sheet reads 10 minutes apart both show it), and approved lines from the News tab (News (English), News (Serbian), Approved; each line goes once). If an update's own text isn't ready and no fact is left, a short "latest news" message goes only when there is something of these to say.
 
