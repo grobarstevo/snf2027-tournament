@@ -22,6 +22,6 @@ This covers everything connected to the project: the repository, issues, pull re
 
 ## Reporting a problem
 
-Email **sjovcic@gmail.com**. Reports are read by the maintainer, Stevan Jovcic, and kept as private as possible. If a report is about the maintainer, you can use GitHub's own report tools instead.
+Email **sjovcic@gmail.com**. Reports are read by the maintainer, Stevan J., and kept as private as possible. If a report is about the maintainer, you can use GitHub's own report tools instead.
 
 The maintainer may edit or remove content that breaks these rules, and may warn, or temporarily or permanently block, the people responsible.
