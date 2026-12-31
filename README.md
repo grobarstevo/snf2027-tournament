@@ -2,6 +2,8 @@
 
 The site for the 87th SNF basketball tournament, hosted by HRSOC at Holy Resurrection Serbian Orthodox Cathedral, 5701 N Redwood Dr, Chicago, June 10–13, 2027. It is a single page that works on phones, installs to the home screen, works offline, and reads live scores from one Google Sheet. It comes in English, Serbian Latin and Serbian Cyrillic.
 
+**What it's for:** players, families and visiting lodges use it to follow brackets and live scores, find the gyms, and get score alerts on their phones during the tournament. It's a community project for a church-hosted event: free to use, with no ads and nothing for sale. The sponsorship links go to the host committee's official site.
+
 ## What's in the repo
 
 | File | What it is |
@@ -70,7 +72,7 @@ Everything below is marked `TEMPLATE` in `index.html`.
 | Hotels and shuttles | `ROUTES`, `HOTEL_CITY` | Empty; the tab links to snfchicago.com/lodging until routes are set. |
 | Picnic and food, rules | `I18N` keys `soc_soon`, `rules_note` | Placeholders; the Picnic tab links to snfchicago.com/weekend-schedule. |
 | Saved copy | `data/games.csv`, `data/teams.csv` | 2026 games. Replace with a CSV download of the 2027 Games and Teams tabs. |
-| Offline cache | `VER` in `sw.js` | `snf27-v17`. Bump it on every deploy so phones pick up the new version. |
+| Offline cache | `VER` in `sw.js` | `snf27-v18`. Bump it on every deploy so phones pick up the new version. |
 
 ## Tests
 
@@ -102,3 +104,9 @@ Each prints `✅ N passed, 0 failed` and exits 0 when everything is right.
 ## Weekly check of snfchicago.com
 
 `watch/snapshot.py` prints the visible text of every page on snfchicago.com plus the photos, videos and PDFs it uses. `watch/snfchicago.txt` is the last copy that was brought into this guide. Once a week a scheduled Claude task runs the script, compares, and when snfchicago.com has something new (schedule, lodging, sponsors, a new photo or video), adds it here in all three languages, runs the tests, pushes, and updates `watch/snfchicago.txt`. When nothing changed it stops without touching the repo.
+
+## License
+
+The code is open source under the [Apache License 2.0](LICENSE). The tournament logo, video, photo and the text from snfchicago.com belong to their owners and aren't covered. The details are in [NOTICE](NOTICE).
+
+Everyone taking part is asked to follow the [Code of Conduct](CODE_OF_CONDUCT.md).

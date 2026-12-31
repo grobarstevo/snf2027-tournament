@@ -1,0 +1,16 @@
+SNF Chicago 2027 tournament site
+Copyright 2026 Stevan Jovcic
+
+The source code in this repository is licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+The license does not cover the following, which belong to their owners:
+
+- The SNF Chicago 2027 logo, and the icons and social card made from it
+  (media/snf-logo-160.png, icon-*.png, apple-touch-icon.png, favicon.ico,
+  social-card.jpg)
+- The hero video and its still photo (media/hero.mp4, media/hero-poster.jpg)
+- Text taken from snfchicago.com (parts of index.html, and watch/snfchicago.txt)
+
+The Oswald font files in fonts/ are under the SIL Open Font License 1.1
+(see fonts/README.txt).
