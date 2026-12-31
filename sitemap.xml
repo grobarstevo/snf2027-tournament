@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The guide is one page: its tabs are #links, which search engines count as the same page.
+     The organizer page (announce.html) is left out on purpose. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://snf2027.netlify.app/</loc></url>
+</urlset>
